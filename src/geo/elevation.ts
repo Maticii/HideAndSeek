@@ -1,5 +1,5 @@
 import * as turf from '@turf/turf';
-import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
+import type { Feature, MultiPolygon, Polygon } from 'geojson';
 import type { PlayableArea } from './radar';
 
 export interface ElevationCell {
