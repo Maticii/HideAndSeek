@@ -22,7 +22,7 @@ const SLOVENIA_BBOX: [number, number, number, number] = [13.2, 45.3, 16.7, 47.0]
 
 export async function loadHighwayZones(): Promise<HighwayZones> {
   const [res, sloBounds] = await Promise.all([
-    fetch('/data/highways.geojson'),
+    fetch('./data/highways.geojson'),
     loadSloveniaBounds().catch(() => null),
   ]);
   const lines: HighwaysCollection = await res.json();
