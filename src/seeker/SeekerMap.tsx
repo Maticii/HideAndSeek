@@ -16,6 +16,14 @@ import {
   type MunicipalitiesCollection,
   type MunicipalityFeature,
 } from '../geo/municipalities';
+import {
+  applyRegionFilter,
+  findRegionAtPoint,
+  getRegionName,
+  loadRegions,
+  type RegionFeature,
+  type RegionsCollection,
+} from '../geo/regions';
 import { QuestionList } from './QuestionList';
 import { SEEKER_QUESTIONS, type SeekerQuestion } from './questions';
 
@@ -27,7 +35,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'MUNICIPALITY'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY'>('RADAR');
 
   const [history, setHistory] = useState<PlayableArea[]>(() => {
     const saved = localStorage.getItem('seeker_area_history');
@@ -46,9 +54,12 @@ export function SeekerMap() {
   const [municipalities, setMunicipalities] = useState<MunicipalitiesCollection | null>(null);
   const [selectedMuni, setSelectedMuni] = useState<MunicipalityFeature | null>(null);
 
+  // Stanje za 12 statističnih regij
+  const [regions, setRegions] = useState<RegionsCollection | null>(null);
+  const [selectedRegion, setSelectedRegion] = useState<RegionFeature | null>(null);
+
   const currentArea = history[history.length - 1] ?? null;
 
-  // Naloži mejo Slovenije ob prvem zagonu
   useEffect(() => {
     if (history.length === 0) {
       loadSloveniaBounds()
@@ -57,11 +68,14 @@ export function SeekerMap() {
     }
   }, []);
 
-  // Naloži sloj občin v ozadju
   useEffect(() => {
     loadMunicipalities()
       .then((data) => setMunicipalities(data))
       .catch((err) => console.error('Občine niso naložene:', err));
+
+    loadRegions()
+      .then((data) => setRegions(data))
+      .catch((err) => console.error('Regije niso naložene:', err));
   }, []);
 
   useEffect(() => {
@@ -74,17 +88,21 @@ export function SeekerMap() {
     localStorage.setItem('seeker_asked_questions', JSON.stringify(askedIds));
   }, [askedIds]);
 
-  // Ko uporabnik klikne novo točko na zemljevidu, poišči tudi ustrezno občino
+  // Ob kliku na zemljevid poišči ustrezno občino IN regijo
   useEffect(() => {
     if (selectedPoint && municipalities) {
-      const found = findMunicipalityAtPoint(municipalities, selectedPoint);
-      setSelectedMuni(found);
+      setSelectedMuni(findMunicipalityAtPoint(municipalities, selectedPoint));
     } else {
       setSelectedMuni(null);
     }
-  }, [selectedPoint, municipalities]);
 
-  // Inicializacija MapLibre zemljevida
+    if (selectedPoint && regions) {
+      setSelectedRegion(findRegionAtPoint(regions, selectedPoint));
+    } else {
+      setSelectedRegion(null);
+    }
+  }, [selectedPoint, municipalities, regions]);
+
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) return;
 
@@ -106,7 +124,7 @@ export function SeekerMap() {
     );
 
     map.on('load', () => {
-      // 1. Sloj za igralno območje (zeleno)
+      // 1. Igralno območje
       map.addSource('playable-area', {
         type: 'geojson',
         data: currentArea ?? { type: 'FeatureCollection', features: [] },
@@ -132,7 +150,52 @@ export function SeekerMap() {
         },
       });
 
-      // 2. Sloj za meje vseh občin (viden v načinu MUNICIPALITY)
+      // 2. Sloj za 12 statističnih regij (viden v načinu REGION)
+      map.addSource('regions-grid', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
+      map.addLayer({
+        id: 'regions-outline',
+        type: 'line',
+        source: 'regions-grid',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#a855f7',
+          'line-width': 2,
+          'line-dasharray': [3, 2],
+        },
+      });
+
+      map.addSource('selected-region', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
+      map.addLayer({
+        id: 'selected-region-fill',
+        type: 'fill',
+        source: 'selected-region',
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-color': '#a855f7',
+          'fill-opacity': 0.3,
+        },
+      });
+
+      map.addLayer({
+        id: 'selected-region-outline',
+        type: 'line',
+        source: 'selected-region',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#9333ea',
+          'line-width': 3,
+        },
+      });
+
+      // 3. Sloj za 212 občin (viden v načinu MUNICIPALITY)
       map.addSource('municipalities-grid', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -150,7 +213,6 @@ export function SeekerMap() {
         },
       });
 
-      // 3. Sloj za trenutno izbrano občino (rumeno/oranžna osvetlitev)
       map.addSource('selected-municipality', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -219,24 +281,28 @@ export function SeekerMap() {
     }
   }, [currentArea]);
 
-  // Posodobi podatke za mreže občin, ko se naložijo
+  // Posodobi mreži občin in regij
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !municipalities) return;
+    if (!map) return;
 
-    const updateMuniGrid = () => {
-      const source = map.getSource('municipalities-grid') as maplibregl.GeoJSONSource | undefined;
-      if (source) {
-        source.setData(municipalities);
+    const updateGrids = () => {
+      if (municipalities) {
+        const muniSrc = map.getSource('municipalities-grid') as maplibregl.GeoJSONSource | undefined;
+        muniSrc?.setData(municipalities);
+      }
+      if (regions) {
+        const regSrc = map.getSource('regions-grid') as maplibregl.GeoJSONSource | undefined;
+        regSrc?.setData(regions);
       }
     };
 
     if (map.isStyleLoaded()) {
-      updateMuniGrid();
+      updateGrids();
     } else {
-      map.once('load', updateMuniGrid);
+      map.once('load', updateGrids);
     }
-  }, [municipalities]);
+  }, [municipalities, regions]);
 
   // Posodobi osvetlitev izbrane občine
   useEffect(() => {
@@ -244,21 +310,36 @@ export function SeekerMap() {
     if (!map || !map.isStyleLoaded()) return;
 
     const source = map.getSource('selected-municipality') as maplibregl.GeoJSONSource | undefined;
-    if (source) {
-      source.setData(selectedMuni ?? { type: 'FeatureCollection', features: [] });
-    }
+    source?.setData(selectedMuni ?? { type: 'FeatureCollection', features: [] });
   }, [selectedMuni]);
 
-  // Prikaži ali skrij sloje občin glede na izbrano orodje (RADAR vs MUNICIPALITY)
+  // Posodobi osvetlitev izbrane regije
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.isStyleLoaded()) return;
 
-    const vis = tool === 'MUNICIPALITY' ? 'visible' : 'none';
+    const source = map.getSource('selected-region') as maplibregl.GeoJSONSource | undefined;
+    source?.setData(selectedRegion ?? { type: 'FeatureCollection', features: [] });
+  }, [selectedRegion]);
+
+  // Vidnost slojev glede na izbrano orodje
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    const muniVis = tool === 'MUNICIPALITY' ? 'visible' : 'none';
+    const regVis = tool === 'REGION' ? 'visible' : 'none';
+
     if (map.getLayer('municipalities-outline')) {
-      map.setLayoutProperty('municipalities-outline', 'visibility', vis);
-      map.setLayoutProperty('selected-municipality-fill', 'visibility', vis);
-      map.setLayoutProperty('selected-municipality-outline', 'visibility', vis);
+      map.setLayoutProperty('municipalities-outline', 'visibility', muniVis);
+      map.setLayoutProperty('selected-municipality-fill', 'visibility', muniVis);
+      map.setLayoutProperty('selected-municipality-outline', 'visibility', muniVis);
+    }
+
+    if (map.getLayer('regions-outline')) {
+      map.setLayoutProperty('regions-outline', 'visibility', regVis);
+      map.setLayoutProperty('selected-region-fill', 'visibility', regVis);
+      map.setLayoutProperty('selected-region-outline', 'visibility', regVis);
     }
   }, [tool]);
 
@@ -274,6 +355,15 @@ export function SeekerMap() {
       return;
     }
     const nextArea = applyRadar(currentArea, selectedPoint, radiusKm, isInside);
+    setHistory((prev) => [...prev, nextArea]);
+  };
+
+  const handleApplyRegion = (isSame: boolean) => {
+    if (!selectedRegion) {
+      alert('Najprej tapni na želeno regijo na zemljevidu.');
+      return;
+    }
+    const nextArea = applyRegionFilter(currentArea, selectedRegion, isSame);
     setHistory((prev) => [...prev, nextArea]);
   };
 
@@ -309,6 +399,9 @@ export function SeekerMap() {
     if (q.radarRadiusKm !== undefined) {
       setRadiusKm(q.radarRadiusKm);
       setTool('RADAR');
+      setTab('MAP');
+    } else if (q.id === 'match_region') {
+      setTool('REGION');
       setTab('MAP');
     } else if (q.id === 'match_muni') {
       setTool('MUNICIPALITY');
@@ -412,8 +505,8 @@ export function SeekerMap() {
             gap: '10px',
           }}
         >
-          {/* Preklopnik orodja: Radar vs. Občine */}
-          <div style={{ display: 'flex', gap: '6px', background: 'rgba(0,0,0,0.3)', padding: '4px', borderRadius: '12px' }}>
+          {/* Preklopnik orodij: Radar | Regije | Občine */}
+          <div style={{ display: 'flex', gap: '4px', background: 'rgba(0,0,0,0.3)', padding: '4px', borderRadius: '12px' }}>
             <button
               onClick={() => setTool('RADAR')}
               className="btn"
@@ -421,12 +514,26 @@ export function SeekerMap() {
                 flex: 1,
                 padding: '6px',
                 borderRadius: '9px',
-                fontSize: '0.8rem',
+                fontSize: '0.78rem',
                 background: tool === 'RADAR' ? 'var(--accent-seeker)' : 'transparent',
                 color: tool === 'RADAR' ? '#fff' : 'var(--text-secondary)',
               }}
             >
               Radar
+            </button>
+            <button
+              onClick={() => setTool('REGION')}
+              className="btn"
+              style={{
+                flex: 1,
+                padding: '6px',
+                borderRadius: '9px',
+                fontSize: '0.78rem',
+                background: tool === 'REGION' ? '#a855f7' : 'transparent',
+                color: tool === 'REGION' ? '#fff' : 'var(--text-secondary)',
+              }}
+            >
+              Regije (12)
             </button>
             <button
               onClick={() => setTool('MUNICIPALITY')}
@@ -435,7 +542,7 @@ export function SeekerMap() {
                 flex: 1,
                 padding: '6px',
                 borderRadius: '9px',
-                fontSize: '0.8rem',
+                fontSize: '0.78rem',
                 background: tool === 'MUNICIPALITY' ? '#f59e0b' : 'transparent',
                 color: tool === 'MUNICIPALITY' ? '#090d16' : 'var(--text-secondary)',
               }}
@@ -444,7 +551,7 @@ export function SeekerMap() {
             </button>
           </div>
 
-          {tool === 'RADAR' ? (
+          {tool === 'RADAR' && (
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -538,8 +645,58 @@ export function SeekerMap() {
                 </button>
               </div>
             </>
-          ) : (
-            /* Kontrolniki za OBČINE */
+          )}
+
+          {tool === 'REGION' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 2px' }}>
+                <div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                    IZBRANA STATISTIČNA REGIJA
+                  </div>
+                  <div style={{ fontSize: '1rem', fontWeight: 800, color: selectedRegion ? '#c084fc' : 'var(--text-secondary)' }}>
+                    {selectedRegion ? getRegionName(selectedRegion) : 'Tapni regijo na zemljevidu'}
+                  </div>
+                </div>
+                {!regions && (
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Nalagam meje...</span>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => handleApplyRegion(true)}
+                  disabled={!selectedRegion}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    color: 'white',
+                    boxShadow: selectedRegion ? '0 4px 14px rgba(16, 185, 129, 0.35)' : 'none',
+                  }}
+                >
+                  Ista regija (Obdrži)
+                </button>
+                <button
+                  onClick={() => handleApplyRegion(false)}
+                  disabled={!selectedRegion}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                    color: 'white',
+                    boxShadow: selectedRegion ? '0 4px 14px rgba(239, 68, 68, 0.35)' : 'none',
+                  }}
+                >
+                  Druga regija (Izloči)
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'MUNICIPALITY' && (
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 2px' }}>
                 <div>

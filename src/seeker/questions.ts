@@ -5,8 +5,8 @@ export interface SeekerQuestion {
   category: QuestionCategory;
   title: string;
   detail: string;
-  hiderDrawReward: string; // npr. "Hider vleče 2, obdrži 1"
-  radarRadiusKm?: number;  // Če je radar, lahko ob kliku samodejno nastavi radij!
+  hiderDrawReward: string;
+  radarRadiusKm?: number;
 }
 
 export const CATEGORY_LABELS: Record<QuestionCategory, string> = {
@@ -18,7 +18,7 @@ export const CATEGORY_LABELS: Record<QuestionCategory, string> = {
 };
 
 export const SEEKER_QUESTIONS: SeekerQuestion[] = [
-  // RADAR (vsaka razdalja enkrat)
+  // RADAR
   { id: 'rad_0.5', category: 'RADAR', title: 'Radar: 500 m', detail: 'Ali si znotraj 500 metrov od moje trenutne lokacije?', hiderDrawReward: 'Draw 2, Keep 1', radarRadiusKm: 0.5 },
   { id: 'rad_1', category: 'RADAR', title: 'Radar: 1 km', detail: 'Ali si znotraj 1 km od moje trenutne lokacije?', hiderDrawReward: 'Draw 2, Keep 1', radarRadiusKm: 1 },
   { id: 'rad_3', category: 'RADAR', title: 'Radar: 3 km', detail: 'Ali si znotraj 3 km od moje trenutne lokacije?', hiderDrawReward: 'Draw 2, Keep 1', radarRadiusKm: 3 },
@@ -33,8 +33,20 @@ export const SEEKER_QUESTIONS: SeekerQuestion[] = [
   { id: 'therm_15', category: 'THERMOMETER', title: 'Termometer: 15 km', detail: 'Premaknem se za 15 km. Sem zdaj bližje ali dlje kot prej?', hiderDrawReward: 'Draw 2, Keep 1' },
 
   // UJEMANJE (MATCHING)
-  { id: 'match_region', category: 'MATCHING', title: 'Statistična regija', detail: 'Ali si v isti statistični regiji kot jaz?', hiderDrawReward: 'Draw 3, Keep 1' },
-  { id: 'match_muni', category: 'MATCHING', title: 'Občina', detail: 'Ali si v isti občini kot jaz?', hiderDrawReward: 'Draw 3, Keep 1' },
+  {
+    id: 'match_region',
+    category: 'MATCHING',
+    title: 'Statistična regija',
+    detail: 'Ali si v isti statistični regiji kot jaz (npr. Savinjska, Gorenjska, Osrednjeslovenska ...)?',
+    hiderDrawReward: 'Draw 3, Keep 1',
+  },
+  {
+    id: 'match_muni',
+    category: 'MATCHING',
+    title: 'Občina',
+    detail: 'Ali si v isti občini kot jaz?',
+    hiderDrawReward: 'Draw 3, Keep 1',
+  },
   { id: 'match_postal', category: 'MATCHING', title: 'Prva števka poštne št.', detail: 'Ali ima tvoja pošta enako prvo števko (1–9) kot moja?', hiderDrawReward: 'Draw 3, Keep 1' },
   { id: 'match_station', category: 'MATCHING', title: 'Najbližja žel. postaja', detail: 'Ali nama je najbližja ista železniška postaja?', hiderDrawReward: 'Draw 3, Keep 1' },
   { id: 'match_highway', category: 'MATCHING', title: 'Najbližja avtocesta', detail: 'Ali nama je najbližja ista avtocesta (A1, A2, A4, A5)?', hiderDrawReward: 'Draw 3, Keep 1' },
