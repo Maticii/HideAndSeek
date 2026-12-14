@@ -31,6 +31,12 @@ import {
   loadElevationGrid,
   type ElevationGridData,
 } from '../geo/elevation';
+import {
+  applyHighwayFilter,
+  findNearestHighwayRef,
+  loadHighwayZones,
+  type HighwayZones,
+} from '../geo/highways';
 import { QuestionList } from './QuestionList';
 import { SEEKER_QUESTIONS, type SeekerQuestion } from './questions';
 import { SeekTimer } from './SeekTimer';
@@ -62,7 +68,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY' | 'ELEVATION'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY' | 'HIGHWAY' | 'ELEVATION'>('RADAR');
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showChurches, setShowChurches] = useState<boolean>(true);
 
@@ -85,6 +91,9 @@ export function SeekerMap() {
 
   const [regions, setRegions] = useState<RegionsCollection | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<RegionFeature | null>(null);
+
+  const [highwayZones, setHighwayZones] = useState<HighwayZones | null>(null);
+  const [selectedHighwayRef, setSelectedHighwayRef] = useState<string | null>(null);
 
   const [elevGrid, setElevGrid] = useState<ElevationGridData | null>(null);
   const [elevationMeters, setElevationMeters] = useState<number>(300);
@@ -124,6 +133,10 @@ export function SeekerMap() {
       .then((data) => setRegions(data))
       .catch((err) => console.error('Regije niso naložene:', err));
 
+    loadHighwayZones()
+      .then((data) => setHighwayZones(data))
+      .catch((err) => console.error('Avtoceste niso naložene:', err));
+
     loadElevationGrid()
       .then((data) => setElevGrid(data))
       .catch((err) => console.error('Višinska mreža ni naložena:', err));
@@ -152,6 +165,12 @@ export function SeekerMap() {
       setSelectedRegion(null);
     }
 
+    if (selectedPoint && highwayZones) {
+      setSelectedHighwayRef(findNearestHighwayRef(highwayZones, selectedPoint));
+    } else {
+      setSelectedHighwayRef(null);
+    }
+
     if (selectedPoint) {
       if (elevGrid) {
         setElevationMeters(estimateElevationFromGrid(elevGrid, selectedPoint));
@@ -162,7 +181,7 @@ export function SeekerMap() {
         .catch(() => {})
         .finally(() => setLoadingElev(false));
     }
-  }, [selectedPoint, municipalities, regions, elevGrid]);
+  }, [selectedPoint, municipalities, regions, highwayZones, elevGrid]);
 
   // Izračunaj, katere cerkve so še veljavne (znotraj zelenega območja + ustrezajo višinskemu filtru)
   const { enrichedChurches, validChurchCount } = (() => {
@@ -242,7 +261,7 @@ export function SeekerMap() {
         },
       });
 
-      // Predogled radarja (poln krog + presek z možnim območjem)
+      // Predogled radarja
       map.addSource('radar-preview-circle', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -285,6 +304,7 @@ export function SeekerMap() {
         },
       });
 
+      // Regije
       map.addSource('regions-grid', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -329,6 +349,7 @@ export function SeekerMap() {
         },
       });
 
+      // Občine
       map.addSource('municipalities-grid', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -370,6 +391,52 @@ export function SeekerMap() {
         paint: {
           'line-color': '#d97706',
           'line-width': 2.5,
+        },
+      });
+
+      // Avtoceste in hitre ceste (AC/HC Voronoi območje + linije)
+      map.addSource('selected-highway-zone', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
+      map.addLayer({
+        id: 'selected-highway-zone-fill',
+        type: 'fill',
+        source: 'selected-highway-zone',
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-color': '#0ea5e9',
+          'fill-opacity': 0.3,
+        },
+      });
+
+      map.addLayer({
+        id: 'selected-highway-zone-outline',
+        type: 'line',
+        source: 'selected-highway-zone',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#0284c7',
+          'line-width': 2,
+          'line-dasharray': [4, 2],
+        },
+      });
+
+      map.addSource('highways-lines', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
+      map.addLayer({
+        id: 'highways-lines-layer',
+        type: 'line',
+        source: 'highways-lines',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#38bdf8',
+          'line-width': 3,
+          'line-opacity': 0.9,
         },
       });
 
@@ -485,11 +552,15 @@ export function SeekerMap() {
         const regSrc = map.getSource('regions-grid') as maplibregl.GeoJSONSource | undefined;
         regSrc?.setData(regions);
       }
+      if (highwayZones) {
+        const hwSrc = map.getSource('highways-lines') as maplibregl.GeoJSONSource | undefined;
+        hwSrc?.setData(highwayZones.lines);
+      }
     };
 
     if (map.getSource('municipalities-grid')) updateGrids();
     else map.once('load', updateGrids);
-  }, [municipalities, regions]);
+  }, [municipalities, regions, highwayZones]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -504,6 +575,38 @@ export function SeekerMap() {
     const source = map.getSource('selected-region') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedRegion ?? { type: 'FeatureCollection', features: [] });
   }, [selectedRegion]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const updateHwZone = () => {
+      const source = map.getSource('selected-highway-zone') as maplibregl.GeoJSONSource | undefined;
+      if (!source) return;
+      const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+      const zone = selectedHighwayRef && highwayZones ? highwayZones.byRef[selectedHighwayRef] : null;
+
+      if (!zone) {
+        source.setData(empty);
+        return;
+      }
+
+      if (currentArea) {
+        try {
+          const clipped = turf.intersect(turf.featureCollection([currentArea, zone]));
+          source.setData(clipped ?? empty);
+          return;
+        } catch {
+          // fallback na celo slovensko cono
+        }
+      }
+
+      source.setData(zone);
+    };
+
+    if (map.getSource('selected-highway-zone')) updateHwZone();
+    else map.once('load', updateHwZone);
+  }, [selectedHighwayRef, highwayZones, currentArea]);
 
   // Predogled radarja (krog okoli selectedPoint + presek z currentArea)
   useEffect(() => {
@@ -551,6 +654,7 @@ export function SeekerMap() {
 
     const muniVis = tool === 'MUNICIPALITY' ? 'visible' : 'none';
     const regVis = tool === 'REGION' ? 'visible' : 'none';
+    const hwVis = tool === 'HIGHWAY' ? 'visible' : 'none';
 
     if (map.getLayer('municipalities-outline')) {
       map.setLayoutProperty('municipalities-outline', 'visibility', muniVis);
@@ -562,6 +666,12 @@ export function SeekerMap() {
       map.setLayoutProperty('regions-outline', 'visibility', regVis);
       map.setLayoutProperty('selected-region-fill', 'visibility', regVis);
       map.setLayoutProperty('selected-region-outline', 'visibility', regVis);
+    }
+
+    if (map.getLayer('highways-lines-layer')) {
+      map.setLayoutProperty('highways-lines-layer', 'visibility', hwVis);
+      map.setLayoutProperty('selected-highway-zone-fill', 'visibility', hwVis);
+      map.setLayoutProperty('selected-highway-zone-outline', 'visibility', hwVis);
     }
   }, [tool]);
 
@@ -634,6 +744,17 @@ export function SeekerMap() {
       return;
     }
     const nextArea = applyMunicipalityFilter(currentStep.area, selectedMuni, isSame);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
+  };
+
+  const handleApplyHighway = (isSame: boolean) => {
+    if (!selectedHighwayRef || !highwayZones || !currentStep) {
+      alert('Najprej tapni na zemljevid, da določiš najbližjo avtocesto/hitro cesto.');
+      return;
+    }
+    const zone = highwayZones.byRef[selectedHighwayRef];
+    if (!zone) return;
+    const nextArea = applyHighwayFilter(currentStep.area, zone, isSame);
     setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
@@ -845,11 +966,12 @@ export function SeekerMap() {
           }}
         >
           {/* Preklopnik orodij */}
-          <div style={{ display: 'flex', gap: '4px', background: 'rgba(0,0,0,0.35)', padding: '4px', borderRadius: '13px' }}>
+          <div style={{ display: 'flex', gap: '3px', background: 'rgba(0,0,0,0.35)', padding: '4px', borderRadius: '13px' }}>
             {[
               { id: 'RADAR', label: 'Radar', activeBg: 'var(--accent-seeker)', activeColor: '#fff' },
               { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
               { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
+              { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
               { id: 'ELEVATION', label: 'Višina', activeBg: '#06b6d4', activeColor: '#090d16' },
             ].map((item) => {
               const isActive = tool === item.id;
@@ -860,9 +982,9 @@ export function SeekerMap() {
                   className="btn"
                   style={{
                     flex: 1,
-                    padding: '7px 4px',
+                    padding: '7px 3px',
                     borderRadius: '9px',
-                    fontSize: '0.76rem',
+                    fontSize: '0.73rem',
                     fontWeight: 700,
                     background: isActive ? item.activeBg : 'transparent',
                     color: isActive ? item.activeColor : 'var(--text-secondary)',
@@ -1065,6 +1187,56 @@ export function SeekerMap() {
                   }}
                 >
                   ✕ Druga občina
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'HIGHWAY' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '2px 4px' }}>
+                <div>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    NAJBLIŽJA AVTOCESTA / HITRA CESTA
+                  </div>
+                  <div style={{ fontSize: '1.0rem', fontWeight: 800, color: selectedHighwayRef ? '#38bdf8' : 'var(--text-secondary)' }}>
+                    {selectedHighwayRef && highwayZones
+                      ? highwayZones.names[selectedHighwayRef] || selectedHighwayRef
+                      : 'Tapni točko na zemljevidu'}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => handleApplyHighway(true)}
+                  disabled={!selectedHighwayRef}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    color: 'white',
+                    boxShadow: selectedHighwayRef ? '0 4px 14px rgba(16, 185, 129, 0.35)' : 'none',
+                  }}
+                >
+                  ✓ Ista AC/HC
+                </button>
+                <button
+                  onClick={() => handleApplyHighway(false)}
+                  disabled={!selectedHighwayRef}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                    color: 'white',
+                    boxShadow: selectedHighwayRef ? '0 4px 14px rgba(239, 68, 68, 0.35)' : 'none',
+                  }}
+                >
+                  ✕ Druga AC/HC
                 </button>
               </div>
             </>
