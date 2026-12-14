@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
+(maplibregl as unknown as { setWorkerUrl: (url: string) => void }).setWorkerUrl('./maplibre-gl-worker.mjs');
 import * as turf from '@turf/turf';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
@@ -120,7 +121,7 @@ export function SeekerMap() {
   }, []);
 
   useEffect(() => {
-    fetch('/data/churches.geojson')
+    fetch('./data/churches.geojson')
       .then((r) => r.json())
       .then((data: ChurchesCollection) => setChurches(data))
       .catch((err) => console.error('Cerkve niso naložene:', err));

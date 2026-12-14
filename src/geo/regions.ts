@@ -20,7 +20,7 @@ let cachedRegions: RegionsCollection | null = null;
 export async function loadRegions(): Promise<RegionsCollection> {
   if (cachedRegions) return cachedRegions;
 
-  const response = await fetch('/data/regions.geojson');
+  const response = await fetch('./data/regions.geojson');
   if (!response.ok) {
     throw new Error('Napaka pri nalaganju regions.geojson');
   }

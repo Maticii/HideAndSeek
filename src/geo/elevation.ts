@@ -88,7 +88,7 @@ export async function fetchElevationAtPoint(coords: [number, number], grid?: Ele
 export async function loadElevationGrid(): Promise<ElevationGridData> {
   if (cachedElevGrid) return cachedElevGrid;
 
-  const res = await fetch('/data/slovenia_elevation.json');
+  const res = await fetch('./data/slovenia_elevation.json');
   if (!res.ok) {
     throw new Error('Datoteka slovenia_elevation.json manjka v public/data/');
   }
