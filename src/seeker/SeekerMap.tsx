@@ -26,7 +26,6 @@ import {
   type RegionsCollection,
 } from '../geo/regions';
 import {
-  applyElevationFilter,
   estimateElevationFromGrid,
   fetchElevationAtPoint,
   loadElevationGrid,
@@ -36,10 +35,26 @@ import { QuestionList } from './QuestionList';
 import { SEEKER_QUESTIONS, type SeekerQuestion } from './questions';
 import { SeekTimer } from './SeekTimer';
 
+interface ChurchFeature extends GeoJSON.Feature<GeoJSON.Point> {
+  properties: {
+    name: string;
+    elev: number;
+    valid?: boolean;
+  };
+}
+
+interface ChurchesCollection extends GeoJSON.FeatureCollection<GeoJSON.Point> {
+  features: ChurchFeature[];
+}
+
+interface FilterStep {
+  area: PlayableArea;
+  minElev: number | null;
+  maxElev: number | null;
+}
+
 const QUICK_RADII = [0.5, 1, 3, 5, 10, 25, 50];
 const SLOVENIA_AREA_KM2 = 20273;
-
-
 
 export function SeekerMap() {
   const mapContainer = useRef<HTMLDivElement | null>(null);
@@ -49,29 +64,19 @@ export function SeekerMap() {
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
   const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY' | 'ELEVATION'>('RADAR');
   const [timerResetKey, setTimerResetKey] = useState(0);
-
   const [showChurches, setShowChurches] = useState<boolean>(true);
 
-  const [history, setHistory] = useState<PlayableArea[]>(() => {
-    const saved = localStorage.getItem('seeker_area_history');
+  const [history, setHistory] = useState<FilterStep[]>(() => {
+    const saved = localStorage.getItem('seeker_filter_history_v2');
     return saved ? JSON.parse(saved) : [];
   });
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
-    const vis = showChurches ? 'visible' : 'none';
-    if (map.getLayer('churches-circle')) {
-        map.setLayoutProperty('churches-circle', 'visibility', vis);
-        map.setLayoutProperty('churches-label', 'visibility', vis);
-    }
-  }, [showChurches]);
 
   const [askedIds, setAskedIds] = useState<string[]>(() => {
     const saved = localStorage.getItem('seeker_asked_questions');
     return saved ? JSON.parse(saved) : [];
   });
 
+  const [churches, setChurches] = useState<ChurchesCollection | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<[number, number] | null>(null);
   const [radiusKm, setRadiusKm] = useState<number>(10);
 
@@ -85,19 +90,32 @@ export function SeekerMap() {
   const [elevationMeters, setElevationMeters] = useState<number>(300);
   const [loadingElev, setLoadingElev] = useState<boolean>(false);
 
-  const currentArea = history[history.length - 1] ?? null;
+  const currentStep = history[history.length - 1] ?? null;
+  const currentArea = currentStep?.area ?? null;
+  const minElev = currentStep?.minElev ?? null;
+  const maxElev = currentStep?.maxElev ?? null;
+
   const areaSqKm = getAreaSqKm(currentArea);
   const areaPercent = Math.min(100, Math.round((areaSqKm / SLOVENIA_AREA_KM2) * 100));
 
   useEffect(() => {
     if (history.length === 0) {
       loadSloveniaBounds()
-        .then((sloArea) => setHistory([sloArea ?? createInitialBounds()]))
-        .catch(() => setHistory([createInitialBounds()]));
+        .then((sloArea) =>
+          setHistory([{ area: sloArea ?? createInitialBounds(), minElev: null, maxElev: null }])
+        )
+        .catch(() =>
+          setHistory([{ area: createInitialBounds(), minElev: null, maxElev: null }])
+        );
     }
   }, []);
 
   useEffect(() => {
+    fetch('/data/churches.geojson')
+      .then((r) => r.json())
+      .then((data: ChurchesCollection) => setChurches(data))
+      .catch((err) => console.error('Cerkve niso naložene:', err));
+
     loadMunicipalities()
       .then((data) => setMunicipalities(data))
       .catch((err) => console.error('Občine niso naložene:', err));
@@ -113,7 +131,7 @@ export function SeekerMap() {
 
   useEffect(() => {
     if (history.length > 0) {
-      localStorage.setItem('seeker_area_history', JSON.stringify(history));
+      localStorage.setItem('seeker_filter_history_v2', JSON.stringify(history));
     }
   }, [history]);
 
@@ -145,6 +163,38 @@ export function SeekerMap() {
         .finally(() => setLoadingElev(false));
     }
   }, [selectedPoint, municipalities, regions, elevGrid]);
+
+  // Izračunaj, katere cerkve so še veljavne (znotraj zelenega območja + ustrezajo višinskemu filtru)
+  const { enrichedChurches, validChurchCount } = (() => {
+    if (!churches) return { enrichedChurches: null, validChurchCount: 0 };
+
+    let validCount = 0;
+    const updatedFeatures = churches.features.map((f) => {
+      const elev = f.properties?.elev ?? 0;
+      const passesMin = minElev === null || elev >= minElev;
+      const passesMax = maxElev === null || elev <= maxElev;
+      const passesArea = !currentArea || turf.booleanPointInPolygon(f, currentArea);
+
+      const isValid = passesMin && passesMax && passesArea;
+      if (isValid) validCount++;
+
+      return {
+        ...f,
+        properties: {
+          ...f.properties,
+          valid: isValid,
+        },
+      };
+    });
+
+    return {
+      enrichedChurches: {
+        type: 'FeatureCollection' as const,
+        features: updatedFeatures,
+      },
+      validChurchCount: validCount,
+    };
+  })();
 
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) return;
@@ -323,22 +373,23 @@ export function SeekerMap() {
         },
       });
 
-      // Sloj za cerkve v Sloveniji
+      // Sloj za cerkve v Sloveniji (filtrirane po višini in območju)
       map.addSource('churches', {
         type: 'geojson',
-        data: '/data/churches.geojson',
+        data: { type: 'FeatureCollection', features: [] },
       });
 
       map.addLayer({
         id: 'churches-circle',
         type: 'circle',
         source: 'churches',
+        filter: ['==', ['coalesce', ['get', 'valid'], true], true],
         paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 2.2, 11, 4.5, 14, 7],
-        'circle-color': '#f43f5e',
-        'circle-stroke-width': 1.2,
-        'circle-stroke-color': '#ffffff',
-        'circle-opacity': 0.88,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 2.4, 11, 5, 14, 7.5],
+          'circle-color': '#f43f5e',
+          'circle-stroke-width': 1.2,
+          'circle-stroke-color': '#ffffff',
+          'circle-opacity': 0.9,
         },
       });
 
@@ -347,17 +398,18 @@ export function SeekerMap() {
         type: 'symbol',
         source: 'churches',
         minzoom: 12,
+        filter: ['==', ['coalesce', ['get', 'valid'], true], true],
         layout: {
-        'text-field': ['get', 'name'],
-        'text-size': 11,
-        'text-offset': [0, 1.1],
-        'text-anchor': 'top',
-        'text-optional': true,
+          'text-field': ['concat', ['get', 'name'], ' (', ['to-string', ['get', 'elev']], ' m)'],
+          'text-size': 11,
+          'text-offset': [0, 1.1],
+          'text-anchor': 'top',
+          'text-optional': true,
         },
         paint: {
-        'text-color': '#881337',
-        'text-halo-color': '#ffffff',
-        'text-halo-width': 1.5,
+          'text-color': '#881337',
+          'text-halo-color': '#ffffff',
+          'text-halo-width': 1.5,
         },
       });
     });
@@ -392,9 +444,33 @@ export function SeekerMap() {
       source?.setData(currentArea ?? { type: 'FeatureCollection', features: [] });
     };
 
-    if (map.isStyleLoaded()) updateSource();
+    if (map.getSource('playable-area')) updateSource();
     else map.once('load', updateSource);
   }, [currentArea]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !enrichedChurches) return;
+
+    const updateChurches = () => {
+      const source = map.getSource('churches') as maplibregl.GeoJSONSource | undefined;
+      source?.setData(enrichedChurches);
+    };
+
+    if (map.getSource('churches')) updateChurches();
+    else map.once('load', updateChurches);
+  }, [enrichedChurches]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const vis = showChurches ? 'visible' : 'none';
+    if (map.getLayer('churches-circle')) {
+      map.setLayoutProperty('churches-circle', 'visibility', vis);
+      map.setLayoutProperty('churches-label', 'visibility', vis);
+    }
+  }, [showChurches]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -411,20 +487,20 @@ export function SeekerMap() {
       }
     };
 
-    if (map.isStyleLoaded()) updateGrids();
+    if (map.getSource('municipalities-grid')) updateGrids();
     else map.once('load', updateGrids);
   }, [municipalities, regions]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map) return;
     const source = map.getSource('selected-municipality') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedMuni ?? { type: 'FeatureCollection', features: [] });
   }, [selectedMuni]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map) return;
     const source = map.getSource('selected-region') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedRegion ?? { type: 'FeatureCollection', features: [] });
   }, [selectedRegion]);
@@ -432,34 +508,46 @@ export function SeekerMap() {
   // Predogled radarja (krog okoli selectedPoint + presek z currentArea)
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map) return;
 
-    const circleSrc = map.getSource('radar-preview-circle') as maplibregl.GeoJSONSource | undefined;
-    const intersectSrc = map.getSource('radar-preview-intersect') as maplibregl.GeoJSONSource | undefined;
-    if (!circleSrc || !intersectSrc) return;
+    const updatePreview = () => {
+      const circleSrc = map.getSource('radar-preview-circle') as maplibregl.GeoJSONSource | undefined;
+      const intersectSrc = map.getSource('radar-preview-intersect') as maplibregl.GeoJSONSource | undefined;
+      if (!circleSrc || !intersectSrc) return;
 
-    const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+      const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
 
-    if (tool !== 'RADAR' || !selectedPoint || radiusKm <= 0) {
-      circleSrc.setData(empty);
-      intersectSrc.setData(empty);
-      return;
-    }
+      if (tool !== 'RADAR' || !selectedPoint || radiusKm <= 0) {
+        circleSrc.setData(empty);
+        intersectSrc.setData(empty);
+        return;
+      }
 
-    const circle = turf.circle(selectedPoint, radiusKm, { steps: 72, units: 'kilometers' });
-    circleSrc.setData(circle);
+      const circle = turf.circle(selectedPoint, radiusKm, { steps: 72, units: 'kilometers' });
+      circleSrc.setData(circle);
 
-    if (currentArea) {
-      const intersection = turf.intersect(turf.featureCollection([currentArea, circle]));
-      intersectSrc.setData(intersection ?? empty);
+      if (currentArea) {
+        try {
+          const intersection = turf.intersect(turf.featureCollection([currentArea, circle]));
+          intersectSrc.setData(intersection ?? empty);
+        } catch {
+          intersectSrc.setData(empty);
+        }
+      } else {
+        intersectSrc.setData(empty);
+      }
+    };
+
+    if (map.getSource('radar-preview-circle')) {
+      updatePreview();
     } else {
-      intersectSrc.setData(empty);
+      map.once('load', updatePreview);
     }
   }, [tool, selectedPoint, radiusKm, currentArea]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map) return;
 
     const muniVis = tool === 'MUNICIPALITY' ? 'visible' : 'none';
     const regVis = tool === 'REGION' ? 'visible' : 'none';
@@ -523,39 +611,49 @@ export function SeekerMap() {
   };
 
   const handleApplyRadar = (isInside: boolean) => {
-    if (!selectedPoint) {
+    if (!selectedPoint || !currentStep) {
       alert('Najprej tapni na zemljevid, da označiš središče radarja.');
       return;
     }
-    const nextArea = applyRadar(currentArea, selectedPoint, radiusKm, isInside);
-    setHistory((prev) => [...prev, nextArea]);
+    const nextArea = applyRadar(currentStep.area, selectedPoint, radiusKm, isInside);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
   const handleApplyRegion = (isSame: boolean) => {
-    if (!selectedRegion) {
+    if (!selectedRegion || !currentStep) {
       alert('Najprej tapni na želeno regijo na zemljevidu.');
       return;
     }
-    const nextArea = applyRegionFilter(currentArea, selectedRegion, isSame);
-    setHistory((prev) => [...prev, nextArea]);
+    const nextArea = applyRegionFilter(currentStep.area, selectedRegion, isSame);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
   const handleApplyMunicipality = (isSame: boolean) => {
-    if (!selectedMuni) {
+    if (!selectedMuni || !currentStep) {
       alert('Najprej tapni na želeno občino na zemljevidu.');
       return;
     }
-    const nextArea = applyMunicipalityFilter(currentArea, selectedMuni, isSame);
-    setHistory((prev) => [...prev, nextArea]);
+    const nextArea = applyMunicipalityFilter(currentStep.area, selectedMuni, isSame);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
   const handleApplyElevation = (isHigher: boolean) => {
-    if (!elevGrid) {
-      alert('Višinska mreža še ni naložena.');
-      return;
-    }
-    const nextArea = applyElevationFilter(currentArea, elevGrid, elevationMeters, isHigher);
-    setHistory((prev) => [...prev, nextArea]);
+    if (!currentStep) return;
+    const nextMin = isHigher
+      ? Math.max(currentStep.minElev ?? -Infinity, elevationMeters)
+      : currentStep.minElev;
+    const nextMax = !isHigher
+      ? Math.min(currentStep.maxElev ?? Infinity, elevationMeters)
+      : currentStep.maxElev;
+
+    setHistory((prev) => [
+      ...prev,
+      {
+        area: currentStep.area,
+        minElev: nextMin === -Infinity ? null : nextMin,
+        maxElev: nextMax === Infinity ? null : nextMax,
+      },
+    ]);
   };
 
   const handleUndo = () => {
@@ -565,14 +663,14 @@ export function SeekerMap() {
   };
 
   const handleReset = async () => {
-    if (confirm('Ponastavim celotno igro (območje Slovenije, vprašanja IN čas)?')) {
-      localStorage.removeItem('seeker_area_history');
+    if (confirm('Ponastavim celotno igro (območje Slovenije, cerkve, vprašanja IN čas)?')) {
+      localStorage.removeItem('seeker_filter_history_v2');
       localStorage.removeItem('seeker_asked_questions');
       localStorage.removeItem('seeker_timer_state');
       setTimerResetKey((k) => k + 1);
       setAskedIds([]);
       const sloArea = await loadSloveniaBounds().catch(() => createInitialBounds());
-      setHistory([sloArea]);
+      setHistory([{ area: sloArea, minElev: null, maxElev: null }]);
     }
   };
 
@@ -631,15 +729,28 @@ export function SeekerMap() {
             <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#6ee7b7', fontWeight: 700, lineHeight: 1.1 }}>
               Možno območje ({areaPercent} %)
             </div>
-            <div style={{ fontSize: '0.98rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: '#34d399', lineHeight: 1.2 }}>
-              {areaSqKm.toLocaleString('sl-SI')} <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>km²</span>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', lineHeight: 1.2 }}>
+              <span style={{ fontSize: '0.98rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: '#34d399' }}>
+                {areaSqKm.toLocaleString('sl-SI')} <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>km²</span>
+              </span>
+              {churches && (
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#fda4af', fontVariantNumeric: 'tabular-nums' }}>
+                  ⛪ {validChurchCount.toLocaleString('sl-SI')}
+                </span>
+              )}
             </div>
+            {(minElev !== null || maxElev !== null) && (
+              <div style={{ fontSize: '0.65rem', color: '#22d3ee', fontWeight: 600, marginTop: '1px' }}>
+                Višina: {minElev !== null ? `≥ ${minElev} m` : ''} {minElev !== null && maxElev !== null ? '·' : ''}{' '}
+                {maxElev !== null ? `≤ ${maxElev} m` : ''}
+              </div>
+            )}
           </div>
 
           <SeekTimer key={timerResetKey} />
         </div>
 
-        {/* 2. vrstica: Akcijski gumbi (Vprašanja, Razveljavi, Reset) */}
+        {/* 2. vrstica: Akcijski gumbi (Vprašanja, Cerkve, Razveljavi, Reset) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <button
             onClick={() => setTab(tab === 'MAP' ? 'QUESTIONS' : 'MAP')}
@@ -678,6 +789,20 @@ export function SeekerMap() {
           {tab === 'MAP' && (
             <>
               <button
+                onClick={() => setShowChurches((v) => !v)}
+                className="btn btn-ghost"
+                title="Prikaži ali skrij cerkve"
+                style={{
+                  padding: '8px 10px',
+                  borderRadius: '11px',
+                  background: showChurches ? 'rgba(244, 63, 94, 0.18)' : undefined,
+                  borderColor: showChurches ? 'rgba(244, 63, 94, 0.45)' : undefined,
+                  color: showChurches ? '#fda4af' : 'var(--text-secondary)',
+                }}
+              >
+                ⛪
+              </button>
+              <button
                 onClick={handleUndo}
                 disabled={history.length <= 1}
                 className="btn btn-ghost"
@@ -696,25 +821,6 @@ export function SeekerMap() {
               </button>
             </>
           )}
-
-          {tab === 'MAP' && (
-            <>
-                <button
-                onClick={() => setShowChurches((v) => !v)}
-                className="btn btn-ghost"
-                title="Prikaži ali skrij cerkve"
-                style={{
-                    padding: '8px 10px',
-                    borderRadius: '11px',
-                    background: showChurches ? 'rgba(244, 63, 94, 0.18)' : undefined,
-                    borderColor: showChurches ? 'rgba(244, 63, 94, 0.45)' : undefined,
-                    color: showChurches ? '#fda4af' : 'var(--text-secondary)',
-                }}
-                >
-                ⛪
-                </button>
-            </>
-            )}
         </div>
       </div>
 
@@ -969,7 +1075,7 @@ export function SeekerMap() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div>
                   <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
-                    {loadingElev ? 'MERIM VIŠINO...' : 'REFERENČNA VIŠINA'}
+                    {loadingElev ? 'MERIM VIŠINO...' : 'REFERENČNA VIŠINA CERKVE'}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px' }}>
                     <input
@@ -1005,7 +1111,7 @@ export function SeekerMap() {
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   onClick={() => handleApplyElevation(true)}
-                  disabled={!elevGrid}
+                  disabled={!churches}
                   className="btn"
                   style={{
                     flex: 1,
@@ -1020,7 +1126,7 @@ export function SeekerMap() {
                 </button>
                 <button
                   onClick={() => handleApplyElevation(false)}
-                  disabled={!elevGrid}
+                  disabled={!churches}
                   className="btn"
                   style={{
                     flex: 1,
