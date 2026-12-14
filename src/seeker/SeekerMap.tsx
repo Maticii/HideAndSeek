@@ -24,6 +24,13 @@ import {
   type RegionFeature,
   type RegionsCollection,
 } from '../geo/regions';
+import {
+  applyElevationFilter,
+  fetchElevationAtPoint,
+  loadElevationGrid,
+  estimateElevationFromGrid,
+  type ElevationGridData,
+} from '../geo/elevation';
 import { QuestionList } from './QuestionList';
 import { SEEKER_QUESTIONS, type SeekerQuestion } from './questions';
 
@@ -35,7 +42,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY' | 'ELEVATION'>('RADAR');
 
   const [history, setHistory] = useState<PlayableArea[]>(() => {
     const saved = localStorage.getItem('seeker_area_history');
@@ -50,13 +57,18 @@ export function SeekerMap() {
   const [selectedPoint, setSelectedPoint] = useState<[number, number] | null>(null);
   const [radiusKm, setRadiusKm] = useState<number>(10);
 
-  // Stanje za občine
+  // Občine
   const [municipalities, setMunicipalities] = useState<MunicipalitiesCollection | null>(null);
   const [selectedMuni, setSelectedMuni] = useState<MunicipalityFeature | null>(null);
 
-  // Stanje za 12 statističnih regij
+  // Regije
   const [regions, setRegions] = useState<RegionsCollection | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<RegionFeature | null>(null);
+
+  // Nadmorska višina
+  const [elevGrid, setElevGrid] = useState<ElevationGridData | null>(null);
+  const [elevationMeters, setElevationMeters] = useState<number>(300);
+  const [loadingElev, setLoadingElev] = useState<boolean>(false);
 
   const currentArea = history[history.length - 1] ?? null;
 
@@ -76,6 +88,10 @@ export function SeekerMap() {
     loadRegions()
       .then((data) => setRegions(data))
       .catch((err) => console.error('Regije niso naložene:', err));
+
+    loadElevationGrid()
+      .then((data) => setElevGrid(data))
+      .catch((err) => console.error('Višinska mreža ni naložena:', err));
   }, []);
 
   useEffect(() => {
@@ -88,7 +104,7 @@ export function SeekerMap() {
     localStorage.setItem('seeker_asked_questions', JSON.stringify(askedIds));
   }, [askedIds]);
 
-  // Ob kliku na zemljevid poišči ustrezno občino IN regijo
+  // Ob kliku na zemljevid posodobi občino, regijo in nadmorsko višino
   useEffect(() => {
     if (selectedPoint && municipalities) {
       setSelectedMuni(findMunicipalityAtPoint(municipalities, selectedPoint));
@@ -101,7 +117,20 @@ export function SeekerMap() {
     } else {
       setSelectedRegion(null);
     }
-  }, [selectedPoint, municipalities, regions]);
+
+    if (selectedPoint) {
+      // 1. Takojšnja offline ocena iz naložene mreže (0 ms)
+      if (elevGrid) {
+        setElevationMeters(estimateElevationFromGrid(elevGrid, selectedPoint));
+      }
+      // 2. Natančna dopolnitev prek API-ja
+      setLoadingElev(true);
+      fetchElevationAtPoint(selectedPoint, elevGrid)
+        .then((m) => setElevationMeters(m))
+        .catch(() => {})
+        .finally(() => setLoadingElev(false));
+    }
+  }, [selectedPoint, municipalities, regions, elevGrid]);
 
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) return;
@@ -124,7 +153,6 @@ export function SeekerMap() {
     );
 
     map.on('load', () => {
-      // 1. Igralno območje
       map.addSource('playable-area', {
         type: 'geojson',
         data: currentArea ?? { type: 'FeatureCollection', features: [] },
@@ -150,7 +178,7 @@ export function SeekerMap() {
         },
       });
 
-      // 2. Sloj za 12 statističnih regij (viden v načinu REGION)
+      // Sloj za regije
       map.addSource('regions-grid', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -195,7 +223,7 @@ export function SeekerMap() {
         },
       });
 
-      // 3. Sloj za 212 občin (viden v načinu MUNICIPALITY)
+      // Sloj za občine
       map.addSource('municipalities-grid', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -262,26 +290,19 @@ export function SeekerMap() {
     };
   }, []);
 
-  // Posodobi sloj možnega območja
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
     const updateSource = () => {
       const source = map.getSource('playable-area') as maplibregl.GeoJSONSource | undefined;
-      if (source) {
-        source.setData(currentArea ?? { type: 'FeatureCollection', features: [] });
-      }
+      source?.setData(currentArea ?? { type: 'FeatureCollection', features: [] });
     };
 
-    if (map.isStyleLoaded()) {
-      updateSource();
-    } else {
-      map.once('load', updateSource);
-    }
+    if (map.isStyleLoaded()) updateSource();
+    else map.once('load', updateSource);
   }, [currentArea]);
 
-  // Posodobi mreži občin in regij
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -297,32 +318,24 @@ export function SeekerMap() {
       }
     };
 
-    if (map.isStyleLoaded()) {
-      updateGrids();
-    } else {
-      map.once('load', updateGrids);
-    }
+    if (map.isStyleLoaded()) updateGrids();
+    else map.once('load', updateGrids);
   }, [municipalities, regions]);
 
-  // Posodobi osvetlitev izbrane občine
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.isStyleLoaded()) return;
-
     const source = map.getSource('selected-municipality') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedMuni ?? { type: 'FeatureCollection', features: [] });
   }, [selectedMuni]);
 
-  // Posodobi osvetlitev izbrane regije
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.isStyleLoaded()) return;
-
     const source = map.getSource('selected-region') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedRegion ?? { type: 'FeatureCollection', features: [] });
   }, [selectedRegion]);
 
-  // Vidnost slojev glede na izbrano orodje
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.isStyleLoaded()) return;
@@ -349,6 +362,45 @@ export function SeekerMap() {
     }
   }, [tab]);
 
+  const handleUseMyGpsElevation = () => {
+    if (!navigator.geolocation) {
+      alert('Brskalnik ne podpira geolokacije.');
+      return;
+    }
+    setLoadingElev(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const coords: [number, number] = [pos.coords.longitude, pos.coords.latitude];
+        setSelectedPoint(coords);
+        if (mapRef.current) {
+          mapRef.current.flyTo({ center: coords, zoom: 12 });
+          if (!markerRef.current) {
+            markerRef.current = new maplibregl.Marker({ color: '#ef4444' })
+              .setLngLat(coords)
+              .addTo(mapRef.current);
+          } else {
+            markerRef.current.setLngLat(coords);
+          }
+        }
+        try {
+          const elev = await fetchElevationAtPoint(coords);
+          setElevationMeters(elev);
+        } catch {
+          if (pos.coords.altitude !== null) {
+            setElevationMeters(Math.round(pos.coords.altitude));
+          }
+        } finally {
+          setLoadingElev(false);
+        }
+      },
+      () => {
+        setLoadingElev(false);
+        alert('Dostop do GPS lokacije ni bil odobren.');
+      },
+      { enableHighAccuracy: true }
+    );
+  };
+
   const handleApplyRadar = (isInside: boolean) => {
     if (!selectedPoint) {
       alert('Najprej tapni na zemljevid, da označiš središče radarja.');
@@ -373,6 +425,15 @@ export function SeekerMap() {
       return;
     }
     const nextArea = applyMunicipalityFilter(currentArea, selectedMuni, isSame);
+    setHistory((prev) => [...prev, nextArea]);
+  };
+
+  const handleApplyElevation = (isHigher: boolean) => {
+    if (!elevGrid) {
+      alert('Višinska mreža še ni naložena.');
+      return;
+    }
+    const nextArea = applyElevationFilter(currentArea, elevGrid, elevationMeters, isHigher);
     setHistory((prev) => [...prev, nextArea]);
   };
 
@@ -405,6 +466,9 @@ export function SeekerMap() {
       setTab('MAP');
     } else if (q.id === 'match_muni') {
       setTool('MUNICIPALITY');
+      setTab('MAP');
+    } else if (q.id === 'meas_elev') {
+      setTool('ELEVATION');
       setTab('MAP');
     }
   };
@@ -505,16 +569,16 @@ export function SeekerMap() {
             gap: '10px',
           }}
         >
-          {/* Preklopnik orodij: Radar | Regije | Občine */}
+          {/* Preklopnik orodij: Radar | Regije | Občine | Višina */}
           <div style={{ display: 'flex', gap: '4px', background: 'rgba(0,0,0,0.3)', padding: '4px', borderRadius: '12px' }}>
             <button
               onClick={() => setTool('RADAR')}
               className="btn"
               style={{
                 flex: 1,
-                padding: '6px',
+                padding: '6px 4px',
                 borderRadius: '9px',
-                fontSize: '0.78rem',
+                fontSize: '0.75rem',
                 background: tool === 'RADAR' ? 'var(--accent-seeker)' : 'transparent',
                 color: tool === 'RADAR' ? '#fff' : 'var(--text-secondary)',
               }}
@@ -526,28 +590,42 @@ export function SeekerMap() {
               className="btn"
               style={{
                 flex: 1,
-                padding: '6px',
+                padding: '6px 4px',
                 borderRadius: '9px',
-                fontSize: '0.78rem',
+                fontSize: '0.75rem',
                 background: tool === 'REGION' ? '#a855f7' : 'transparent',
                 color: tool === 'REGION' ? '#fff' : 'var(--text-secondary)',
               }}
             >
-              Regije (12)
+              Regije
             </button>
             <button
               onClick={() => setTool('MUNICIPALITY')}
               className="btn"
               style={{
                 flex: 1,
-                padding: '6px',
+                padding: '6px 4px',
                 borderRadius: '9px',
-                fontSize: '0.78rem',
+                fontSize: '0.75rem',
                 background: tool === 'MUNICIPALITY' ? '#f59e0b' : 'transparent',
                 color: tool === 'MUNICIPALITY' ? '#090d16' : 'var(--text-secondary)',
               }}
             >
-              Občine (212)
+              Občine
+            </button>
+            <button
+              onClick={() => setTool('ELEVATION')}
+              className="btn"
+              style={{
+                flex: 1,
+                padding: '6px 4px',
+                borderRadius: '9px',
+                fontSize: '0.75rem',
+                background: tool === 'ELEVATION' ? '#06b6d4' : 'transparent',
+                color: tool === 'ELEVATION' ? '#090d16' : 'var(--text-secondary)',
+              }}
+            >
+              Višina
             </button>
           </div>
 
@@ -658,9 +736,6 @@ export function SeekerMap() {
                     {selectedRegion ? getRegionName(selectedRegion) : 'Tapni regijo na zemljevidu'}
                   </div>
                 </div>
-                {!regions && (
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Nalagam meje...</span>
-                )}
               </div>
 
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -707,9 +782,6 @@ export function SeekerMap() {
                     {selectedMuni ? getMunicipalityName(selectedMuni) : 'Tapni občino na zemljevidu'}
                   </div>
                 </div>
-                {!municipalities && (
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Nalagam meje...</span>
-                )}
               </div>
 
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -740,6 +812,77 @@ export function SeekerMap() {
                   }}
                 >
                   Druga občina (Izloči)
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'ELEVATION' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                    {loadingElev ? 'MERIM VIŠINO...' : 'REFERENČNA NADMORSKA VIŠINA'}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                    <input
+                      type="number"
+                      step="10"
+                      value={elevationMeters}
+                      onChange={(e) => setElevationMeters(Number(e.target.value))}
+                      style={{
+                        width: '72px',
+                        background: 'rgba(0,0,0,0.35)',
+                        border: '1px solid var(--border-subtle)',
+                        borderRadius: '8px',
+                        padding: '4px 8px',
+                        color: '#22d3ee',
+                        fontWeight: 800,
+                        fontSize: '1rem',
+                        outline: 'none',
+                      }}
+                    />
+                    <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>m n. v.</span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={handleUseMyGpsElevation}
+                  className="btn btn-ghost"
+                  style={{ fontSize: '0.78rem', padding: '8px 10px', borderColor: '#06b6d455', color: '#22d3ee' }}
+                >
+                  📍 Moja višina
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => handleApplyElevation(true)}
+                  disabled={!elevGrid}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    color: 'white',
+                    boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)',
+                  }}
+                >
+                  Hider je VIŠJE (≥ {elevationMeters} m)
+                </button>
+                <button
+                  onClick={() => handleApplyElevation(false)}
+                  disabled={!elevGrid}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                    color: 'white',
+                    boxShadow: '0 4px 14px rgba(239, 68, 68, 0.35)',
+                  }}
+                >
+                  Hider je NIŽJE (≤ {elevationMeters} m)
                 </button>
               </div>
             </>
