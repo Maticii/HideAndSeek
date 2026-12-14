@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
+import * as turf from '@turf/turf';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   applyRadar,
@@ -187,6 +188,49 @@ export function SeekerMap() {
         source: 'playable-area',
         paint: {
           'line-color': '#059669',
+          'line-width': 2.5,
+        },
+      });
+
+      // Predogled radarja (poln krog + presek z možnim območjem)
+      map.addSource('radar-preview-circle', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
+      map.addLayer({
+        id: 'radar-preview-circle-line',
+        type: 'line',
+        source: 'radar-preview-circle',
+        paint: {
+          'line-color': '#3b82f6',
+          'line-width': 2,
+          'line-dasharray': [4, 3],
+          'line-opacity': 0.85,
+        },
+      });
+
+      map.addSource('radar-preview-intersect', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
+      map.addLayer({
+        id: 'radar-preview-intersect-fill',
+        type: 'fill',
+        source: 'radar-preview-intersect',
+        paint: {
+          'fill-color': '#3b82f6',
+          'fill-opacity': 0.35,
+        },
+      });
+
+      map.addLayer({
+        id: 'radar-preview-intersect-outline',
+        type: 'line',
+        source: 'radar-preview-intersect',
+        paint: {
+          'line-color': '#2563eb',
           'line-width': 2.5,
         },
       });
@@ -384,6 +428,34 @@ export function SeekerMap() {
     const source = map.getSource('selected-region') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedRegion ?? { type: 'FeatureCollection', features: [] });
   }, [selectedRegion]);
+
+  // Predogled radarja (krog okoli selectedPoint + presek z currentArea)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    const circleSrc = map.getSource('radar-preview-circle') as maplibregl.GeoJSONSource | undefined;
+    const intersectSrc = map.getSource('radar-preview-intersect') as maplibregl.GeoJSONSource | undefined;
+    if (!circleSrc || !intersectSrc) return;
+
+    const empty: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+
+    if (tool !== 'RADAR' || !selectedPoint || radiusKm <= 0) {
+      circleSrc.setData(empty);
+      intersectSrc.setData(empty);
+      return;
+    }
+
+    const circle = turf.circle(selectedPoint, radiusKm, { steps: 72, units: 'kilometers' });
+    circleSrc.setData(circle);
+
+    if (currentArea) {
+      const intersection = turf.intersect(turf.featureCollection([currentArea, circle]));
+      intersectSrc.setData(intersection ?? empty);
+    } else {
+      intersectSrc.setData(empty);
+    }
+  }, [tool, selectedPoint, radiusKm, currentArea]);
 
   useEffect(() => {
     const map = mapRef.current;
