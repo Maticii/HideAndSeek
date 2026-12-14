@@ -26,15 +26,17 @@ import {
 } from '../geo/regions';
 import {
   applyElevationFilter,
+  estimateElevationFromGrid,
   fetchElevationAtPoint,
   loadElevationGrid,
-  estimateElevationFromGrid,
   type ElevationGridData,
 } from '../geo/elevation';
 import { QuestionList } from './QuestionList';
 import { SEEKER_QUESTIONS, type SeekerQuestion } from './questions';
+import { SeekTimer } from './SeekTimer';
 
 const QUICK_RADII = [0.5, 1, 3, 5, 10, 25, 50];
+const SLOVENIA_AREA_KM2 = 20273;
 
 export function SeekerMap() {
   const mapContainer = useRef<HTMLDivElement | null>(null);
@@ -43,6 +45,7 @@ export function SeekerMap() {
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
   const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY' | 'ELEVATION'>('RADAR');
+  const [timerResetKey, setTimerResetKey] = useState(0);
 
   const [history, setHistory] = useState<PlayableArea[]>(() => {
     const saved = localStorage.getItem('seeker_area_history');
@@ -57,20 +60,19 @@ export function SeekerMap() {
   const [selectedPoint, setSelectedPoint] = useState<[number, number] | null>(null);
   const [radiusKm, setRadiusKm] = useState<number>(10);
 
-  // Občine
   const [municipalities, setMunicipalities] = useState<MunicipalitiesCollection | null>(null);
   const [selectedMuni, setSelectedMuni] = useState<MunicipalityFeature | null>(null);
 
-  // Regije
   const [regions, setRegions] = useState<RegionsCollection | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<RegionFeature | null>(null);
 
-  // Nadmorska višina
   const [elevGrid, setElevGrid] = useState<ElevationGridData | null>(null);
   const [elevationMeters, setElevationMeters] = useState<number>(300);
   const [loadingElev, setLoadingElev] = useState<boolean>(false);
 
   const currentArea = history[history.length - 1] ?? null;
+  const areaSqKm = getAreaSqKm(currentArea);
+  const areaPercent = Math.min(100, Math.round((areaSqKm / SLOVENIA_AREA_KM2) * 100));
 
   useEffect(() => {
     if (history.length === 0) {
@@ -104,7 +106,6 @@ export function SeekerMap() {
     localStorage.setItem('seeker_asked_questions', JSON.stringify(askedIds));
   }, [askedIds]);
 
-  // Ob kliku na zemljevid posodobi občino, regijo in nadmorsko višino
   useEffect(() => {
     if (selectedPoint && municipalities) {
       setSelectedMuni(findMunicipalityAtPoint(municipalities, selectedPoint));
@@ -119,11 +120,9 @@ export function SeekerMap() {
     }
 
     if (selectedPoint) {
-      // 1. Takojšnja offline ocena iz naložene mreže (0 ms)
       if (elevGrid) {
         setElevationMeters(estimateElevationFromGrid(elevGrid, selectedPoint));
       }
-      // 2. Natančna dopolnitev prek API-ja
       setLoadingElev(true);
       fetchElevationAtPoint(selectedPoint, elevGrid)
         .then((m) => setElevationMeters(m))
@@ -178,7 +177,6 @@ export function SeekerMap() {
         },
       });
 
-      // Sloj za regije
       map.addSource('regions-grid', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -223,7 +221,6 @@ export function SeekerMap() {
         },
       });
 
-      // Sloj za občine
       map.addSource('municipalities-grid', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -383,7 +380,7 @@ export function SeekerMap() {
           }
         }
         try {
-          const elev = await fetchElevationAtPoint(coords);
+          const elev = await fetchElevationAtPoint(coords, elevGrid);
           setElevationMeters(elev);
         } catch {
           if (pos.coords.altitude !== null) {
@@ -444,9 +441,11 @@ export function SeekerMap() {
   };
 
   const handleReset = async () => {
-    if (confirm('Ponastavim celotno igro (območje Slovenije IN vsa vprašanja)?')) {
+    if (confirm('Ponastavim celotno igro (območje Slovenije, vprašanja IN čas)?')) {
       localStorage.removeItem('seeker_area_history');
       localStorage.removeItem('seeker_asked_questions');
+      localStorage.removeItem('seeker_timer_state');
+      setTimerResetKey((k) => k + 1);
       setAskedIds([]);
       const sloArea = await loadSloveniaBounds().catch(() => createInitialBounds());
       setHistory([sloArea]);
@@ -479,7 +478,7 @@ export function SeekerMap() {
 
   return (
     <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-      {/* Zgornji lebdeči HUD */}
+      {/* Zgornji lebdeči HUD (2 pregledni vrstici) */}
       <div
         className="glass-panel"
         style={{
@@ -488,32 +487,47 @@ export function SeekerMap() {
           left: tab === 'MAP' ? '12px' : '0',
           right: tab === 'MAP' ? '12px' : '0',
           zIndex: 15,
-          borderRadius: tab === 'MAP' ? '16px' : '0',
-          padding: '10px 14px',
+          borderRadius: tab === 'MAP' ? '18px' : '0',
+          padding: '10px 12px',
           display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
+          flexDirection: 'column',
           gap: '8px',
         }}
       >
-        <div>
-          <div style={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
-            Možno območje
+        {/* 1. vrstica: Preostalo območje + Štoparica */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+          <div
+            style={{
+              padding: '5px 10px',
+              borderRadius: '12px',
+              background: 'rgba(16, 185, 129, 0.12)',
+              border: '1px solid rgba(16, 185, 129, 0.3)',
+            }}
+          >
+            <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#6ee7b7', fontWeight: 700, lineHeight: 1.1 }}>
+              Možno območje ({areaPercent} %)
+            </div>
+            <div style={{ fontSize: '0.98rem', fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: '#34d399', lineHeight: 1.2 }}>
+              {areaSqKm.toLocaleString('sl-SI')} <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>km²</span>
+            </div>
           </div>
-          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#34d399' }}>
-            {getAreaSqKm(currentArea).toLocaleString('sl-SI')} <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>km²</span>
-          </div>
+
+          <SeekTimer key={timerResetKey} />
         </div>
 
+        {/* 2. vrstica: Akcijski gumbi (Vprašanja, Razveljavi, Reset) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <button
             onClick={() => setTab(tab === 'MAP' ? 'QUESTIONS' : 'MAP')}
             className="btn"
             style={{
+              flex: 1,
               padding: '8px 12px',
+              borderRadius: '11px',
               background: tab === 'QUESTIONS' ? 'var(--warning)' : 'var(--accent-seeker)',
               color: tab === 'QUESTIONS' ? '#090d16' : '#fff',
               fontSize: '0.82rem',
+              justifyContent: 'center',
               boxShadow: tab === 'QUESTIONS' ? 'none' : '0 4px 12px var(--accent-seeker-glow)',
             }}
           >
@@ -523,25 +537,37 @@ export function SeekerMap() {
                 <span
                   style={{
                     background: 'rgba(0,0,0,0.28)',
-                    padding: '2px 6px',
+                    padding: '2px 7px',
                     borderRadius: '8px',
-                    fontSize: '0.75rem',
+                    fontSize: '0.74rem',
+                    fontVariantNumeric: 'tabular-nums',
                   }}
                 >
                   {askedIds.length}/{SEEKER_QUESTIONS.length}
                 </span>
               </>
             ) : (
-              '← Zemljevid'
+              '← Nazaj na zemljevid'
             )}
           </button>
 
           {tab === 'MAP' && (
             <>
-              <button onClick={handleUndo} disabled={history.length <= 1} className="btn btn-ghost" title="Razveljavi">
+              <button
+                onClick={handleUndo}
+                disabled={history.length <= 1}
+                className="btn btn-ghost"
+                title="Razveljavi zadnji filter"
+                style={{ padding: '8px 11px', borderRadius: '11px' }}
+              >
                 ↩
               </button>
-              <button onClick={handleReset} className="btn btn-ghost" title="Ponastavi igro">
+              <button
+                onClick={handleReset}
+                className="btn btn-ghost"
+                title="Ponastavi celotno igro"
+                style={{ padding: '8px 11px', borderRadius: '11px', color: '#fca5a5', borderColor: 'rgba(239, 68, 68, 0.25)' }}
+              >
                 Reset
               </button>
             </>
@@ -562,93 +588,65 @@ export function SeekerMap() {
             left: '12px',
             right: '12px',
             zIndex: 10,
-            borderRadius: '18px',
+            borderRadius: '20px',
             padding: '12px 14px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '10px',
+            gap: '11px',
           }}
         >
-          {/* Preklopnik orodij: Radar | Regije | Občine | Višina */}
-          <div style={{ display: 'flex', gap: '4px', background: 'rgba(0,0,0,0.3)', padding: '4px', borderRadius: '12px' }}>
-            <button
-              onClick={() => setTool('RADAR')}
-              className="btn"
-              style={{
-                flex: 1,
-                padding: '6px 4px',
-                borderRadius: '9px',
-                fontSize: '0.75rem',
-                background: tool === 'RADAR' ? 'var(--accent-seeker)' : 'transparent',
-                color: tool === 'RADAR' ? '#fff' : 'var(--text-secondary)',
-              }}
-            >
-              Radar
-            </button>
-            <button
-              onClick={() => setTool('REGION')}
-              className="btn"
-              style={{
-                flex: 1,
-                padding: '6px 4px',
-                borderRadius: '9px',
-                fontSize: '0.75rem',
-                background: tool === 'REGION' ? '#a855f7' : 'transparent',
-                color: tool === 'REGION' ? '#fff' : 'var(--text-secondary)',
-              }}
-            >
-              Regije
-            </button>
-            <button
-              onClick={() => setTool('MUNICIPALITY')}
-              className="btn"
-              style={{
-                flex: 1,
-                padding: '6px 4px',
-                borderRadius: '9px',
-                fontSize: '0.75rem',
-                background: tool === 'MUNICIPALITY' ? '#f59e0b' : 'transparent',
-                color: tool === 'MUNICIPALITY' ? '#090d16' : 'var(--text-secondary)',
-              }}
-            >
-              Občine
-            </button>
-            <button
-              onClick={() => setTool('ELEVATION')}
-              className="btn"
-              style={{
-                flex: 1,
-                padding: '6px 4px',
-                borderRadius: '9px',
-                fontSize: '0.75rem',
-                background: tool === 'ELEVATION' ? '#06b6d4' : 'transparent',
-                color: tool === 'ELEVATION' ? '#090d16' : 'var(--text-secondary)',
-              }}
-            >
-              Višina
-            </button>
+          {/* Preklopnik orodij */}
+          <div style={{ display: 'flex', gap: '4px', background: 'rgba(0,0,0,0.35)', padding: '4px', borderRadius: '13px' }}>
+            {[
+              { id: 'RADAR', label: 'Radar', activeBg: 'var(--accent-seeker)', activeColor: '#fff' },
+              { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
+              { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
+              { id: 'ELEVATION', label: 'Višina', activeBg: '#06b6d4', activeColor: '#090d16' },
+            ].map((item) => {
+              const isActive = tool === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setTool(item.id as typeof tool)}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '7px 4px',
+                    borderRadius: '9px',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    background: isActive ? item.activeBg : 'transparent',
+                    color: isActive ? item.activeColor : 'var(--text-secondary)',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
           {tool === 'RADAR' && (
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
                   <span
                     style={{
                       width: '8px',
                       height: '8px',
                       borderRadius: '50%',
                       background: selectedPoint ? '#ef4444' : '#64748b',
+                      boxShadow: selectedPoint ? '0 0 8px #ef4444' : 'none',
                     }}
                   />
-                  <span style={{ fontSize: '0.8rem', color: selectedPoint ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: 500 }}>
+                  <span style={{ fontSize: '0.8rem', fontVariantNumeric: 'tabular-nums', color: selectedPoint ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: 500 }}>
                     {selectedPoint
                       ? `${selectedPoint[1].toFixed(4)}° N, ${selectedPoint[0].toFixed(4)}° E`
                       : 'Tapni na zemljevid za središče'}
                   </span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(0,0,0,0.35)', padding: '4px 8px', borderRadius: '10px', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(0,0,0,0.4)', padding: '5px 9px', borderRadius: '10px', border: '1px solid var(--border-subtle)' }}>
                   <input
                     type="number"
                     step="0.5"
@@ -660,13 +658,13 @@ export function SeekerMap() {
                       background: 'transparent',
                       border: 'none',
                       color: 'white',
-                      fontWeight: 700,
-                      fontSize: '0.9rem',
+                      fontWeight: 800,
+                      fontSize: '0.92rem',
                       textAlign: 'right',
                       outline: 'none',
                     }}
                   />
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>km</span>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 700 }}>km</span>
                 </div>
               </div>
 
@@ -682,7 +680,7 @@ export function SeekerMap() {
                         padding: '5px 10px',
                         borderRadius: '8px',
                         fontSize: '0.78rem',
-                        background: active ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255,255,255,0.05)',
+                        background: active ? 'rgba(59, 130, 246, 0.28)' : 'rgba(255,255,255,0.05)',
                         border: active ? '1px solid var(--accent-seeker)' : '1px solid transparent',
                         color: active ? '#93c5fd' : 'var(--text-secondary)',
                         whiteSpace: 'nowrap',
@@ -701,12 +699,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #10b981, #059669)',
                     color: 'white',
                     boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)',
                   }}
                 >
-                  Znotraj (Hit)
+                  ✓ Znotraj (Hit)
                 </button>
                 <button
                   onClick={() => handleApplyRadar(false)}
@@ -714,12 +713,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #ef4444, #dc2626)',
                     color: 'white',
                     boxShadow: '0 4px 14px rgba(239, 68, 68, 0.35)',
                   }}
                 >
-                  Zunaj (Miss)
+                  ✕ Zunaj (Miss)
                 </button>
               </div>
             </>
@@ -727,12 +727,12 @@ export function SeekerMap() {
 
           {tool === 'REGION' && (
             <>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 2px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '2px 4px' }}>
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
                     IZBRANA STATISTIČNA REGIJA
                   </div>
-                  <div style={{ fontSize: '1rem', fontWeight: 800, color: selectedRegion ? '#c084fc' : 'var(--text-secondary)' }}>
+                  <div style={{ fontSize: '1.02rem', fontWeight: 800, color: selectedRegion ? '#c084fc' : 'var(--text-secondary)' }}>
                     {selectedRegion ? getRegionName(selectedRegion) : 'Tapni regijo na zemljevidu'}
                   </div>
                 </div>
@@ -746,12 +746,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #10b981, #059669)',
                     color: 'white',
                     boxShadow: selectedRegion ? '0 4px 14px rgba(16, 185, 129, 0.35)' : 'none',
                   }}
                 >
-                  Ista regija (Obdrži)
+                  ✓ Ista regija
                 </button>
                 <button
                   onClick={() => handleApplyRegion(false)}
@@ -760,12 +761,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #ef4444, #dc2626)',
                     color: 'white',
                     boxShadow: selectedRegion ? '0 4px 14px rgba(239, 68, 68, 0.35)' : 'none',
                   }}
                 >
-                  Druga regija (Izloči)
+                  ✕ Druga regija
                 </button>
               </div>
             </>
@@ -773,12 +775,12 @@ export function SeekerMap() {
 
           {tool === 'MUNICIPALITY' && (
             <>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 2px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '2px 4px' }}>
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
                     IZBRANA OBČINA
                   </div>
-                  <div style={{ fontSize: '1rem', fontWeight: 800, color: selectedMuni ? '#fbbf24' : 'var(--text-secondary)' }}>
+                  <div style={{ fontSize: '1.02rem', fontWeight: 800, color: selectedMuni ? '#fbbf24' : 'var(--text-secondary)' }}>
                     {selectedMuni ? getMunicipalityName(selectedMuni) : 'Tapni občino na zemljevidu'}
                   </div>
                 </div>
@@ -792,12 +794,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #10b981, #059669)',
                     color: 'white',
                     boxShadow: selectedMuni ? '0 4px 14px rgba(16, 185, 129, 0.35)' : 'none',
                   }}
                 >
-                  Ista občina (Obdrži)
+                  ✓ Ista občina
                 </button>
                 <button
                   onClick={() => handleApplyMunicipality(false)}
@@ -806,12 +809,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #ef4444, #dc2626)',
                     color: 'white',
                     boxShadow: selectedMuni ? '0 4px 14px rgba(239, 68, 68, 0.35)' : 'none',
                   }}
                 >
-                  Druga občina (Izloči)
+                  ✕ Druga občina
                 </button>
               </div>
             </>
@@ -821,35 +825,35 @@ export function SeekerMap() {
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                    {loadingElev ? 'MERIM VIŠINO...' : 'REFERENČNA NADMORSKA VIŠINA'}
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    {loadingElev ? 'MERIM VIŠINO...' : 'REFERENČNA VIŠINA'}
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px' }}>
                     <input
                       type="number"
                       step="10"
                       value={elevationMeters}
                       onChange={(e) => setElevationMeters(Number(e.target.value))}
                       style={{
-                        width: '72px',
-                        background: 'rgba(0,0,0,0.35)',
+                        width: '74px',
+                        background: 'rgba(0,0,0,0.4)',
                         border: '1px solid var(--border-subtle)',
-                        borderRadius: '8px',
-                        padding: '4px 8px',
+                        borderRadius: '9px',
+                        padding: '5px 8px',
                         color: '#22d3ee',
                         fontWeight: 800,
                         fontSize: '1rem',
                         outline: 'none',
                       }}
                     />
-                    <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>m n. v.</span>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 700 }}>m n. v.</span>
                   </div>
                 </div>
 
                 <button
                   onClick={handleUseMyGpsElevation}
                   className="btn btn-ghost"
-                  style={{ fontSize: '0.78rem', padding: '8px 10px', borderColor: '#06b6d455', color: '#22d3ee' }}
+                  style={{ fontSize: '0.78rem', padding: '8px 11px', borderRadius: '11px', borderColor: 'rgba(6, 182, 212, 0.4)', color: '#22d3ee' }}
                 >
                   📍 Moja višina
                 </button>
@@ -863,12 +867,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #10b981, #059669)',
                     color: 'white',
                     boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)',
                   }}
                 >
-                  Hider je VIŠJE (≥ {elevationMeters} m)
+                  ↑ Višje (≥ {elevationMeters} m)
                 </button>
                 <button
                   onClick={() => handleApplyElevation(false)}
@@ -877,12 +882,13 @@ export function SeekerMap() {
                   style={{
                     flex: 1,
                     padding: '11px',
+                    borderRadius: '12px',
                     background: 'linear-gradient(135deg, #ef4444, #dc2626)',
                     color: 'white',
                     boxShadow: '0 4px 14px rgba(239, 68, 68, 0.35)',
                   }}
                 >
-                  Hider je NIŽJE (≤ {elevationMeters} m)
+                  ↓ Nižje (≤ {elevationMeters} m)
                 </button>
               </div>
             </>
