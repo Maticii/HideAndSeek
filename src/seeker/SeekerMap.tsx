@@ -38,6 +38,8 @@ import { SeekTimer } from './SeekTimer';
 const QUICK_RADII = [0.5, 1, 3, 5, 10, 25, 50];
 const SLOVENIA_AREA_KM2 = 20273;
 
+
+
 export function SeekerMap() {
   const mapContainer = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -47,10 +49,22 @@ export function SeekerMap() {
   const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY' | 'ELEVATION'>('RADAR');
   const [timerResetKey, setTimerResetKey] = useState(0);
 
+  const [showChurches, setShowChurches] = useState<boolean>(true);
+
   const [history, setHistory] = useState<PlayableArea[]>(() => {
     const saved = localStorage.getItem('seeker_area_history');
     return saved ? JSON.parse(saved) : [];
   });
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+    const vis = showChurches ? 'visible' : 'none';
+    if (map.getLayer('churches-circle')) {
+        map.setLayoutProperty('churches-circle', 'visibility', vis);
+        map.setLayoutProperty('churches-label', 'visibility', vis);
+    }
+  }, [showChurches]);
 
   const [askedIds, setAskedIds] = useState<string[]>(() => {
     const saved = localStorage.getItem('seeker_asked_questions');
@@ -262,6 +276,44 @@ export function SeekerMap() {
         paint: {
           'line-color': '#d97706',
           'line-width': 2.5,
+        },
+      });
+
+      // Sloj za cerkve v Sloveniji
+      map.addSource('churches', {
+        type: 'geojson',
+        data: '/data/churches.geojson',
+      });
+
+      map.addLayer({
+        id: 'churches-circle',
+        type: 'circle',
+        source: 'churches',
+        paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 2.2, 11, 4.5, 14, 7],
+        'circle-color': '#f43f5e',
+        'circle-stroke-width': 1.2,
+        'circle-stroke-color': '#ffffff',
+        'circle-opacity': 0.88,
+        },
+      });
+
+      map.addLayer({
+        id: 'churches-label',
+        type: 'symbol',
+        source: 'churches',
+        minzoom: 12,
+        layout: {
+        'text-field': ['get', 'name'],
+        'text-size': 11,
+        'text-offset': [0, 1.1],
+        'text-anchor': 'top',
+        'text-optional': true,
+        },
+        paint: {
+        'text-color': '#881337',
+        'text-halo-color': '#ffffff',
+        'text-halo-width': 1.5,
         },
       });
     });
@@ -572,6 +624,25 @@ export function SeekerMap() {
               </button>
             </>
           )}
+
+          {tab === 'MAP' && (
+            <>
+                <button
+                onClick={() => setShowChurches((v) => !v)}
+                className="btn btn-ghost"
+                title="Prikaži ali skrij cerkve"
+                style={{
+                    padding: '8px 10px',
+                    borderRadius: '11px',
+                    background: showChurches ? 'rgba(244, 63, 94, 0.18)' : undefined,
+                    borderColor: showChurches ? 'rgba(244, 63, 94, 0.45)' : undefined,
+                    color: showChurches ? '#fda4af' : 'var(--text-secondary)',
+                }}
+                >
+                ⛪
+                </button>
+            </>
+            )}
         </div>
       </div>
 
