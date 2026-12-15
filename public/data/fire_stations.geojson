@@ -13,7 +13,7 @@
       "properties": {
         "id": "pgd_relation/17577674",
         "name": "PGD Ljubljana-Trnovo",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -29,7 +29,7 @@
       "properties": {
         "id": "pgd_way/77170135",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 337,
         "kind": "pgd"
       }
     },
@@ -45,7 +45,7 @@
       "properties": {
         "id": "pgd_way/96425246",
         "name": "PGD Vrhnika",
-        "elev": 0,
+        "elev": 302,
         "kind": "pgd"
       }
     },
@@ -61,7 +61,7 @@
       "properties": {
         "id": "pgd_way/106082059",
         "name": "Prostovoljno gasilsko društvo Maribor-Pobrežje",
-        "elev": 0,
+        "elev": 257,
         "kind": "pgd"
       }
     },
@@ -77,7 +77,7 @@
       "properties": {
         "id": "pgd_way/108524894",
         "name": "Prostovoljno gasilsko društvo Brezje",
-        "elev": 0,
+        "elev": 266,
         "kind": "pgd"
       }
     },
@@ -93,7 +93,7 @@
       "properties": {
         "id": "pgd_way/112395304",
         "name": "PGD Hotinja Vas",
-        "elev": 0,
+        "elev": 268,
         "kind": "pgd"
       }
     },
@@ -109,7 +109,7 @@
       "properties": {
         "id": "pgd_way/119761911",
         "name": "PGD Velesovo",
-        "elev": 0,
+        "elev": 450,
         "kind": "pgd"
       }
     },
@@ -125,7 +125,7 @@
       "properties": {
         "id": "pgd_way/120430397",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 401,
         "kind": "pgd"
       }
     },
@@ -141,7 +141,7 @@
       "properties": {
         "id": "pgd_way/120439297",
         "name": "PGD Cerklje",
-        "elev": 0,
+        "elev": 399,
         "kind": "pgd"
       }
     },
@@ -157,7 +157,7 @@
       "properties": {
         "id": "pgd_way/120562297",
         "name": "PGD Zalog pri Cerkljah",
-        "elev": 0,
+        "elev": 370,
         "kind": "pgd"
       }
     },
@@ -173,7 +173,7 @@
       "properties": {
         "id": "pgd_way/120983288",
         "name": "PGD Voklo",
-        "elev": 0,
+        "elev": 375,
         "kind": "pgd"
       }
     },
@@ -189,7 +189,7 @@
       "properties": {
         "id": "pgd_way/121103264",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 370,
         "kind": "pgd"
       }
     },
@@ -205,7 +205,7 @@
       "properties": {
         "id": "pgd_way/121380201",
         "name": "PGD Hotemaže",
-        "elev": 0,
+        "elev": 464,
         "kind": "pgd"
       }
     },
@@ -221,7 +221,7 @@
       "properties": {
         "id": "pgd_way/121713497",
         "name": "PGD Smlednik",
-        "elev": 0,
+        "elev": 373,
         "kind": "pgd"
       }
     },
@@ -237,7 +237,7 @@
       "properties": {
         "id": "pgd_way/121806733",
         "name": "PGD Zbilje",
-        "elev": 0,
+        "elev": 408,
         "kind": "pgd"
       }
     },
@@ -253,7 +253,7 @@
       "properties": {
         "id": "pgd_way/121876436",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 343,
         "kind": "pgd"
       }
     },
@@ -269,7 +269,7 @@
       "properties": {
         "id": "pgd_way/121898940",
         "name": "PGD Vodice",
-        "elev": 0,
+        "elev": 339,
         "kind": "pgd"
       }
     },
@@ -285,7 +285,7 @@
       "properties": {
         "id": "pgd_way/122255386",
         "name": "PGD Komenda",
-        "elev": 0,
+        "elev": 344,
         "kind": "pgd"
       }
     },
@@ -301,7 +301,7 @@
       "properties": {
         "id": "pgd_way/122399348",
         "name": "PGD Topole",
-        "elev": 0,
+        "elev": 359,
         "kind": "pgd"
       }
     },
@@ -317,7 +317,7 @@
       "properties": {
         "id": "pgd_way/127456736",
         "name": "PGD Pragersko",
-        "elev": 0,
+        "elev": 250,
         "kind": "pgd"
       }
     },
@@ -333,7 +333,7 @@
       "properties": {
         "id": "pgd_way/143763703",
         "name": "Prostovoljno gasilsko društvo Rogatec",
-        "elev": 0,
+        "elev": 337,
         "kind": "pgd"
       }
     },
@@ -349,7 +349,7 @@
       "properties": {
         "id": "pgd_way/144233794",
         "name": "Gasilski dom PGD Sevnica",
-        "elev": 0,
+        "elev": 298,
         "kind": "pgd"
       }
     },
@@ -365,7 +365,7 @@
       "properties": {
         "id": "pgd_node/153427324",
         "name": "PGD Dramlje",
-        "elev": 0,
+        "elev": 311,
         "kind": "pgd"
       }
     },
@@ -381,7 +381,7 @@
       "properties": {
         "id": "pgd_way/154549233",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -397,7 +397,7 @@
       "properties": {
         "id": "pgd_way/156942176",
         "name": "Gasilski dom Radvanje",
-        "elev": 0,
+        "elev": 312,
         "kind": "pgd"
       }
     },
@@ -413,7 +413,7 @@
       "properties": {
         "id": "pgd_way/160223022",
         "name": "PGD Dravlje",
-        "elev": 0,
+        "elev": 309,
         "kind": "pgd"
       }
     },
@@ -429,7 +429,7 @@
       "properties": {
         "id": "pgd_way/161298725",
         "name": "Gasilski dom Kobarid",
-        "elev": 0,
+        "elev": 464,
         "kind": "pgd"
       }
     },
@@ -445,7 +445,7 @@
       "properties": {
         "id": "pgd_way/169829646",
         "name": "Zavod za gasilno in reševalno službo Sežana",
-        "elev": 0,
+        "elev": 366,
         "kind": "pgd"
       }
     },
@@ -461,7 +461,7 @@
       "properties": {
         "id": "pgd_way/169829662",
         "name": "Prostovoljno gasilsko društvo Sežana",
-        "elev": 0,
+        "elev": 366,
         "kind": "pgd"
       }
     },
@@ -477,7 +477,7 @@
       "properties": {
         "id": "pgd_way/172265809",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 103,
         "kind": "pgd"
       }
     },
@@ -493,7 +493,7 @@
       "properties": {
         "id": "pgd_way/172379909",
         "name": "Gasilska brigada Maribor",
-        "elev": 0,
+        "elev": 270,
         "kind": "pgd"
       }
     },
@@ -509,7 +509,7 @@
       "properties": {
         "id": "pgd_way/173743934",
         "name": "PGD Benedikt",
-        "elev": 0,
+        "elev": 285,
         "kind": "pgd"
       }
     },
@@ -525,7 +525,7 @@
       "properties": {
         "id": "pgd_way/181600926",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 214,
         "kind": "pgd"
       }
     },
@@ -541,7 +541,7 @@
       "properties": {
         "id": "pgd_way/193456705",
         "name": "Gasilska postaja",
-        "elev": 0,
+        "elev": 14,
         "kind": "pgd"
       }
     },
@@ -557,7 +557,7 @@
       "properties": {
         "id": "pgd_way/195014822",
         "name": "Gasilci Materija",
-        "elev": 0,
+        "elev": 557,
         "kind": "pgd"
       }
     },
@@ -573,7 +573,7 @@
       "properties": {
         "id": "pgd_way/197175309",
         "name": "Gasilski dom Hrvatini",
-        "elev": 0,
+        "elev": 108,
         "kind": "pgd"
       }
     },
@@ -589,7 +589,7 @@
       "properties": {
         "id": "pgd_way/206394383",
         "name": "PGD Borovnica",
-        "elev": 0,
+        "elev": 535,
         "kind": "pgd"
       }
     },
@@ -605,7 +605,7 @@
       "properties": {
         "id": "pgd_way/206450711",
         "name": "Gasilski dom Sv. Ana",
-        "elev": 0,
+        "elev": 295,
         "kind": "pgd"
       }
     },
@@ -621,7 +621,7 @@
       "properties": {
         "id": "pgd_way/208622698",
         "name": "PGD Breg-Pako",
-        "elev": 0,
+        "elev": 400,
         "kind": "pgd"
       }
     },
@@ -637,7 +637,7 @@
       "properties": {
         "id": "pgd_way/211923896",
         "name": "PGD Prekopa-Čeplje-Stopnik",
-        "elev": 0,
+        "elev": 447,
         "kind": "pgd"
       }
     },
@@ -653,7 +653,7 @@
       "properties": {
         "id": "pgd_way/216527719",
         "name": "PGD Vransko",
-        "elev": 0,
+        "elev": 596,
         "kind": "pgd"
       }
     },
@@ -669,7 +669,7 @@
       "properties": {
         "id": "pgd_way/220959063",
         "name": "Gasilska zveza Izola",
-        "elev": 0,
+        "elev": 93,
         "kind": "pgd"
       }
     },
@@ -685,7 +685,7 @@
       "properties": {
         "id": "pgd_way/221895930",
         "name": "PGD Vipava",
-        "elev": 0,
+        "elev": 228,
         "kind": "pgd"
       }
     },
@@ -701,7 +701,7 @@
       "properties": {
         "id": "pgd_way/224079131",
         "name": "Dom Gasilcev",
-        "elev": 0,
+        "elev": 671,
         "kind": "pgd"
       }
     },
@@ -717,7 +717,7 @@
       "properties": {
         "id": "pgd_way/224655738",
         "name": "PGD Beltinci",
-        "elev": 0,
+        "elev": 179,
         "kind": "pgd"
       }
     },
@@ -733,7 +733,7 @@
       "properties": {
         "id": "pgd_way/225015955",
         "name": "PGD Loka pri Mengšu",
-        "elev": 0,
+        "elev": 322,
         "kind": "pgd"
       }
     },
@@ -749,7 +749,7 @@
       "properties": {
         "id": "pgd_way/225409291",
         "name": "PGD Starše",
-        "elev": 0,
+        "elev": 239,
         "kind": "pgd"
       }
     },
@@ -765,7 +765,7 @@
       "properties": {
         "id": "pgd_way/229791259",
         "name": "PGD Bukovica-Utik",
-        "elev": 0,
+        "elev": 332,
         "kind": "pgd"
       }
     },
@@ -781,7 +781,7 @@
       "properties": {
         "id": "pgd_way/231258283",
         "name": "PGD SLAPE",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -797,7 +797,7 @@
       "properties": {
         "id": "pgd_way/232877319",
         "name": "PGD Škofljica",
-        "elev": 0,
+        "elev": 339,
         "kind": "pgd"
       }
     },
@@ -813,7 +813,7 @@
       "properties": {
         "id": "pgd_way/237300891",
         "name": "PGD Polje",
-        "elev": 0,
+        "elev": 332,
         "kind": "pgd"
       }
     },
@@ -829,7 +829,7 @@
       "properties": {
         "id": "pgd_way/239234680",
         "name": "PGD Bizovik",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -845,7 +845,7 @@
       "properties": {
         "id": "pgd_way/240513804",
         "name": "PGD Korte – enota Malija",
-        "elev": 0,
+        "elev": 224,
         "kind": "pgd"
       }
     },
@@ -861,7 +861,7 @@
       "properties": {
         "id": "pgd_way/241916709",
         "name": "PGD Bohova",
-        "elev": 0,
+        "elev": 281,
         "kind": "pgd"
       }
     },
@@ -877,7 +877,7 @@
       "properties": {
         "id": "pgd_way/242287068",
         "name": "PGD Celje - Gaberje",
-        "elev": 0,
+        "elev": 243,
         "kind": "pgd"
       }
     },
@@ -893,7 +893,7 @@
       "properties": {
         "id": "pgd_way/242642544",
         "name": "Gasilski dom Brekovice",
-        "elev": 0,
+        "elev": 528,
         "kind": "pgd"
       }
     },
@@ -909,7 +909,7 @@
       "properties": {
         "id": "pgd_way/245686461",
         "name": "PGD Šempeter pri Gorici",
-        "elev": 0,
+        "elev": 133,
         "kind": "pgd"
       }
     },
@@ -925,7 +925,7 @@
       "properties": {
         "id": "pgd_way/249508780",
         "name": "PGD Zalog-Spodnji Kašelj",
-        "elev": 0,
+        "elev": 274,
         "kind": "pgd"
       }
     },
@@ -941,7 +941,7 @@
       "properties": {
         "id": "pgd_way/249672194",
         "name": "PGD Stoperce",
-        "elev": 0,
+        "elev": 314,
         "kind": "pgd"
       }
     },
@@ -957,7 +957,7 @@
       "properties": {
         "id": "pgd_way/249806425",
         "name": "Gasilski dom Stanežiče - Dvor",
-        "elev": 0,
+        "elev": 364,
         "kind": "pgd"
       }
     },
@@ -973,7 +973,7 @@
       "properties": {
         "id": "pgd_way/250116424",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 189,
         "kind": "pgd"
       }
     },
@@ -989,7 +989,7 @@
       "properties": {
         "id": "pgd_way/252763171",
         "name": "PGD Zidani Most",
-        "elev": 0,
+        "elev": 572,
         "kind": "pgd"
       }
     },
@@ -1005,7 +1005,7 @@
       "properties": {
         "id": "pgd_way/255612876",
         "name": "Gasilski dom Dražgoše",
-        "elev": 0,
+        "elev": 965,
         "kind": "pgd"
       }
     },
@@ -1021,7 +1021,7 @@
       "properties": {
         "id": "pgd_way/255913180",
         "name": "PGD Gederovci",
-        "elev": 0,
+        "elev": 201,
         "kind": "pgd"
       }
     },
@@ -1037,7 +1037,7 @@
       "properties": {
         "id": "pgd_way/256008829",
         "name": "PGD Tacen",
-        "elev": 0,
+        "elev": 413,
         "kind": "pgd"
       }
     },
@@ -1053,7 +1053,7 @@
       "properties": {
         "id": "pgd_way/263840914",
         "name": "PGD Vižmarje Brod",
-        "elev": 0,
+        "elev": 330,
         "kind": "pgd"
       }
     },
@@ -1069,7 +1069,7 @@
       "properties": {
         "id": "pgd_way/264161891",
         "name": "PGD Moravče",
-        "elev": 0,
+        "elev": 436,
         "kind": "pgd"
       }
     },
@@ -1085,7 +1085,7 @@
       "properties": {
         "id": "pgd_way/266903211",
         "name": "PGD Škofja Loka",
-        "elev": 0,
+        "elev": 411,
         "kind": "pgd"
       }
     },
@@ -1101,7 +1101,7 @@
       "properties": {
         "id": "pgd_way/266905202",
         "name": "PGD Ljubljana Šentvid",
-        "elev": 0,
+        "elev": 318,
         "kind": "pgd"
       }
     },
@@ -1117,7 +1117,7 @@
       "properties": {
         "id": "pgd_way/271263282",
         "name": "PGD Ljubljana Barje",
-        "elev": 0,
+        "elev": 295,
         "kind": "pgd"
       }
     },
@@ -1133,7 +1133,7 @@
       "properties": {
         "id": "pgd_way/272210205",
         "name": "Prostovoljno gasilsko društvo Račje selo",
-        "elev": 0,
+        "elev": 286,
         "kind": "pgd"
       }
     },
@@ -1149,7 +1149,7 @@
       "properties": {
         "id": "pgd_way/276005510",
         "name": "PGD Gunclje - Male Vižmarje",
-        "elev": 0,
+        "elev": 341,
         "kind": "pgd"
       }
     },
@@ -1165,7 +1165,7 @@
       "properties": {
         "id": "pgd_way/280226229",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 367,
         "kind": "pgd"
       }
     },
@@ -1181,7 +1181,7 @@
       "properties": {
         "id": "pgd_way/282125889",
         "name": "Gasilsko-Reševalni center Novo mesto",
-        "elev": 0,
+        "elev": 196,
         "kind": "pgd"
       }
     },
@@ -1197,7 +1197,7 @@
       "properties": {
         "id": "pgd_way/284094197",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 596,
         "kind": "pgd"
       }
     },
@@ -1213,7 +1213,7 @@
       "properties": {
         "id": "pgd_way/284094234",
         "name": "garaže",
-        "elev": 0,
+        "elev": 593,
         "kind": "pgd"
       }
     },
@@ -1229,7 +1229,7 @@
       "properties": {
         "id": "pgd_way/284894245",
         "name": "PGD Sečovlje Vigili del Fuoco volontari Sicciole",
-        "elev": 0,
+        "elev": 57,
         "kind": "pgd"
       }
     },
@@ -1245,7 +1245,7 @@
       "properties": {
         "id": "pgd_way/286271054",
         "name": "GD Medno",
-        "elev": 0,
+        "elev": 365,
         "kind": "pgd"
       }
     },
@@ -1261,7 +1261,7 @@
       "properties": {
         "id": "pgd_way/287480605",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 568,
         "kind": "pgd"
       }
     },
@@ -1277,7 +1277,7 @@
       "properties": {
         "id": "pgd_node/288262080",
         "name": "Gasilski dom Kapla",
-        "elev": 0,
+        "elev": 711,
         "kind": "pgd"
       }
     },
@@ -1293,7 +1293,7 @@
       "properties": {
         "id": "pgd_way/289924433",
         "name": "PGD Velika Polana",
-        "elev": 0,
+        "elev": 170,
         "kind": "pgd"
       }
     },
@@ -1309,7 +1309,7 @@
       "properties": {
         "id": "pgd_way/290304802",
         "name": "PGD Gomilsko",
-        "elev": 0,
+        "elev": 301,
         "kind": "pgd"
       }
     },
@@ -1325,7 +1325,7 @@
       "properties": {
         "id": "pgd_way/292025811",
         "name": "PGD Spodnje Pirniče - Vikrče - Zavrh",
-        "elev": 0,
+        "elev": 380,
         "kind": "pgd"
       }
     },
@@ -1341,7 +1341,7 @@
       "properties": {
         "id": "pgd_way/295970988",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 309,
         "kind": "pgd"
       }
     },
@@ -1357,7 +1357,7 @@
       "properties": {
         "id": "pgd_way/296207671",
         "name": "PGD Kobilje",
-        "elev": 0,
+        "elev": 195,
         "kind": "pgd"
       }
     },
@@ -1373,7 +1373,7 @@
       "properties": {
         "id": "pgd_way/296912781",
         "name": "Gasilni Dom",
-        "elev": 0,
+        "elev": 172,
         "kind": "pgd"
       }
     },
@@ -1389,7 +1389,7 @@
       "properties": {
         "id": "pgd_way/297176356",
         "name": "PGD Gančani",
-        "elev": 0,
+        "elev": 179,
         "kind": "pgd"
       }
     },
@@ -1405,7 +1405,7 @@
       "properties": {
         "id": "pgd_way/297608343",
         "name": "PGD Vič",
-        "elev": 0,
+        "elev": 314,
         "kind": "pgd"
       }
     },
@@ -1421,7 +1421,7 @@
       "properties": {
         "id": "pgd_way/297975082",
         "name": "PGD Trnava",
-        "elev": 0,
+        "elev": 291,
         "kind": "pgd"
       }
     },
@@ -1437,7 +1437,7 @@
       "properties": {
         "id": "pgd_way/298054392",
         "name": "PGD Brezovica",
-        "elev": 0,
+        "elev": 171,
         "kind": "pgd"
       }
     },
@@ -1453,7 +1453,7 @@
       "properties": {
         "id": "pgd_way/300626176",
         "name": "PGD Črnuče",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -1469,7 +1469,7 @@
       "properties": {
         "id": "pgd_way/301151593",
         "name": "PGD Ježica",
-        "elev": 0,
+        "elev": 295,
         "kind": "pgd"
       }
     },
@@ -1485,7 +1485,7 @@
       "properties": {
         "id": "pgd_way/303598251",
         "name": "PGD Tomačevo - Jarše",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -1501,7 +1501,7 @@
       "properties": {
         "id": "pgd_way/303827591",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 343,
         "kind": "pgd"
       }
     },
@@ -1517,7 +1517,7 @@
       "properties": {
         "id": "pgd_way/304004262",
         "name": "Dom Gasilcev",
-        "elev": 0,
+        "elev": 389,
         "kind": "pgd"
       }
     },
@@ -1533,7 +1533,7 @@
       "properties": {
         "id": "pgd_way/304586140",
         "name": "PGD Hotiza",
-        "elev": 0,
+        "elev": 167,
         "kind": "pgd"
       }
     },
@@ -1549,7 +1549,7 @@
       "properties": {
         "id": "pgd_way/304758604",
         "name": "PGD Ljubljana Brdo",
-        "elev": 0,
+        "elev": 318,
         "kind": "pgd"
       }
     },
@@ -1565,7 +1565,7 @@
       "properties": {
         "id": "pgd_way/305176836",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 297,
         "kind": "pgd"
       }
     },
@@ -1581,7 +1581,7 @@
       "properties": {
         "id": "pgd_way/308280211",
         "name": "Dom gasilcev G. Bistrica",
-        "elev": 0,
+        "elev": 172,
         "kind": "pgd"
       }
     },
@@ -1597,7 +1597,7 @@
       "properties": {
         "id": "pgd_way/308282778",
         "name": "Gasilski dom Melinci",
-        "elev": 0,
+        "elev": 178,
         "kind": "pgd"
       }
     },
@@ -1613,7 +1613,7 @@
       "properties": {
         "id": "pgd_way/308575337",
         "name": "Dom gasilcev Bogojina",
-        "elev": 0,
+        "elev": 197,
         "kind": "pgd"
       }
     },
@@ -1629,7 +1629,7 @@
       "properties": {
         "id": "pgd_way/308855254",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 584,
         "kind": "pgd"
       }
     },
@@ -1645,7 +1645,7 @@
       "properties": {
         "id": "pgd_way/309315596",
         "name": "PGD Zgornja Šiška",
-        "elev": 0,
+        "elev": 309,
         "kind": "pgd"
       }
     },
@@ -1661,7 +1661,7 @@
       "properties": {
         "id": "pgd_way/310049422",
         "name": "PGD Sr. Gameljne",
-        "elev": 0,
+        "elev": 357,
         "kind": "pgd"
       }
     },
@@ -1677,7 +1677,7 @@
       "properties": {
         "id": "pgd_way/310221796",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 283,
         "kind": "pgd"
       }
     },
@@ -1693,7 +1693,7 @@
       "properties": {
         "id": "pgd_way/310781726",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 172,
         "kind": "pgd"
       }
     },
@@ -1709,7 +1709,7 @@
       "properties": {
         "id": "pgd_way/312562630",
         "name": "PGD Gomilica",
-        "elev": 0,
+        "elev": 170,
         "kind": "pgd"
       }
     },
@@ -1725,7 +1725,7 @@
       "properties": {
         "id": "pgd_way/312850677",
         "name": "PGD Razkrižje",
-        "elev": 0,
+        "elev": 187,
         "kind": "pgd"
       }
     },
@@ -1741,7 +1741,7 @@
       "properties": {
         "id": "pgd_way/312902284",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 170,
         "kind": "pgd"
       }
     },
@@ -1757,7 +1757,7 @@
       "properties": {
         "id": "pgd_way/313723691",
         "name": "Gasilsko-Vaški Dom",
-        "elev": 0,
+        "elev": 207,
         "kind": "pgd"
       }
     },
@@ -1773,7 +1773,7 @@
       "properties": {
         "id": "pgd_way/314900914",
         "name": "PGD Turnišče",
-        "elev": 0,
+        "elev": 172,
         "kind": "pgd"
       }
     },
@@ -1789,7 +1789,7 @@
       "properties": {
         "id": "pgd_way/315016597",
         "name": "PGD Logarovci",
-        "elev": 0,
+        "elev": 193,
         "kind": "pgd"
       }
     },
@@ -1805,7 +1805,7 @@
       "properties": {
         "id": "pgd_way/316736971",
         "name": "PGD Nova vas",
-        "elev": 0,
+        "elev": 720,
         "kind": "pgd"
       }
     },
@@ -1821,7 +1821,7 @@
       "properties": {
         "id": "pgd_way/318056570",
         "name": "PGD Lesično - Pilštanj - Zagorje",
-        "elev": 0,
+        "elev": 426,
         "kind": "pgd"
       }
     },
@@ -1837,7 +1837,7 @@
       "properties": {
         "id": "pgd_way/318077575",
         "name": "PGD Ženavlje",
-        "elev": 0,
+        "elev": 325,
         "kind": "pgd"
       }
     },
@@ -1853,7 +1853,7 @@
       "properties": {
         "id": "pgd_way/319002947",
         "name": "PGD Adrijanci",
-        "elev": 0,
+        "elev": 276,
         "kind": "pgd"
       }
     },
@@ -1869,7 +1869,7 @@
       "properties": {
         "id": "pgd_way/319004803",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 363,
         "kind": "pgd"
       }
     },
@@ -1885,7 +1885,7 @@
       "properties": {
         "id": "pgd_way/319006265",
         "name": "PGD Košarovci",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -1901,7 +1901,7 @@
       "properties": {
         "id": "pgd_way/319010509",
         "name": "PGD Križevci",
-        "elev": 0,
+        "elev": 335,
         "kind": "pgd"
       }
     },
@@ -1917,7 +1917,7 @@
       "properties": {
         "id": "pgd_way/319011646",
         "name": "PGD Kukeč",
-        "elev": 0,
+        "elev": 304,
         "kind": "pgd"
       }
     },
@@ -1933,7 +1933,7 @@
       "properties": {
         "id": "pgd_way/319012095",
         "name": "PGD Lucova",
-        "elev": 0,
+        "elev": 287,
         "kind": "pgd"
       }
     },
@@ -1949,7 +1949,7 @@
       "properties": {
         "id": "pgd_way/319028595",
         "name": "PGD Martinje",
-        "elev": 0,
+        "elev": 364,
         "kind": "pgd"
       }
     },
@@ -1965,7 +1965,7 @@
       "properties": {
         "id": "pgd_way/319029924",
         "name": "PGD Peskovci",
-        "elev": 0,
+        "elev": 294,
         "kind": "pgd"
       }
     },
@@ -1981,7 +1981,7 @@
       "properties": {
         "id": "pgd_way/319031095",
         "name": "PGD Stanjevci",
-        "elev": 0,
+        "elev": 334,
         "kind": "pgd"
       }
     },
@@ -1997,7 +1997,7 @@
       "properties": {
         "id": "pgd_way/319032383",
         "name": "PGD Šulinci",
-        "elev": 0,
+        "elev": 308,
         "kind": "pgd"
       }
     },
@@ -2013,7 +2013,7 @@
       "properties": {
         "id": "pgd_way/319831577",
         "name": "PGD Imeno",
-        "elev": 0,
+        "elev": 250,
         "kind": "pgd"
       }
     },
@@ -2029,7 +2029,7 @@
       "properties": {
         "id": "pgd_way/319879175",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 345,
         "kind": "pgd"
       }
     },
@@ -2045,7 +2045,7 @@
       "properties": {
         "id": "pgd_way/319926294",
         "name": "PGD Krnci",
-        "elev": 0,
+        "elev": 284,
         "kind": "pgd"
       }
     },
@@ -2061,7 +2061,7 @@
       "properties": {
         "id": "pgd_way/320270233",
         "name": "PGD Rakičan",
-        "elev": 0,
+        "elev": 186,
         "kind": "pgd"
       }
     },
@@ -2077,7 +2077,7 @@
       "properties": {
         "id": "pgd_way/320948551",
         "name": "PGD Dol pri Ljubljani",
-        "elev": 0,
+        "elev": 331,
         "kind": "pgd"
       }
     },
@@ -2093,7 +2093,7 @@
       "properties": {
         "id": "pgd_way/320985570",
         "name": "PGD Dolsko",
-        "elev": 0,
+        "elev": 437,
         "kind": "pgd"
       }
     },
@@ -2109,7 +2109,7 @@
       "properties": {
         "id": "pgd_way/321501587",
         "name": "PGD Odranci",
-        "elev": 0,
+        "elev": 171,
         "kind": "pgd"
       }
     },
@@ -2125,7 +2125,7 @@
       "properties": {
         "id": "pgd_way/322835075",
         "name": "PGD Ormož",
-        "elev": 0,
+        "elev": 228,
         "kind": "pgd"
       }
     },
@@ -2141,7 +2141,7 @@
       "properties": {
         "id": "pgd_way/323055951",
         "name": "PGD Beričevo-Brinje",
-        "elev": 0,
+        "elev": 287,
         "kind": "pgd"
       }
     },
@@ -2157,7 +2157,7 @@
       "properties": {
         "id": "pgd_way/324009202",
         "name": "PGD Vevče",
-        "elev": 0,
+        "elev": 277,
         "kind": "pgd"
       }
     },
@@ -2173,7 +2173,7 @@
       "properties": {
         "id": "pgd_way/326210420",
         "name": "PIGD Hrastnik",
-        "elev": 0,
+        "elev": 410,
         "kind": "pgd"
       }
     },
@@ -2189,7 +2189,7 @@
       "properties": {
         "id": "pgd_way/327111727",
         "name": "Spodnja Polskava",
-        "elev": 0,
+        "elev": 270,
         "kind": "pgd"
       }
     },
@@ -2205,7 +2205,7 @@
       "properties": {
         "id": "pgd_way/327681347",
         "name": "PGD Grahovo",
-        "elev": 0,
+        "elev": 591,
         "kind": "pgd"
       }
     },
@@ -2221,7 +2221,7 @@
       "properties": {
         "id": "pgd_way/328319538",
         "name": "PGD Grosuplje",
-        "elev": 0,
+        "elev": 347,
         "kind": "pgd"
       }
     },
@@ -2237,7 +2237,7 @@
       "properties": {
         "id": "pgd_way/328367784",
         "name": "PGD SPODNJA POHANCA",
-        "elev": 0,
+        "elev": 238,
         "kind": "pgd"
       }
     },
@@ -2253,7 +2253,7 @@
       "properties": {
         "id": "pgd_way/328449891",
         "name": "PGD Sveti Jurij ob Ščavnici",
-        "elev": 0,
+        "elev": 211,
         "kind": "pgd"
       }
     },
@@ -2269,7 +2269,7 @@
       "properties": {
         "id": "pgd_way/328451201",
         "name": "PGD Dragotinci",
-        "elev": 0,
+        "elev": 202,
         "kind": "pgd"
       }
     },
@@ -2285,7 +2285,7 @@
       "properties": {
         "id": "pgd_way/328461060",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 223,
         "kind": "pgd"
       }
     },
@@ -2301,7 +2301,7 @@
       "properties": {
         "id": "pgd_way/328677128",
         "name": "PGD Petanjci",
-        "elev": 0,
+        "elev": 197,
         "kind": "pgd"
       }
     },
@@ -2317,7 +2317,7 @@
       "properties": {
         "id": "pgd_way/328766347",
         "name": "PGD Rogašovci",
-        "elev": 0,
+        "elev": 274,
         "kind": "pgd"
       }
     },
@@ -2333,7 +2333,7 @@
       "properties": {
         "id": "pgd_way/328796672",
         "name": "Gasilski dom Nuskova",
-        "elev": 0,
+        "elev": 273,
         "kind": "pgd"
       }
     },
@@ -2349,7 +2349,7 @@
       "properties": {
         "id": "pgd_way/328825163",
         "name": "vaško gasilni dom Sveti jurij",
-        "elev": 0,
+        "elev": 275,
         "kind": "pgd"
       }
     },
@@ -2365,7 +2365,7 @@
       "properties": {
         "id": "pgd_way/329178034",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 416,
         "kind": "pgd"
       }
     },
@@ -2381,7 +2381,7 @@
       "properties": {
         "id": "pgd_way/329233879",
         "name": "PGD Mezgovci ob Pesnici",
-        "elev": 0,
+        "elev": 225,
         "kind": "pgd"
       }
     },
@@ -2397,7 +2397,7 @@
       "properties": {
         "id": "pgd_way/329439557",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 169,
         "kind": "pgd"
       }
     },
@@ -2413,7 +2413,7 @@
       "properties": {
         "id": "pgd_way/329742889",
         "name": "Gasilci",
-        "elev": 0,
+        "elev": 241,
         "kind": "pgd"
       }
     },
@@ -2429,7 +2429,7 @@
       "properties": {
         "id": "pgd_way/331021539",
         "name": "PGD Videm",
-        "elev": 0,
+        "elev": 452,
         "kind": "pgd"
       }
     },
@@ -2445,7 +2445,7 @@
       "properties": {
         "id": "pgd_way/331234766",
         "name": "PGD Kamnica",
-        "elev": 0,
+        "elev": 308,
         "kind": "pgd"
       }
     },
@@ -2461,7 +2461,7 @@
       "properties": {
         "id": "pgd_way/331234767",
         "name": "PGD Pekre",
-        "elev": 0,
+        "elev": 305,
         "kind": "pgd"
       }
     },
@@ -2477,7 +2477,7 @@
       "properties": {
         "id": "pgd_way/331564636",
         "name": "PGD Lenart",
-        "elev": 0,
+        "elev": 252,
         "kind": "pgd"
       }
     },
@@ -2493,7 +2493,7 @@
       "properties": {
         "id": "pgd_way/331673648",
         "name": "PGD Jezero",
-        "elev": 0,
+        "elev": 423,
         "kind": "pgd"
       }
     },
@@ -2509,7 +2509,7 @@
       "properties": {
         "id": "pgd_way/331814545",
         "name": "PGD Škocjan",
-        "elev": 0,
+        "elev": 168,
         "kind": "pgd"
       }
     },
@@ -2525,7 +2525,7 @@
       "properties": {
         "id": "pgd_way/331882704",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 166,
         "kind": "pgd"
       }
     },
@@ -2541,7 +2541,7 @@
       "properties": {
         "id": "pgd_way/332056702",
         "name": "PGD Tomišelj",
-        "elev": 0,
+        "elev": 467,
         "kind": "pgd"
       }
     },
@@ -2557,7 +2557,7 @@
       "properties": {
         "id": "pgd_way/332188602",
         "name": "PGD Golo",
-        "elev": 0,
+        "elev": 694,
         "kind": "pgd"
       }
     },
@@ -2573,7 +2573,7 @@
       "properties": {
         "id": "pgd_way/332697598",
         "name": "Gasilski dom Stražišče",
-        "elev": 0,
+        "elev": 392,
         "kind": "pgd"
       }
     },
@@ -2589,7 +2589,7 @@
       "properties": {
         "id": "pgd_way/332881113",
         "name": "Vaško Gasilski dom Filovci",
-        "elev": 0,
+        "elev": 178,
         "kind": "pgd"
       }
     },
@@ -2605,7 +2605,7 @@
       "properties": {
         "id": "pgd_way/332914214",
         "name": "PGD Renkovci",
-        "elev": 0,
+        "elev": 178,
         "kind": "pgd"
       }
     },
@@ -2621,7 +2621,7 @@
       "properties": {
         "id": "pgd_way/333363613",
         "name": "PGD Izlake",
-        "elev": 0,
+        "elev": 394,
         "kind": "pgd"
       }
     },
@@ -2637,7 +2637,7 @@
       "properties": {
         "id": "pgd_way/333382071",
         "name": "PGD Mlinše",
-        "elev": 0,
+        "elev": 458,
         "kind": "pgd"
       }
     },
@@ -2653,7 +2653,7 @@
       "properties": {
         "id": "pgd_way/333552973",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 351,
         "kind": "pgd"
       }
     },
@@ -2669,7 +2669,7 @@
       "properties": {
         "id": "pgd_way/333630499",
         "name": "Vaško gasilski dom Ivanovci",
-        "elev": 0,
+        "elev": 288,
         "kind": "pgd"
       }
     },
@@ -2685,7 +2685,7 @@
       "properties": {
         "id": "pgd_way/333992230",
         "name": "Vaško gasilni dom Moravci",
-        "elev": 0,
+        "elev": 242,
         "kind": "pgd"
       }
     },
@@ -2701,7 +2701,7 @@
       "properties": {
         "id": "pgd_way/334022047",
         "name": "PGD Mala Polana",
-        "elev": 0,
+        "elev": 172,
         "kind": "pgd"
       }
     },
@@ -2717,7 +2717,7 @@
       "properties": {
         "id": "pgd_way/334170450",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 282,
         "kind": "pgd"
       }
     },
@@ -2733,7 +2733,7 @@
       "properties": {
         "id": "pgd_way/334223479",
         "name": "PGD Dolga Vas",
-        "elev": 0,
+        "elev": 196,
         "kind": "pgd"
       }
     },
@@ -2749,7 +2749,7 @@
       "properties": {
         "id": "pgd_way/334643136",
         "name": "PGD Klek",
-        "elev": 0,
+        "elev": 407,
         "kind": "pgd"
       }
     },
@@ -2765,7 +2765,7 @@
       "properties": {
         "id": "pgd_way/334726612",
         "name": "Gasilski dom Pijava Gorica",
-        "elev": 0,
+        "elev": 384,
         "kind": "pgd"
       }
     },
@@ -2781,7 +2781,7 @@
       "properties": {
         "id": "pgd_way/334758621",
         "name": "PGD Šmarje Sap",
-        "elev": 0,
+        "elev": 400,
         "kind": "pgd"
       }
     },
@@ -2797,7 +2797,7 @@
       "properties": {
         "id": "pgd_way/335013421",
         "name": "Vaško Gasilski Dom Polana",
-        "elev": 0,
+        "elev": 195,
         "kind": "pgd"
       }
     },
@@ -2813,7 +2813,7 @@
       "properties": {
         "id": "pgd_way/335046404",
         "name": "Vaško Gasilski Dom Predanovci",
-        "elev": 0,
+        "elev": 202,
         "kind": "pgd"
       }
     },
@@ -2829,7 +2829,7 @@
       "properties": {
         "id": "pgd_way/335186007",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 213,
         "kind": "pgd"
       }
     },
@@ -2845,7 +2845,7 @@
       "properties": {
         "id": "pgd_way/335601476",
         "name": "Gasilski Dom Veržej",
-        "elev": 0,
+        "elev": 187,
         "kind": "pgd"
       }
     },
@@ -2861,7 +2861,7 @@
       "properties": {
         "id": "pgd_way/335709564",
         "name": "PGD Puževci",
-        "elev": 0,
+        "elev": 213,
         "kind": "pgd"
       }
     },
@@ -2877,7 +2877,7 @@
       "properties": {
         "id": "pgd_way/335806479",
         "name": "Gasilski dom Banovci",
-        "elev": 0,
+        "elev": 184,
         "kind": "pgd"
       }
     },
@@ -2893,7 +2893,7 @@
       "properties": {
         "id": "pgd_way/335960061",
         "name": "Gasilski dom Lemerje",
-        "elev": 0,
+        "elev": 219,
         "kind": "pgd"
       }
     },
@@ -2909,7 +2909,7 @@
       "properties": {
         "id": "pgd_way/335965841",
         "name": "Gasilski dom Zenkovci",
-        "elev": 0,
+        "elev": 238,
         "kind": "pgd"
       }
     },
@@ -2925,7 +2925,7 @@
       "properties": {
         "id": "pgd_way/335978552",
         "name": "Dom gasilcev in krajanov Vadarci",
-        "elev": 0,
+        "elev": 268,
         "kind": "pgd"
       }
     },
@@ -2941,7 +2941,7 @@
       "properties": {
         "id": "pgd_way/336098417",
         "name": "Vaško gasilni dom Kruplivnik",
-        "elev": 0,
+        "elev": 245,
         "kind": "pgd"
       }
     },
@@ -2957,7 +2957,7 @@
       "properties": {
         "id": "pgd_way/336134980",
         "name": "Gasilni dom Grad",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -2973,7 +2973,7 @@
       "properties": {
         "id": "pgd_way/336278617",
         "name": "Gasilsko-Vaški dom Gorica",
-        "elev": 0,
+        "elev": 202,
         "kind": "pgd"
       }
     },
@@ -2989,7 +2989,7 @@
       "properties": {
         "id": "pgd_way/336355893",
         "name": "PGD G. Slaveči",
-        "elev": 0,
+        "elev": 287,
         "kind": "pgd"
       }
     },
@@ -3005,7 +3005,7 @@
       "properties": {
         "id": "pgd_way/336382664",
         "name": "Vaško gasilski dom Gerlinci",
-        "elev": 0,
+        "elev": 264,
         "kind": "pgd"
       }
     },
@@ -3021,7 +3021,7 @@
       "properties": {
         "id": "pgd_way/336616063",
         "name": "Gasilski dom Cven",
-        "elev": 0,
+        "elev": 178,
         "kind": "pgd"
       }
     },
@@ -3037,7 +3037,7 @@
       "properties": {
         "id": "pgd_way/336730713",
         "name": "Gasilski dom Iljaševci",
-        "elev": 0,
+        "elev": 186,
         "kind": "pgd"
       }
     },
@@ -3053,7 +3053,7 @@
       "properties": {
         "id": "pgd_way/337049176",
         "name": "Dom gasilcev Mota",
-        "elev": 0,
+        "elev": 180,
         "kind": "pgd"
       }
     },
@@ -3069,7 +3069,7 @@
       "properties": {
         "id": "pgd_way/337161349",
         "name": "Gasilski dom Spodnja Slivnica",
-        "elev": 0,
+        "elev": 336,
         "kind": "pgd"
       }
     },
@@ -3085,7 +3085,7 @@
       "properties": {
         "id": "pgd_way/337671266",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 172,
         "kind": "pgd"
       }
     },
@@ -3101,7 +3101,7 @@
       "properties": {
         "id": "pgd_way/337764202",
         "name": "Gasilski dom Veliko Mlačevo",
-        "elev": 0,
+        "elev": 339,
         "kind": "pgd"
       }
     },
@@ -3117,7 +3117,7 @@
       "properties": {
         "id": "pgd_way/338701027",
         "name": "Gasilski dom Unec",
-        "elev": 0,
+        "elev": 561,
         "kind": "pgd"
       }
     },
@@ -3133,7 +3133,7 @@
       "properties": {
         "id": "pgd_way/338705466",
         "name": "Gasilski dom Ivanje selo",
-        "elev": 0,
+        "elev": 539,
         "kind": "pgd"
       }
     },
@@ -3149,7 +3149,7 @@
       "properties": {
         "id": "pgd_way/339425066",
         "name": "Vaško gasilski dom Tišina",
-        "elev": 0,
+        "elev": 198,
         "kind": "pgd"
       }
     },
@@ -3165,7 +3165,7 @@
       "properties": {
         "id": "pgd_way/339487227",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 397,
         "kind": "pgd"
       }
     },
@@ -3181,7 +3181,7 @@
       "properties": {
         "id": "pgd_way/339620092",
         "name": "PGD Poljane nad Škofjo Loko",
-        "elev": 0,
+        "elev": 443,
         "kind": "pgd"
       }
     },
@@ -3197,7 +3197,7 @@
       "properties": {
         "id": "pgd_way/340234402",
         "name": "Gasilsko društvo Goričica",
-        "elev": 0,
+        "elev": 417,
         "kind": "pgd"
       }
     },
@@ -3213,7 +3213,7 @@
       "properties": {
         "id": "pgd_way/340724785",
         "name": "PGD Dolenji Logatec",
-        "elev": 0,
+        "elev": 484,
         "kind": "pgd"
       }
     },
@@ -3229,7 +3229,7 @@
       "properties": {
         "id": "pgd_way/340738849",
         "name": "Gasilsko vaški dom Vučja Vas",
-        "elev": 0,
+        "elev": 197,
         "kind": "pgd"
       }
     },
@@ -3245,7 +3245,7 @@
       "properties": {
         "id": "pgd_way/341874885",
         "name": "Gasilci",
-        "elev": 0,
+        "elev": 322,
         "kind": "pgd"
       }
     },
@@ -3261,7 +3261,7 @@
       "properties": {
         "id": "pgd_way/342349457",
         "name": "Gasilski dom Lipovci",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -3277,7 +3277,7 @@
       "properties": {
         "id": "pgd_way/342601159",
         "name": "GD Škocjan",
-        "elev": 0,
+        "elev": 568,
         "kind": "pgd"
       }
     },
@@ -3293,7 +3293,7 @@
       "properties": {
         "id": "pgd_way/342773922",
         "name": "Gasilci",
-        "elev": 0,
+        "elev": 562,
         "kind": "pgd"
       }
     },
@@ -3309,7 +3309,7 @@
       "properties": {
         "id": "pgd_way/343745224",
         "name": "PGD Col",
-        "elev": 0,
+        "elev": 664,
         "kind": "pgd"
       }
     },
@@ -3325,7 +3325,7 @@
       "properties": {
         "id": "pgd_way/344456721",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 308,
         "kind": "pgd"
       }
     },
@@ -3341,7 +3341,7 @@
       "properties": {
         "id": "pgd_way/348531448",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 276,
         "kind": "pgd"
       }
     },
@@ -3357,7 +3357,7 @@
       "properties": {
         "id": "pgd_way/349496599",
         "name": "PGD Radovci",
-        "elev": 0,
+        "elev": 270,
         "kind": "pgd"
       }
     },
@@ -3373,7 +3373,7 @@
       "properties": {
         "id": "pgd_way/353297534",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 165,
         "kind": "pgd"
       }
     },
@@ -3389,7 +3389,7 @@
       "properties": {
         "id": "pgd_way/353471938",
         "name": "Gasilni dom Ljutomer",
-        "elev": 0,
+        "elev": 188,
         "kind": "pgd"
       }
     },
@@ -3405,7 +3405,7 @@
       "properties": {
         "id": "pgd_way/353603680",
         "name": "GD Pristava",
-        "elev": 0,
+        "elev": 184,
         "kind": "pgd"
       }
     },
@@ -3421,7 +3421,7 @@
       "properties": {
         "id": "pgd_way/353692962",
         "name": "PGD Stročja vas",
-        "elev": 0,
+        "elev": 201,
         "kind": "pgd"
       }
     },
@@ -3437,7 +3437,7 @@
       "properties": {
         "id": "pgd_way/353705069",
         "name": "Gasilni dom Podgradje",
-        "elev": 0,
+        "elev": 201,
         "kind": "pgd"
       }
     },
@@ -3453,7 +3453,7 @@
       "properties": {
         "id": "pgd_way/354388668",
         "name": "PGD Ligojna",
-        "elev": 0,
+        "elev": 294,
         "kind": "pgd"
       }
     },
@@ -3469,7 +3469,7 @@
       "properties": {
         "id": "pgd_way/354698906",
         "name": "Dom Gasilcev",
-        "elev": 0,
+        "elev": 256,
         "kind": "pgd"
       }
     },
@@ -3485,7 +3485,7 @@
       "properties": {
         "id": "pgd_way/354742784",
         "name": "PGD Podturn pri Dolenjskih Toplicah",
-        "elev": 0,
+        "elev": 334,
         "kind": "pgd"
       }
     },
@@ -3501,7 +3501,7 @@
       "properties": {
         "id": "pgd_way/354921977",
         "name": "PGD Podgorica",
-        "elev": 0,
+        "elev": 328,
         "kind": "pgd"
       }
     },
@@ -3517,7 +3517,7 @@
       "properties": {
         "id": "pgd_way/355564409",
         "name": "PGD Črešnjevci",
-        "elev": 0,
+        "elev": 236,
         "kind": "pgd"
       }
     },
@@ -3533,7 +3533,7 @@
       "properties": {
         "id": "pgd_way/355791907",
         "name": "PGD Skladišče",
-        "elev": 0,
+        "elev": 247,
         "kind": "pgd"
       }
     },
@@ -3549,7 +3549,7 @@
       "properties": {
         "id": "pgd_way/355797570",
         "name": "Gasilski dom Prosenjakovci",
-        "elev": 0,
+        "elev": 247,
         "kind": "pgd"
       }
     },
@@ -3565,7 +3565,7 @@
       "properties": {
         "id": "pgd_way/356858423",
         "name": "Gasilci Motvarjevci",
-        "elev": 0,
+        "elev": 225,
         "kind": "pgd"
       }
     },
@@ -3581,7 +3581,7 @@
       "properties": {
         "id": "pgd_way/357918712",
         "name": "Gasilski dom Hotič",
-        "elev": 0,
+        "elev": 386,
         "kind": "pgd"
       }
     },
@@ -3597,7 +3597,7 @@
       "properties": {
         "id": "pgd_way/358523292",
         "name": "PGD Lukavci",
-        "elev": 0,
+        "elev": 180,
         "kind": "pgd"
       }
     },
@@ -3613,7 +3613,7 @@
       "properties": {
         "id": "pgd_way/360096991",
         "name": "Gasilski dom Grlava",
-        "elev": 0,
+        "elev": 180,
         "kind": "pgd"
       }
     },
@@ -3629,7 +3629,7 @@
       "properties": {
         "id": "pgd_way/360925546",
         "name": "PGD Matena",
-        "elev": 0,
+        "elev": 319,
         "kind": "pgd"
       }
     },
@@ -3645,7 +3645,7 @@
       "properties": {
         "id": "pgd_way/362420763",
         "name": "Gasilsko društvo center Ajdovščina",
-        "elev": 0,
+        "elev": 201,
         "kind": "pgd"
       }
     },
@@ -3661,7 +3661,7 @@
       "properties": {
         "id": "pgd_way/363759459",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 178,
         "kind": "pgd"
       }
     },
@@ -3677,7 +3677,7 @@
       "properties": {
         "id": "pgd_way/364429399",
         "name": "PGD Lokarje",
-        "elev": 0,
+        "elev": 293,
         "kind": "pgd"
       }
     },
@@ -3693,7 +3693,7 @@
       "properties": {
         "id": "pgd_way/364573267",
         "name": "PGD Dolenci",
-        "elev": 0,
+        "elev": 290,
         "kind": "pgd"
       }
     },
@@ -3709,7 +3709,7 @@
       "properties": {
         "id": "pgd_way/365319117",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 194,
         "kind": "pgd"
       }
     },
@@ -3725,7 +3725,7 @@
       "properties": {
         "id": "pgd_way/368250908",
         "name": "PGD Loka",
-        "elev": 0,
+        "elev": 370,
         "kind": "pgd"
       }
     },
@@ -3741,7 +3741,7 @@
       "properties": {
         "id": "pgd_way/368266208",
         "name": "Gasilski dom Radeče",
-        "elev": 0,
+        "elev": 533,
         "kind": "pgd"
       }
     },
@@ -3757,7 +3757,7 @@
       "properties": {
         "id": "pgd_way/368713156",
         "name": "PGD Preska",
-        "elev": 0,
+        "elev": 392,
         "kind": "pgd"
       }
     },
@@ -3773,7 +3773,7 @@
       "properties": {
         "id": "pgd_way/370279215",
         "name": "PGD Sotina",
-        "elev": 0,
+        "elev": 257,
         "kind": "pgd"
       }
     },
@@ -3789,7 +3789,7 @@
       "properties": {
         "id": "pgd_way/370280792",
         "name": "PGD Sotina",
-        "elev": 0,
+        "elev": 256,
         "kind": "pgd"
       }
     },
@@ -3805,7 +3805,7 @@
       "properties": {
         "id": "pgd_way/370343827",
         "name": "Vaško gasilski dom Berkovci",
-        "elev": 0,
+        "elev": 252,
         "kind": "pgd"
       }
     },
@@ -3821,7 +3821,7 @@
       "properties": {
         "id": "pgd_way/370362000",
         "name": "PGD Berkovci",
-        "elev": 0,
+        "elev": 201,
         "kind": "pgd"
       }
     },
@@ -3837,7 +3837,7 @@
       "properties": {
         "id": "pgd_way/370646779",
         "name": "PGD Hruševje",
-        "elev": 0,
+        "elev": 573,
         "kind": "pgd"
       }
     },
@@ -3853,7 +3853,7 @@
       "properties": {
         "id": "pgd_way/370852343",
         "name": "PGD Orle",
-        "elev": 0,
+        "elev": 346,
         "kind": "pgd"
       }
     },
@@ -3869,7 +3869,7 @@
       "properties": {
         "id": "pgd_way/371551164",
         "name": "PGD",
-        "elev": 0,
+        "elev": 268,
         "kind": "pgd"
       }
     },
@@ -3885,7 +3885,7 @@
       "properties": {
         "id": "pgd_way/372020547",
         "name": "PGD Naklo",
-        "elev": 0,
+        "elev": 436,
         "kind": "pgd"
       }
     },
@@ -3901,7 +3901,7 @@
       "properties": {
         "id": "pgd_way/372197282",
         "name": "PGD ŠALKA VAS",
-        "elev": 0,
+        "elev": 483,
         "kind": "pgd"
       }
     },
@@ -3917,7 +3917,7 @@
       "properties": {
         "id": "pgd_way/372437006",
         "name": "PGD Kočevje",
-        "elev": 0,
+        "elev": 482,
         "kind": "pgd"
       }
     },
@@ -3933,7 +3933,7 @@
       "properties": {
         "id": "pgd_way/373088712",
         "name": "PGD Gorišnica",
-        "elev": 0,
+        "elev": 216,
         "kind": "pgd"
       }
     },
@@ -3949,7 +3949,7 @@
       "properties": {
         "id": "pgd_way/373877315",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 315,
         "kind": "pgd"
       }
     },
@@ -3965,7 +3965,7 @@
       "properties": {
         "id": "pgd_way/373969485",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 331,
         "kind": "pgd"
       }
     },
@@ -3981,7 +3981,7 @@
       "properties": {
         "id": "pgd_way/374028527",
         "name": "PGD Šmarje",
-        "elev": 0,
+        "elev": 243,
         "kind": "pgd"
       }
     },
@@ -3997,7 +3997,7 @@
       "properties": {
         "id": "pgd_way/374528454",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 284,
         "kind": "pgd"
       }
     },
@@ -4013,7 +4013,7 @@
       "properties": {
         "id": "pgd_way/374871077",
         "name": "PGD Moškanjci",
-        "elev": 0,
+        "elev": 214,
         "kind": "pgd"
       }
     },
@@ -4029,7 +4029,7 @@
       "properties": {
         "id": "pgd_way/375848231",
         "name": "PGD Prevalje",
-        "elev": 0,
+        "elev": 562,
         "kind": "pgd"
       }
     },
@@ -4045,7 +4045,7 @@
       "properties": {
         "id": "pgd_way/376426864",
         "name": "PGD Noršinci",
-        "elev": 0,
+        "elev": 190,
         "kind": "pgd"
       }
     },
@@ -4061,7 +4061,7 @@
       "properties": {
         "id": "pgd_way/376727840",
         "name": "PGD Pivka",
-        "elev": 0,
+        "elev": 575,
         "kind": "pgd"
       }
     },
@@ -4077,7 +4077,7 @@
       "properties": {
         "id": "pgd_way/376813833",
         "name": "PGD Žerovnica",
-        "elev": 0,
+        "elev": 582,
         "kind": "pgd"
       }
     },
@@ -4093,7 +4093,7 @@
       "properties": {
         "id": "pgd_way/376891080",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 243,
         "kind": "pgd"
       }
     },
@@ -4109,7 +4109,7 @@
       "properties": {
         "id": "pgd_way/376901756",
         "name": "PGD Spodnji Ivanjci",
-        "elev": 0,
+        "elev": 232,
         "kind": "pgd"
       }
     },
@@ -4125,7 +4125,7 @@
       "properties": {
         "id": "pgd_way/377612599",
         "name": "Dom Gasilcev Mele",
-        "elev": 0,
+        "elev": 213,
         "kind": "pgd"
       }
     },
@@ -4141,7 +4141,7 @@
       "properties": {
         "id": "pgd_way/377613888",
         "name": "Gasilski dom Šratovci",
-        "elev": 0,
+        "elev": 207,
         "kind": "pgd"
       }
     },
@@ -4157,7 +4157,7 @@
       "properties": {
         "id": "pgd_way/377723415",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 309,
         "kind": "pgd"
       }
     },
@@ -4173,7 +4173,7 @@
       "properties": {
         "id": "pgd_way/378748403",
         "name": "PGD Trebnje",
-        "elev": 0,
+        "elev": 306,
         "kind": "pgd"
       }
     },
@@ -4189,7 +4189,7 @@
       "properties": {
         "id": "pgd_way/380244741",
         "name": "Vaško gasilski dom G. Črnci",
-        "elev": 0,
+        "elev": 267,
         "kind": "pgd"
       }
     },
@@ -4205,7 +4205,7 @@
       "properties": {
         "id": "pgd_way/380352033",
         "name": "PGD Neradnovci",
-        "elev": 0,
+        "elev": 322,
         "kind": "pgd"
       }
     },
@@ -4221,7 +4221,7 @@
       "properties": {
         "id": "pgd_way/380434706",
         "name": "PGD Dornava",
-        "elev": 0,
+        "elev": 223,
         "kind": "pgd"
       }
     },
@@ -4237,7 +4237,7 @@
       "properties": {
         "id": "pgd_way/383026758",
         "name": "PGD Markovci",
-        "elev": 0,
+        "elev": 276,
         "kind": "pgd"
       }
     },
@@ -4253,7 +4253,7 @@
       "properties": {
         "id": "pgd_way/383173984",
         "name": "PGD Vučja Gomila",
-        "elev": 0,
+        "elev": 252,
         "kind": "pgd"
       }
     },
@@ -4269,7 +4269,7 @@
       "properties": {
         "id": "pgd_way/383878816",
         "name": "PGD Podpeč",
-        "elev": 0,
+        "elev": 388,
         "kind": "pgd"
       }
     },
@@ -4285,7 +4285,7 @@
       "properties": {
         "id": "pgd_way/384314252",
         "name": "Prostovoljno gasilsko društvo Bukovica",
-        "elev": 0,
+        "elev": 474,
         "kind": "pgd"
       }
     },
@@ -4301,7 +4301,7 @@
       "properties": {
         "id": "pgd_way/384731459",
         "name": "PGD Groblja",
-        "elev": 0,
+        "elev": 280,
         "kind": "pgd"
       }
     },
@@ -4317,7 +4317,7 @@
       "properties": {
         "id": "pgd_way/385751918",
         "name": "PGD Latkova vas",
-        "elev": 0,
+        "elev": 283,
         "kind": "pgd"
       }
     },
@@ -4333,7 +4333,7 @@
       "properties": {
         "id": "pgd_way/385763252",
         "name": "PGD Krašči",
-        "elev": 0,
+        "elev": 282,
         "kind": "pgd"
       }
     },
@@ -4349,7 +4349,7 @@
       "properties": {
         "id": "pgd_way/385806093",
         "name": "PGD Lopata",
-        "elev": 0,
+        "elev": 265,
         "kind": "pgd"
       }
     },
@@ -4365,7 +4365,7 @@
       "properties": {
         "id": "pgd_way/386285462",
         "name": "PGD Sora",
-        "elev": 0,
+        "elev": 394,
         "kind": "pgd"
       }
     },
@@ -4381,7 +4381,7 @@
       "properties": {
         "id": "pgd_way/386401004",
         "name": "PGD Boreča",
-        "elev": 0,
+        "elev": 363,
         "kind": "pgd"
       }
     },
@@ -4397,7 +4397,7 @@
       "properties": {
         "id": "pgd_way/386881332",
         "name": "Poklicna gasilska enota Celje",
-        "elev": 0,
+        "elev": 246,
         "kind": "pgd"
       }
     },
@@ -4413,7 +4413,7 @@
       "properties": {
         "id": "pgd_way/386938790",
         "name": "Gasilci Poljčane",
-        "elev": 0,
+        "elev": 380,
         "kind": "pgd"
       }
     },
@@ -4429,7 +4429,7 @@
       "properties": {
         "id": "pgd_way/387652316",
         "name": "PGD Serdica",
-        "elev": 0,
+        "elev": 261,
         "kind": "pgd"
       }
     },
@@ -4445,7 +4445,7 @@
       "properties": {
         "id": "pgd_way/389909400",
         "name": "Dom Gasilcev",
-        "elev": 0,
+        "elev": 421,
         "kind": "pgd"
       }
     },
@@ -4461,7 +4461,7 @@
       "properties": {
         "id": "pgd_way/390578450",
         "name": "PGD Čepinci",
-        "elev": 0,
+        "elev": 293,
         "kind": "pgd"
       }
     },
@@ -4477,7 +4477,7 @@
       "properties": {
         "id": "pgd_way/391774609",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 591,
         "kind": "pgd"
       }
     },
@@ -4493,7 +4493,7 @@
       "properties": {
         "id": "pgd_way/392125322",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 327,
         "kind": "pgd"
       }
     },
@@ -4509,7 +4509,7 @@
       "properties": {
         "id": "pgd_way/393329321",
         "name": "Gasilska zveza Slovenije",
-        "elev": 0,
+        "elev": 309,
         "kind": "pgd"
       }
     },
@@ -4525,7 +4525,7 @@
       "properties": {
         "id": "pgd_way/393546452",
         "name": "Prostovoljno gasilsko društvo Reteče - Gorenja vas",
-        "elev": 0,
+        "elev": 346,
         "kind": "pgd"
       }
     },
@@ -4541,7 +4541,7 @@
       "properties": {
         "id": "pgd_way/394470528",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 895,
         "kind": "pgd"
       }
     },
@@ -4557,7 +4557,7 @@
       "properties": {
         "id": "pgd_way/395031114",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 340,
         "kind": "pgd"
       }
     },
@@ -4573,7 +4573,7 @@
       "properties": {
         "id": "pgd_way/395224033",
         "name": "PGD Tunjice",
-        "elev": 0,
+        "elev": 415,
         "kind": "pgd"
       }
     },
@@ -4589,7 +4589,7 @@
       "properties": {
         "id": "pgd_way/396546417",
         "name": "PGD Krapje",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -4605,7 +4605,7 @@
       "properties": {
         "id": "pgd_way/397766990",
         "name": "Gasilski dom Šentjanž",
-        "elev": 0,
+        "elev": 501,
         "kind": "pgd"
       }
     },
@@ -4621,7 +4621,7 @@
       "properties": {
         "id": "pgd_way/398402217",
         "name": "PGD Studenec",
-        "elev": 0,
+        "elev": 358,
         "kind": "pgd"
       }
     },
@@ -4637,7 +4637,7 @@
       "properties": {
         "id": "pgd_way/399309851",
         "name": "Gasilski dom PGD Godešič",
-        "elev": 0,
+        "elev": 352,
         "kind": "pgd"
       }
     },
@@ -4653,7 +4653,7 @@
       "properties": {
         "id": "pgd_way/400572683",
         "name": "PGD Šikole",
-        "elev": 0,
+        "elev": 249,
         "kind": "pgd"
       }
     },
@@ -4669,7 +4669,7 @@
       "properties": {
         "id": "pgd_way/400593387",
         "name": "PGD Rače",
-        "elev": 0,
+        "elev": 265,
         "kind": "pgd"
       }
     },
@@ -4685,7 +4685,7 @@
       "properties": {
         "id": "pgd_way/402782423",
         "name": "PGD Kozarje",
-        "elev": 0,
+        "elev": 312,
         "kind": "pgd"
       }
     },
@@ -4701,7 +4701,7 @@
       "properties": {
         "id": "pgd_way/404952165",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 610,
         "kind": "pgd"
       }
     },
@@ -4717,7 +4717,7 @@
       "properties": {
         "id": "pgd_way/405630487",
         "name": "PGD Ključarovci",
-        "elev": 0,
+        "elev": 184,
         "kind": "pgd"
       }
     },
@@ -4733,7 +4733,7 @@
       "properties": {
         "id": "pgd_way/406806703",
         "name": "PGD Podutik-Glince",
-        "elev": 0,
+        "elev": 334,
         "kind": "pgd"
       }
     },
@@ -4749,7 +4749,7 @@
       "properties": {
         "id": "pgd_way/407755858",
         "name": "PGD Stara Loka",
-        "elev": 0,
+        "elev": 392,
         "kind": "pgd"
       }
     },
@@ -4765,7 +4765,7 @@
       "properties": {
         "id": "pgd_way/408278347",
         "name": "PGD Dolenja Trebuša",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -4781,7 +4781,7 @@
       "properties": {
         "id": "pgd_way/412699738",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 271,
         "kind": "pgd"
       }
     },
@@ -4797,7 +4797,7 @@
       "properties": {
         "id": "pgd_way/414230737",
         "name": "PGD Laze pri Dolskem",
-        "elev": 0,
+        "elev": 483,
         "kind": "pgd"
       }
     },
@@ -4813,7 +4813,7 @@
       "properties": {
         "id": "pgd_way/414251241",
         "name": "Gasilski dom Jevnica",
-        "elev": 0,
+        "elev": 432,
         "kind": "pgd"
       }
     },
@@ -4829,7 +4829,7 @@
       "properties": {
         "id": "pgd_way/414467048",
         "name": "PGD Pernica",
-        "elev": 0,
+        "elev": 262,
         "kind": "pgd"
       }
     },
@@ -4845,7 +4845,7 @@
       "properties": {
         "id": "pgd_way/416448524",
         "name": "Dom gasilcev",
-        "elev": 0,
+        "elev": 199,
         "kind": "pgd"
       }
     },
@@ -4861,7 +4861,7 @@
       "properties": {
         "id": "pgd_way/416522561",
         "name": "PGD Dole",
-        "elev": 0,
+        "elev": 750,
         "kind": "pgd"
       }
     },
@@ -4877,7 +4877,7 @@
       "properties": {
         "id": "pgd_way/418032839",
         "name": "PGD Log pri Brezovici",
-        "elev": 0,
+        "elev": 317,
         "kind": "pgd"
       }
     },
@@ -4893,7 +4893,7 @@
       "properties": {
         "id": "pgd_way/418266608",
         "name": "Gasilski dom Dragomer",
-        "elev": 0,
+        "elev": 304,
         "kind": "pgd"
       }
     },
@@ -4909,7 +4909,7 @@
       "properties": {
         "id": "pgd_way/419548728",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -4925,7 +4925,7 @@
       "properties": {
         "id": "pgd_way/419716923",
         "name": "Vaško gasilski dom Vaneča",
-        "elev": 0,
+        "elev": 259,
         "kind": "pgd"
       }
     },
@@ -4941,7 +4941,7 @@
       "properties": {
         "id": "pgd_way/419921999",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 530,
         "kind": "pgd"
       }
     },
@@ -4957,7 +4957,7 @@
       "properties": {
         "id": "pgd_way/420227869",
         "name": "PGD Hajdina",
-        "elev": 0,
+        "elev": 230,
         "kind": "pgd"
       }
     },
@@ -4973,7 +4973,7 @@
       "properties": {
         "id": "pgd_way/420488700",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 251,
         "kind": "pgd"
       }
     },
@@ -4989,7 +4989,7 @@
       "properties": {
         "id": "pgd_way/420735728",
         "name": "Prostovoljno gasilsko društvo Veliko Ubeljsko",
-        "elev": 0,
+        "elev": 590,
         "kind": "pgd"
       }
     },
@@ -5005,7 +5005,7 @@
       "properties": {
         "id": "pgd_way/421688872",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 696,
         "kind": "pgd"
       }
     },
@@ -5021,7 +5021,7 @@
       "properties": {
         "id": "pgd_way/421765693",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 644,
         "kind": "pgd"
       }
     },
@@ -5037,7 +5037,7 @@
       "properties": {
         "id": "pgd_way/422173855",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 570,
         "kind": "pgd"
       }
     },
@@ -5053,7 +5053,7 @@
       "properties": {
         "id": "pgd_way/422412740",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 535,
         "kind": "pgd"
       }
     },
@@ -5069,7 +5069,7 @@
       "properties": {
         "id": "pgd_way/422940014",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 655,
         "kind": "pgd"
       }
     },
@@ -5085,7 +5085,7 @@
       "properties": {
         "id": "pgd_way/424581988",
         "name": "PGD Zg. Bistrica",
-        "elev": 0,
+        "elev": 302,
         "kind": "pgd"
       }
     },
@@ -5101,7 +5101,7 @@
       "properties": {
         "id": "pgd_way/424974350",
         "name": "PGD Nadgorica",
-        "elev": 0,
+        "elev": 297,
         "kind": "pgd"
       }
     },
@@ -5117,7 +5117,7 @@
       "properties": {
         "id": "pgd_way/425637481",
         "name": "PGD Pečarovci",
-        "elev": 0,
+        "elev": 293,
         "kind": "pgd"
       }
     },
@@ -5133,7 +5133,7 @@
       "properties": {
         "id": "pgd_way/425702594",
         "name": "PGD Moščanci",
-        "elev": 0,
+        "elev": 318,
         "kind": "pgd"
       }
     },
@@ -5149,7 +5149,7 @@
       "properties": {
         "id": "pgd_way/425806435",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 373,
         "kind": "pgd"
       }
     },
@@ -5165,7 +5165,7 @@
       "properties": {
         "id": "pgd_way/425806466",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 385,
         "kind": "pgd"
       }
     },
@@ -5181,7 +5181,7 @@
       "properties": {
         "id": "pgd_way/426713277",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 340,
         "kind": "pgd"
       }
     },
@@ -5197,7 +5197,7 @@
       "properties": {
         "id": "pgd_way/426864547",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 476,
         "kind": "pgd"
       }
     },
@@ -5213,7 +5213,7 @@
       "properties": {
         "id": "pgd_way/427631317",
         "name": "PGD Nova Gorica",
-        "elev": 0,
+        "elev": 100,
         "kind": "pgd"
       }
     },
@@ -5229,7 +5229,7 @@
       "properties": {
         "id": "pgd_node/427688786",
         "name": "Gasilski dom Vuzenica",
-        "elev": 0,
+        "elev": 380,
         "kind": "pgd"
       }
     },
@@ -5245,7 +5245,7 @@
       "properties": {
         "id": "pgd_way/427695407",
         "name": "Gasilski dom Nevlje",
-        "elev": 0,
+        "elev": 428,
         "kind": "pgd"
       }
     },
@@ -5261,7 +5261,7 @@
       "properties": {
         "id": "pgd_way/430017647",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -5277,7 +5277,7 @@
       "properties": {
         "id": "pgd_way/430194844",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 297,
         "kind": "pgd"
       }
     },
@@ -5293,7 +5293,7 @@
       "properties": {
         "id": "pgd_way/433799747",
         "name": "PGD Krplivnik",
-        "elev": 0,
+        "elev": 287,
         "kind": "pgd"
       }
     },
@@ -5309,7 +5309,7 @@
       "properties": {
         "id": "pgd_way/433840586",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 297,
         "kind": "pgd"
       }
     },
@@ -5325,7 +5325,7 @@
       "properties": {
         "id": "pgd_way/435045204",
         "name": "PGD Ivanševci",
-        "elev": 0,
+        "elev": 289,
         "kind": "pgd"
       }
     },
@@ -5341,7 +5341,7 @@
       "properties": {
         "id": "pgd_way/436427756",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 261,
         "kind": "pgd"
       }
     },
@@ -5357,7 +5357,7 @@
       "properties": {
         "id": "pgd_way/436443978",
         "name": "PGD Vnanje Gorice",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -5373,7 +5373,7 @@
       "properties": {
         "id": "pgd_way/436709067",
         "name": "PGD Ambrus",
-        "elev": 0,
+        "elev": 358,
         "kind": "pgd"
       }
     },
@@ -5389,7 +5389,7 @@
       "properties": {
         "id": "pgd_way/437420359",
         "name": "Gasilski dom Spuhlja",
-        "elev": 0,
+        "elev": 220,
         "kind": "pgd"
       }
     },
@@ -5405,7 +5405,7 @@
       "properties": {
         "id": "pgd_way/437985791",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 326,
         "kind": "pgd"
       }
     },
@@ -5421,7 +5421,7 @@
       "properties": {
         "id": "pgd_way/439265103",
         "name": "PGD Račeva",
-        "elev": 0,
+        "elev": 671,
         "kind": "pgd"
       }
     },
@@ -5437,7 +5437,7 @@
       "properties": {
         "id": "pgd_way/439272656",
         "name": "PGD Sl. Bistrica",
-        "elev": 0,
+        "elev": 285,
         "kind": "pgd"
       }
     },
@@ -5453,7 +5453,7 @@
       "properties": {
         "id": "pgd_way/440597967",
         "name": "PGD Nemčavci",
-        "elev": 0,
+        "elev": 197,
         "kind": "pgd"
       }
     },
@@ -5469,7 +5469,7 @@
       "properties": {
         "id": "pgd_way/442061917",
         "name": "PGD, GRS Mojstrana",
-        "elev": 0,
+        "elev": 1022,
         "kind": "pgd"
       }
     },
@@ -5485,7 +5485,7 @@
       "properties": {
         "id": "pgd_way/443096972",
         "name": "Gasilci",
-        "elev": 0,
+        "elev": 342,
         "kind": "pgd"
       }
     },
@@ -5501,7 +5501,7 @@
       "properties": {
         "id": "pgd_way/444285041",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 1443,
         "kind": "pgd"
       }
     },
@@ -5517,7 +5517,7 @@
       "properties": {
         "id": "pgd_way/445733925",
         "name": "PGD Lendava",
-        "elev": 0,
+        "elev": 175,
         "kind": "pgd"
       }
     },
@@ -5533,7 +5533,7 @@
       "properties": {
         "id": "pgd_way/445892686",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 529,
         "kind": "pgd"
       }
     },
@@ -5549,7 +5549,7 @@
       "properties": {
         "id": "pgd_way/445954161",
         "name": "PGD Kotlje",
-        "elev": 0,
+        "elev": 580,
         "kind": "pgd"
       }
     },
@@ -5565,7 +5565,7 @@
       "properties": {
         "id": "pgd_way/446491010",
         "name": "PGD Hoče",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -5581,7 +5581,7 @@
       "properties": {
         "id": "pgd_way/446515394",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 792,
         "kind": "pgd"
       }
     },
@@ -5597,7 +5597,7 @@
       "properties": {
         "id": "pgd_way/447962696",
         "name": "PGD Polhov Gradec gasilski dom",
-        "elev": 0,
+        "elev": 519,
         "kind": "pgd"
       }
     },
@@ -5613,7 +5613,7 @@
       "properties": {
         "id": "pgd_way/448561088",
         "name": "Gasilci",
-        "elev": 0,
+        "elev": 515,
         "kind": "pgd"
       }
     },
@@ -5629,7 +5629,7 @@
       "properties": {
         "id": "pgd_way/448887651",
         "name": "PGD Braslovče",
-        "elev": 0,
+        "elev": 321,
         "kind": "pgd"
       }
     },
@@ -5645,7 +5645,7 @@
       "properties": {
         "id": "pgd_way/449059667",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -5661,7 +5661,7 @@
       "properties": {
         "id": "pgd_way/449575157",
         "name": "PGD Radmožanci",
-        "elev": 0,
+        "elev": 163,
         "kind": "pgd"
       }
     },
@@ -5677,7 +5677,7 @@
       "properties": {
         "id": "pgd_way/453025882",
         "name": "PGD G. Petrovci",
-        "elev": 0,
+        "elev": 298,
         "kind": "pgd"
       }
     },
@@ -5693,7 +5693,7 @@
       "properties": {
         "id": "pgd_way/454271926",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 403,
         "kind": "pgd"
       }
     },
@@ -5709,7 +5709,7 @@
       "properties": {
         "id": "pgd_way/454431254",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 157,
         "kind": "pgd"
       }
     },
@@ -5725,7 +5725,7 @@
       "properties": {
         "id": "pgd_way/454498591",
         "name": "Gasilski dom Mežica",
-        "elev": 0,
+        "elev": 784,
         "kind": "pgd"
       }
     },
@@ -5741,7 +5741,7 @@
       "properties": {
         "id": "pgd_way/454524704",
         "name": "Prostovoljno gasilsko društvo Plužnje",
-        "elev": 0,
+        "elev": 507,
         "kind": "pgd"
       }
     },
@@ -5757,7 +5757,7 @@
       "properties": {
         "id": "pgd_way/454544547",
         "name": "Dom gasilcev Središče",
-        "elev": 0,
+        "elev": 190,
         "kind": "pgd"
       }
     },
@@ -5773,7 +5773,7 @@
       "properties": {
         "id": "pgd_way/455073843",
         "name": "Gasilski dom Renče",
-        "elev": 0,
+        "elev": 74,
         "kind": "pgd"
       }
     },
@@ -5789,7 +5789,7 @@
       "properties": {
         "id": "pgd_way/455086927",
         "name": "Gasilski dom Ribnica",
-        "elev": 0,
+        "elev": 672,
         "kind": "pgd"
       }
     },
@@ -5821,7 +5821,7 @@
       "properties": {
         "id": "pgd_way/457198367",
         "name": "PGD Litija",
-        "elev": 0,
+        "elev": 266,
         "kind": "pgd"
       }
     },
@@ -5837,7 +5837,7 @@
       "properties": {
         "id": "pgd_way/457692515",
         "name": "PGD Tropovci",
-        "elev": 0,
+        "elev": 197,
         "kind": "pgd"
       }
     },
@@ -5853,7 +5853,7 @@
       "properties": {
         "id": "pgd_node/459827915",
         "name": "PGD Gornji Logatec",
-        "elev": 0,
+        "elev": 501,
         "kind": "pgd"
       }
     },
@@ -5869,7 +5869,7 @@
       "properties": {
         "id": "pgd_way/460138012",
         "name": "PGD Voličina",
-        "elev": 0,
+        "elev": 303,
         "kind": "pgd"
       }
     },
@@ -5885,7 +5885,7 @@
       "properties": {
         "id": "pgd_way/462076714",
         "name": "PGD Cerknica",
-        "elev": 0,
+        "elev": 593,
         "kind": "pgd"
       }
     },
@@ -5901,7 +5901,7 @@
       "properties": {
         "id": "pgd_way/462262734",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 753,
         "kind": "pgd"
       }
     },
@@ -5917,7 +5917,7 @@
       "properties": {
         "id": "pgd_way/462332988",
         "name": "PGD Zreče",
-        "elev": 0,
+        "elev": 487,
         "kind": "pgd"
       }
     },
@@ -5933,7 +5933,7 @@
       "properties": {
         "id": "pgd_way/464069570",
         "name": "PGD Dvor gasilski dom",
-        "elev": 0,
+        "elev": 446,
         "kind": "pgd"
       }
     },
@@ -5949,7 +5949,7 @@
       "properties": {
         "id": "pgd_way/465842473",
         "name": "PGD Šmartno na Pohorju",
-        "elev": 0,
+        "elev": 669,
         "kind": "pgd"
       }
     },
@@ -5965,7 +5965,7 @@
       "properties": {
         "id": "pgd_way/465902557",
         "name": "Dom gasilcev Dokležovje",
-        "elev": 0,
+        "elev": 186,
         "kind": "pgd"
       }
     },
@@ -5981,7 +5981,7 @@
       "properties": {
         "id": "pgd_way/466762861",
         "name": "PGD Poznanovci",
-        "elev": 0,
+        "elev": 307,
         "kind": "pgd"
       }
     },
@@ -5997,7 +5997,7 @@
       "properties": {
         "id": "pgd_way/467226406",
         "name": "PGD Petrinci",
-        "elev": 0,
+        "elev": 877,
         "kind": "pgd"
       }
     },
@@ -6013,7 +6013,7 @@
       "properties": {
         "id": "pgd_way/467832318",
         "name": "Vaško gasilski dom Bodonci",
-        "elev": 0,
+        "elev": 274,
         "kind": "pgd"
       }
     },
@@ -6029,7 +6029,7 @@
       "properties": {
         "id": "pgd_way/468352191",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 226,
         "kind": "pgd"
       }
     },
@@ -6045,7 +6045,7 @@
       "properties": {
         "id": "pgd_way/472045197",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 395,
         "kind": "pgd"
       }
     },
@@ -6061,7 +6061,7 @@
       "properties": {
         "id": "pgd_way/472412633",
         "name": "PGD Velika Nedelja",
-        "elev": 0,
+        "elev": 226,
         "kind": "pgd"
       }
     },
@@ -6077,7 +6077,7 @@
       "properties": {
         "id": "pgd_way/472416497",
         "name": "PGD Trgovišče",
-        "elev": 0,
+        "elev": 217,
         "kind": "pgd"
       }
     },
@@ -6093,7 +6093,7 @@
       "properties": {
         "id": "pgd_way/473830644",
         "name": "PGD Ruše",
-        "elev": 0,
+        "elev": 384,
         "kind": "pgd"
       }
     },
@@ -6109,7 +6109,7 @@
       "properties": {
         "id": "pgd_node/474405028",
         "name": "PGD Vinice-Zapotok",
-        "elev": 0,
+        "elev": 570,
         "kind": "pgd"
       }
     },
@@ -6125,7 +6125,7 @@
       "properties": {
         "id": "pgd_way/475846405",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 751,
         "kind": "pgd"
       }
     },
@@ -6141,7 +6141,7 @@
       "properties": {
         "id": "pgd_way/478380909",
         "name": "PGD Prekopa",
-        "elev": 0,
+        "elev": 177,
         "kind": "pgd"
       }
     },
@@ -6157,7 +6157,7 @@
       "properties": {
         "id": "pgd_way/478382222",
         "name": "PGD Kostanjevica",
-        "elev": 0,
+        "elev": 218,
         "kind": "pgd"
       }
     },
@@ -6173,7 +6173,7 @@
       "properties": {
         "id": "pgd_way/483681787",
         "name": "PGD Makole",
-        "elev": 0,
+        "elev": 333,
         "kind": "pgd"
       }
     },
@@ -6189,7 +6189,7 @@
       "properties": {
         "id": "pgd_way/484180408",
         "name": "Gasilski dom Rudnik",
-        "elev": 0,
+        "elev": 299,
         "kind": "pgd"
       }
     },
@@ -6205,7 +6205,7 @@
       "properties": {
         "id": "pgd_way/485182975",
         "name": "Gasilski dom Planina pod Golico",
-        "elev": 0,
+        "elev": 1139,
         "kind": "pgd"
       }
     },
@@ -6221,7 +6221,7 @@
       "properties": {
         "id": "pgd_way/486381080",
         "name": "PGD Podgrad",
-        "elev": 0,
+        "elev": 596,
         "kind": "pgd"
       }
     },
@@ -6237,7 +6237,7 @@
       "properties": {
         "id": "pgd_way/487626535",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 529,
         "kind": "pgd"
       }
     },
@@ -6253,7 +6253,7 @@
       "properties": {
         "id": "pgd_way/487626536",
         "name": "PGD Ribnica",
-        "elev": 0,
+        "elev": 529,
         "kind": "pgd"
       }
     },
@@ -6269,7 +6269,7 @@
       "properties": {
         "id": "pgd_way/487971741",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 621,
         "kind": "pgd"
       }
     },
@@ -6285,7 +6285,7 @@
       "properties": {
         "id": "pgd_way/488222567",
         "name": "Gasilski dom Jelšane",
-        "elev": 0,
+        "elev": 496,
         "kind": "pgd"
       }
     },
@@ -6301,7 +6301,7 @@
       "properties": {
         "id": "pgd_way/489413136",
         "name": "PGD Starošince",
-        "elev": 0,
+        "elev": 251,
         "kind": "pgd"
       }
     },
@@ -6317,7 +6317,7 @@
       "properties": {
         "id": "pgd_way/490146967",
         "name": "Prostovoljno gasilsko društvo Dogoše",
-        "elev": 0,
+        "elev": 249,
         "kind": "pgd"
       }
     },
@@ -6333,7 +6333,7 @@
       "properties": {
         "id": "pgd_way/490146969",
         "name": "Prostovoljno gasilsko društvo Dogoše",
-        "elev": 0,
+        "elev": 250,
         "kind": "pgd"
       }
     },
@@ -6349,7 +6349,7 @@
       "properties": {
         "id": "pgd_way/491149786",
         "name": "Gasilski dom Mislinja",
-        "elev": 0,
+        "elev": 748,
         "kind": "pgd"
       }
     },
@@ -6365,7 +6365,7 @@
       "properties": {
         "id": "pgd_way/492097488",
         "name": "PGD Podlehnik",
-        "elev": 0,
+        "elev": 265,
         "kind": "pgd"
       }
     },
@@ -6381,7 +6381,7 @@
       "properties": {
         "id": "pgd_node/492377184",
         "name": "PGD Miklavž",
-        "elev": 0,
+        "elev": 245,
         "kind": "pgd"
       }
     },
@@ -6397,7 +6397,7 @@
       "properties": {
         "id": "pgd_way/492432494",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 178,
         "kind": "pgd"
       }
     },
@@ -6413,7 +6413,7 @@
       "properties": {
         "id": "pgd_way/492667656",
         "name": "PGD Krka",
-        "elev": 0,
+        "elev": 289,
         "kind": "pgd"
       }
     },
@@ -6429,7 +6429,7 @@
       "properties": {
         "id": "pgd_way/493030524",
         "name": "Gasilski dom Videž",
-        "elev": 0,
+        "elev": 282,
         "kind": "pgd"
       }
     },
@@ -6445,7 +6445,7 @@
       "properties": {
         "id": "pgd_way/493033427",
         "name": "PGD Žamenci",
-        "elev": 0,
+        "elev": 247,
         "kind": "pgd"
       }
     },
@@ -6461,7 +6461,7 @@
       "properties": {
         "id": "pgd_way/493136980",
         "name": "Gasilski dom Knežak",
-        "elev": 0,
+        "elev": 641,
         "kind": "pgd"
       }
     },
@@ -6477,7 +6477,7 @@
       "properties": {
         "id": "pgd_way/493932196",
         "name": "Gasilci Kupšinci",
-        "elev": 0,
+        "elev": 201,
         "kind": "pgd"
       }
     },
@@ -6493,7 +6493,7 @@
       "properties": {
         "id": "pgd_way/496196525",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 224,
         "kind": "pgd"
       }
     },
@@ -6509,7 +6509,7 @@
       "properties": {
         "id": "pgd_way/496273448",
         "name": "PGD Pacinje",
-        "elev": 0,
+        "elev": 224,
         "kind": "pgd"
       }
     },
@@ -6525,7 +6525,7 @@
       "properties": {
         "id": "pgd_way/496895146",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 601,
         "kind": "pgd"
       }
     },
@@ -6541,7 +6541,7 @@
       "properties": {
         "id": "pgd_way/504523165",
         "name": "PGD Dolenja vas pri Cerknici",
-        "elev": 0,
+        "elev": 568,
         "kind": "pgd"
       }
     },
@@ -6557,7 +6557,7 @@
       "properties": {
         "id": "pgd_way/505477793",
         "name": "Gasilski dom Zbelovo",
-        "elev": 0,
+        "elev": 334,
         "kind": "pgd"
       }
     },
@@ -6573,7 +6573,7 @@
       "properties": {
         "id": "pgd_way/509369435",
         "name": "PGD Dvorjane",
-        "elev": 0,
+        "elev": 286,
         "kind": "pgd"
       }
     },
@@ -6589,7 +6589,7 @@
       "properties": {
         "id": "pgd_way/509630822",
         "name": "Vaško gasilski domi Fokovci",
-        "elev": 0,
+        "elev": 288,
         "kind": "pgd"
       }
     },
@@ -6605,7 +6605,7 @@
       "properties": {
         "id": "pgd_way/509631404",
         "name": "PGD Šalamenci",
-        "elev": 0,
+        "elev": 236,
         "kind": "pgd"
       }
     },
@@ -6621,7 +6621,7 @@
       "properties": {
         "id": "pgd_way/510314918",
         "name": "PGD Cerkno",
-        "elev": 0,
+        "elev": 521,
         "kind": "pgd"
       }
     },
@@ -6637,7 +6637,7 @@
       "properties": {
         "id": "pgd_way/510344800",
         "name": "Dom gasilcev",
-        "elev": 0,
+        "elev": 234,
         "kind": "pgd"
       }
     },
@@ -6653,7 +6653,7 @@
       "properties": {
         "id": "pgd_way/512763539",
         "name": "PGD Vanča vas",
-        "elev": 0,
+        "elev": 203,
         "kind": "pgd"
       }
     },
@@ -6669,7 +6669,7 @@
       "properties": {
         "id": "pgd_way/513535460",
         "name": "PGD Prebold",
-        "elev": 0,
+        "elev": 289,
         "kind": "pgd"
       }
     },
@@ -6685,7 +6685,7 @@
       "properties": {
         "id": "pgd_way/514938104",
         "name": "PGD Veščica",
-        "elev": 0,
+        "elev": 194,
         "kind": "pgd"
       }
     },
@@ -6701,7 +6701,7 @@
       "properties": {
         "id": "pgd_way/517062100",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 629,
         "kind": "pgd"
       }
     },
@@ -6717,7 +6717,7 @@
       "properties": {
         "id": "pgd_way/518074882",
         "name": "Gasilski dom Dobje",
-        "elev": 0,
+        "elev": 489,
         "kind": "pgd"
       }
     },
@@ -6733,7 +6733,7 @@
       "properties": {
         "id": "pgd_way/519684053",
         "name": "PGD Lovrenc na Dravskem polju",
-        "elev": 0,
+        "elev": 236,
         "kind": "pgd"
       }
     },
@@ -6749,7 +6749,7 @@
       "properties": {
         "id": "pgd_way/519769874",
         "name": "GD Pleterje",
-        "elev": 0,
+        "elev": 239,
         "kind": "pgd"
       }
     },
@@ -6765,7 +6765,7 @@
       "properties": {
         "id": "pgd_way/519915853",
         "name": "PGD Kotredež",
-        "elev": 0,
+        "elev": 413,
         "kind": "pgd"
       }
     },
@@ -6781,7 +6781,7 @@
       "properties": {
         "id": "pgd_way/520055380",
         "name": "PGD Selnica ob Dravi",
-        "elev": 0,
+        "elev": 404,
         "kind": "pgd"
       }
     },
@@ -6797,7 +6797,7 @@
       "properties": {
         "id": "pgd_way/520055390",
         "name": "Gasilski dom Ožbalt ob Dravi",
-        "elev": 0,
+        "elev": 425,
         "kind": "pgd"
       }
     },
@@ -6813,7 +6813,7 @@
       "properties": {
         "id": "pgd_way/520324706",
         "name": "Gasilski dom Kokoriči",
-        "elev": 0,
+        "elev": 195,
         "kind": "pgd"
       }
     },
@@ -6829,7 +6829,7 @@
       "properties": {
         "id": "pgd_way/520762942",
         "name": "gasilni dom Sela",
-        "elev": 0,
+        "elev": 157,
         "kind": "pgd"
       }
     },
@@ -6845,7 +6845,7 @@
       "properties": {
         "id": "pgd_way/521100915",
         "name": "PGD Martjanci",
-        "elev": 0,
+        "elev": 198,
         "kind": "pgd"
       }
     },
@@ -6861,7 +6861,7 @@
       "properties": {
         "id": "pgd_way/521148920",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 405,
         "kind": "pgd"
       }
     },
@@ -6877,7 +6877,7 @@
       "properties": {
         "id": "pgd_way/524143239",
         "name": "PGD Sela",
-        "elev": 0,
+        "elev": 230,
         "kind": "pgd"
       }
     },
@@ -6893,7 +6893,7 @@
       "properties": {
         "id": "pgd_way/527970620",
         "name": "Reševalni center Postojna",
-        "elev": 0,
+        "elev": 577,
         "kind": "pgd"
       }
     },
@@ -6909,7 +6909,7 @@
       "properties": {
         "id": "pgd_way/529030820",
         "name": "Prostovoljno gasilsko društvo Malečnik",
-        "elev": 0,
+        "elev": 287,
         "kind": "pgd"
       }
     },
@@ -6925,7 +6925,7 @@
       "properties": {
         "id": "pgd_way/533628578",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -6941,7 +6941,7 @@
       "properties": {
         "id": "pgd_way/534174327",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 398,
         "kind": "pgd"
       }
     },
@@ -6957,7 +6957,7 @@
       "properties": {
         "id": "pgd_way/537443484",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 189,
         "kind": "pgd"
       }
     },
@@ -6973,7 +6973,7 @@
       "properties": {
         "id": "pgd_way/540423901",
         "name": "Gasilski dom Obrežje",
-        "elev": 0,
+        "elev": 215,
         "kind": "pgd"
       }
     },
@@ -6989,7 +6989,7 @@
       "properties": {
         "id": "pgd_way/541159804",
         "name": "PGD Čepovan",
-        "elev": 0,
+        "elev": 959,
         "kind": "pgd"
       }
     },
@@ -7005,7 +7005,7 @@
       "properties": {
         "id": "pgd_way/541935339",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 266,
         "kind": "pgd"
       }
     },
@@ -7021,7 +7021,7 @@
       "properties": {
         "id": "pgd_way/542479375",
         "name": "Vaško gasilski dom Ropoča",
-        "elev": 0,
+        "elev": 272,
         "kind": "pgd"
       }
     },
@@ -7037,7 +7037,7 @@
       "properties": {
         "id": "pgd_way/542636504",
         "name": "Dom gasilcev in vaščanov Večeslavci",
-        "elev": 0,
+        "elev": 275,
         "kind": "pgd"
       }
     },
@@ -7053,7 +7053,7 @@
       "properties": {
         "id": "pgd_way/549033532",
         "name": "PGD Petrovče",
-        "elev": 0,
+        "elev": 257,
         "kind": "pgd"
       }
     },
@@ -7069,7 +7069,7 @@
       "properties": {
         "id": "pgd_way/558513337",
         "name": "PGD Socka",
-        "elev": 0,
+        "elev": 379,
         "kind": "pgd"
       }
     },
@@ -7085,7 +7085,7 @@
       "properties": {
         "id": "pgd_way/558513338",
         "name": "PGD Socka",
-        "elev": 0,
+        "elev": 380,
         "kind": "pgd"
       }
     },
@@ -7101,7 +7101,7 @@
       "properties": {
         "id": "pgd_way/563377685",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 158,
         "kind": "pgd"
       }
     },
@@ -7117,7 +7117,7 @@
       "properties": {
         "id": "pgd_way/564096985",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 286,
         "kind": "pgd"
       }
     },
@@ -7133,7 +7133,7 @@
       "properties": {
         "id": "pgd_node/568608837",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 669,
         "kind": "pgd"
       }
     },
@@ -7149,7 +7149,7 @@
       "properties": {
         "id": "pgd_way/572303880",
         "name": "PGD Most na Soči",
-        "elev": 0,
+        "elev": 509,
         "kind": "pgd"
       }
     },
@@ -7165,7 +7165,7 @@
       "properties": {
         "id": "pgd_way/573165714",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 343,
         "kind": "pgd"
       }
     },
@@ -7181,7 +7181,7 @@
       "properties": {
         "id": "pgd_way/573278772",
         "name": "Gasilski dom Šmartno",
-        "elev": 0,
+        "elev": 491,
         "kind": "pgd"
       }
     },
@@ -7197,7 +7197,7 @@
       "properties": {
         "id": "pgd_way/578624933",
         "name": "Gasilski dom Bunčani",
-        "elev": 0,
+        "elev": 185,
         "kind": "pgd"
       }
     },
@@ -7213,7 +7213,7 @@
       "properties": {
         "id": "pgd_way/579965600",
         "name": "Gasilski dom Primskovo",
-        "elev": 0,
+        "elev": 469,
         "kind": "pgd"
       }
     },
@@ -7229,7 +7229,7 @@
       "properties": {
         "id": "pgd_way/585484734",
         "name": "PGD Tržec",
-        "elev": 0,
+        "elev": 226,
         "kind": "pgd"
       }
     },
@@ -7245,7 +7245,7 @@
       "properties": {
         "id": "pgd_way/586009363",
         "name": "Vaško-gasilski dom Motovilci",
-        "elev": 0,
+        "elev": 244,
         "kind": "pgd"
       }
     },
@@ -7261,7 +7261,7 @@
       "properties": {
         "id": "pgd_way/586847590",
         "name": "PGd Velka",
-        "elev": 0,
+        "elev": 312,
         "kind": "pgd"
       }
     },
@@ -7277,7 +7277,7 @@
       "properties": {
         "id": "pgd_way/591311325",
         "name": "Gasilski dom Mala vas",
-        "elev": 0,
+        "elev": 220,
         "kind": "pgd"
       }
     },
@@ -7293,7 +7293,7 @@
       "properties": {
         "id": "pgd_way/594587592",
         "name": "PGD Šmartno v Rožni dolini",
-        "elev": 0,
+        "elev": 313,
         "kind": "pgd"
       }
     },
@@ -7309,7 +7309,7 @@
       "properties": {
         "id": "pgd_way/598114384",
         "name": "Gasilski dom Biš",
-        "elev": 0,
+        "elev": 247,
         "kind": "pgd"
       }
     },
@@ -7325,7 +7325,7 @@
       "properties": {
         "id": "pgd_way/599517422",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 214,
         "kind": "pgd"
       }
     },
@@ -7341,7 +7341,7 @@
       "properties": {
         "id": "pgd_way/616113039",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 164,
         "kind": "pgd"
       }
     },
@@ -7357,7 +7357,7 @@
       "properties": {
         "id": "pgd_way/617640484",
         "name": "Gasilski dom Štjak",
-        "elev": 0,
+        "elev": 375,
         "kind": "pgd"
       }
     },
@@ -7373,7 +7373,7 @@
       "properties": {
         "id": "pgd_way/617764795",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 565,
         "kind": "pgd"
       }
     },
@@ -7389,7 +7389,7 @@
       "properties": {
         "id": "pgd_way/618806460",
         "name": "Gasilska postaja Velenje",
-        "elev": 0,
+        "elev": 398,
         "kind": "pgd"
       }
     },
@@ -7405,7 +7405,7 @@
       "properties": {
         "id": "pgd_way/624198444",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 470,
         "kind": "pgd"
       }
     },
@@ -7421,7 +7421,7 @@
       "properties": {
         "id": "pgd_way/624213919",
         "name": "PGD Zabovci",
-        "elev": 0,
+        "elev": 211,
         "kind": "pgd"
       }
     },
@@ -7437,7 +7437,7 @@
       "properties": {
         "id": "pgd_way/625928490",
         "name": "PGD Kostanjevica na Krasu",
-        "elev": 0,
+        "elev": 284,
         "kind": "pgd"
       }
     },
@@ -7453,7 +7453,7 @@
       "properties": {
         "id": "pgd_way/626432808",
         "name": "PGD Selce",
-        "elev": 0,
+        "elev": 322,
         "kind": "pgd"
       }
     },
@@ -7469,7 +7469,7 @@
       "properties": {
         "id": "pgd_way/628623276",
         "name": "Gasilski dom Ptuj",
-        "elev": 0,
+        "elev": 242,
         "kind": "pgd"
       }
     },
@@ -7485,7 +7485,7 @@
       "properties": {
         "id": "pgd_way/629691172",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 406,
         "kind": "pgd"
       }
     },
@@ -7501,7 +7501,7 @@
       "properties": {
         "id": "pgd_way/629820382",
         "name": "Vaško gasilski dom Rankovci",
-        "elev": 0,
+        "elev": 202,
         "kind": "pgd"
       }
     },
@@ -7517,7 +7517,7 @@
       "properties": {
         "id": "pgd_way/638977030",
         "name": "PGD Koritnice",
-        "elev": 0,
+        "elev": 692,
         "kind": "pgd"
       }
     },
@@ -7533,7 +7533,7 @@
       "properties": {
         "id": "pgd_way/644488843",
         "name": "PGD Lavrica",
-        "elev": 0,
+        "elev": 309,
         "kind": "pgd"
       }
     },
@@ -7549,7 +7549,7 @@
       "properties": {
         "id": "pgd_way/659133234",
         "name": "PGD Lutverci",
-        "elev": 0,
+        "elev": 254,
         "kind": "pgd"
       }
     },
@@ -7565,7 +7565,7 @@
       "properties": {
         "id": "pgd_way/662203698",
         "name": "PGD Jakobski Dol",
-        "elev": 0,
+        "elev": 320,
         "kind": "pgd"
       }
     },
@@ -7581,7 +7581,7 @@
       "properties": {
         "id": "pgd_way/664477014",
         "name": "PGD Čentiba",
-        "elev": 0,
+        "elev": 215,
         "kind": "pgd"
       }
     },
@@ -7597,7 +7597,7 @@
       "properties": {
         "id": "pgd_way/667778151",
         "name": "Gasilski dom Begunje",
-        "elev": 0,
+        "elev": 636,
         "kind": "pgd"
       }
     },
@@ -7613,7 +7613,7 @@
       "properties": {
         "id": "pgd_way/686668156",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 165,
         "kind": "pgd"
       }
     },
@@ -7629,7 +7629,7 @@
       "properties": {
         "id": "pgd_node/690671698",
         "name": "PGD Medvedje brdo",
-        "elev": 778,
+        "elev": 676,
         "kind": "pgd"
       }
     },
@@ -7645,7 +7645,7 @@
       "properties": {
         "id": "pgd_node/690677727",
         "name": "PGD Sinja Gorica",
-        "elev": 0,
+        "elev": 292,
         "kind": "pgd"
       }
     },
@@ -7661,7 +7661,7 @@
       "properties": {
         "id": "pgd_way/691519919",
         "name": "Prostovoljno gasilsko društvo Moste",
-        "elev": 0,
+        "elev": 354,
         "kind": "pgd"
       }
     },
@@ -7677,7 +7677,7 @@
       "properties": {
         "id": "pgd_way/693585979",
         "name": "PGD Trnovci",
-        "elev": 0,
+        "elev": 256,
         "kind": "pgd"
       }
     },
@@ -7693,7 +7693,7 @@
       "properties": {
         "id": "pgd_way/697885954",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 523,
         "kind": "pgd"
       }
     },
@@ -7709,7 +7709,7 @@
       "properties": {
         "id": "pgd_way/698094528",
         "name": "PGD Stara Fužina",
-        "elev": 0,
+        "elev": 659,
         "kind": "pgd"
       }
     },
@@ -7725,7 +7725,7 @@
       "properties": {
         "id": "pgd_way/699188347",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 164,
         "kind": "pgd"
       }
     },
@@ -7741,7 +7741,7 @@
       "properties": {
         "id": "pgd_way/699188351",
         "name": "PGD Cerklje ob Krki",
-        "elev": 0,
+        "elev": 148,
         "kind": "pgd"
       }
     },
@@ -7757,7 +7757,7 @@
       "properties": {
         "id": "pgd_way/702225947",
         "name": "PGD Mala Nedelja",
-        "elev": 0,
+        "elev": 230,
         "kind": "pgd"
       }
     },
@@ -7773,7 +7773,7 @@
       "properties": {
         "id": "pgd_way/703022064",
         "name": "PGD Velike Poljane",
-        "elev": 0,
+        "elev": 662,
         "kind": "pgd"
       }
     },
@@ -7789,7 +7789,7 @@
       "properties": {
         "id": "pgd_way/705939487",
         "name": "Prostovoljno gasilsko društvo Zgornja Polskava",
-        "elev": 0,
+        "elev": 319,
         "kind": "pgd"
       }
     },
@@ -7805,7 +7805,7 @@
       "properties": {
         "id": "pgd_way/706863740",
         "name": "Gasilski dom - PGD Horjul",
-        "elev": 0,
+        "elev": 368,
         "kind": "pgd"
       }
     },
@@ -7821,7 +7821,7 @@
       "properties": {
         "id": "pgd_way/712704192",
         "name": "Gasilski Dom Jarenina",
-        "elev": 0,
+        "elev": 311,
         "kind": "pgd"
       }
     },
@@ -7837,7 +7837,7 @@
       "properties": {
         "id": "pgd_way/719013667",
         "name": "Gasilski dom Šalek",
-        "elev": 0,
+        "elev": 412,
         "kind": "pgd"
       }
     },
@@ -7853,7 +7853,7 @@
       "properties": {
         "id": "pgd_way/722986369",
         "name": "PGD Avče",
-        "elev": 0,
+        "elev": 197,
         "kind": "pgd"
       }
     },
@@ -7869,7 +7869,7 @@
       "properties": {
         "id": "pgd_way/723240043",
         "name": "PGD Stojnci",
-        "elev": 0,
+        "elev": 209,
         "kind": "pgd"
       }
     },
@@ -7885,7 +7885,7 @@
       "properties": {
         "id": "pgd_way/729726765",
         "name": "Prostovoljno Gasilsko Društvo Vogričevci",
-        "elev": 0,
+        "elev": 228,
         "kind": "pgd"
       }
     },
@@ -7901,7 +7901,7 @@
       "properties": {
         "id": "pgd_way/729928868",
         "name": "PGD Sušje",
-        "elev": 0,
+        "elev": 547,
         "kind": "pgd"
       }
     },
@@ -7917,7 +7917,7 @@
       "properties": {
         "id": "pgd_way/730316278",
         "name": "PGD Cerkvenjak",
-        "elev": 0,
+        "elev": 287,
         "kind": "pgd"
       }
     },
@@ -7933,7 +7933,7 @@
       "properties": {
         "id": "pgd_way/732175080",
         "name": "PGD Apače",
-        "elev": 0,
+        "elev": 220,
         "kind": "pgd"
       }
     },
@@ -7949,7 +7949,7 @@
       "properties": {
         "id": "pgd_way/733610484",
         "name": "PGD Krško",
-        "elev": 0,
+        "elev": 333,
         "kind": "pgd"
       }
     },
@@ -7965,7 +7965,7 @@
       "properties": {
         "id": "pgd_way/739438943",
         "name": "GZ Krško",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -7981,7 +7981,7 @@
       "properties": {
         "id": "pgd_way/739438958",
         "name": "PGE Krško",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -7997,7 +7997,7 @@
       "properties": {
         "id": "pgd_way/741594073",
         "name": "PGD Senožeti",
-        "elev": 0,
+        "elev": 397,
         "kind": "pgd"
       }
     },
@@ -8013,7 +8013,7 @@
       "properties": {
         "id": "pgd_way/751085242",
         "name": "Gasilski dom Muta",
-        "elev": 0,
+        "elev": 332,
         "kind": "pgd"
       }
     },
@@ -8029,7 +8029,7 @@
       "properties": {
         "id": "pgd_way/751967595",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 362,
         "kind": "pgd"
       }
     },
@@ -8045,7 +8045,7 @@
       "properties": {
         "id": "pgd_way/754033616",
         "name": "PGD Podolnica",
-        "elev": 0,
+        "elev": 411,
         "kind": "pgd"
       }
     },
@@ -8061,7 +8061,7 @@
       "properties": {
         "id": "pgd_way/757071322",
         "name": "PGD Stara Vrhnika",
-        "elev": 0,
+        "elev": 316,
         "kind": "pgd"
       }
     },
@@ -8077,7 +8077,7 @@
       "properties": {
         "id": "pgd_way/759038045",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 348,
         "kind": "pgd"
       }
     },
@@ -8093,7 +8093,7 @@
       "properties": {
         "id": "pgd_way/759152877",
         "name": "PGD Stari trg",
-        "elev": 0,
+        "elev": 494,
         "kind": "pgd"
       }
     },
@@ -8109,7 +8109,7 @@
       "properties": {
         "id": "pgd_way/759688990",
         "name": "PGD Šinkov Turn",
-        "elev": 0,
+        "elev": 338,
         "kind": "pgd"
       }
     },
@@ -8125,7 +8125,7 @@
       "properties": {
         "id": "pgd_way/762520577",
         "name": "PGD Golavabuka",
-        "elev": 0,
+        "elev": 478,
         "kind": "pgd"
       }
     },
@@ -8141,7 +8141,7 @@
       "properties": {
         "id": "pgd_way/764563129",
         "name": "PGD Kamnik",
-        "elev": 0,
+        "elev": 413,
         "kind": "pgd"
       }
     },
@@ -8157,7 +8157,7 @@
       "properties": {
         "id": "pgd_way/769613575",
         "name": "PGD Videm ob Savi",
-        "elev": 0,
+        "elev": 280,
         "kind": "pgd"
       }
     },
@@ -8173,7 +8173,7 @@
       "properties": {
         "id": "pgd_way/769696870",
         "name": "Gasilski vadbeni poligon",
-        "elev": 0,
+        "elev": 275,
         "kind": "pgd"
       }
     },
@@ -8189,7 +8189,7 @@
       "properties": {
         "id": "pgd_way/770919873",
         "name": "PGD Krmelj",
-        "elev": 0,
+        "elev": 321,
         "kind": "pgd"
       }
     },
@@ -8205,7 +8205,7 @@
       "properties": {
         "id": "pgd_way/772867016",
         "name": "PGD Zgornja Korena",
-        "elev": 0,
+        "elev": 326,
         "kind": "pgd"
       }
     },
@@ -8221,7 +8221,7 @@
       "properties": {
         "id": "pgd_way/778589603",
         "name": "Prostovoljno gasilsko društvo Polenšak",
-        "elev": 0,
+        "elev": 268,
         "kind": "pgd"
       }
     },
@@ -8237,7 +8237,7 @@
       "properties": {
         "id": "pgd_way/779260740",
         "name": "Prostovoljno gasilsko društvo Begunje pri Cerknici",
-        "elev": 0,
+        "elev": 708,
         "kind": "pgd"
       }
     },
@@ -8253,7 +8253,7 @@
       "properties": {
         "id": "pgd_way/779501424",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 226,
         "kind": "pgd"
       }
     },
@@ -8269,7 +8269,7 @@
       "properties": {
         "id": "pgd_way/781285799",
         "name": "Gailsko društvo Turiška vas",
-        "elev": 0,
+        "elev": 484,
         "kind": "pgd"
       }
     },
@@ -8285,7 +8285,7 @@
       "properties": {
         "id": "pgd_way/796557597",
         "name": "PGD Gajevci",
-        "elev": 0,
+        "elev": 206,
         "kind": "pgd"
       }
     },
@@ -8301,7 +8301,7 @@
       "properties": {
         "id": "pgd_way/802230484",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 412,
         "kind": "pgd"
       }
     },
@@ -8317,7 +8317,7 @@
       "properties": {
         "id": "pgd_way/802230530",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 455,
         "kind": "pgd"
       }
     },
@@ -8333,7 +8333,7 @@
       "properties": {
         "id": "pgd_way/807316761",
         "name": "PGD Hardek",
-        "elev": 0,
+        "elev": 231,
         "kind": "pgd"
       }
     },
@@ -8349,7 +8349,7 @@
       "properties": {
         "id": "pgd_way/808295170",
         "name": "Prostovoljno Gasilsko Društvo Lokev",
-        "elev": 0,
+        "elev": 444,
         "kind": "pgd"
       }
     },
@@ -8365,7 +8365,7 @@
       "properties": {
         "id": "pgd_way/812649068",
         "name": "Dom Gasilcev",
-        "elev": 0,
+        "elev": 215,
         "kind": "pgd"
       }
     },
@@ -8381,7 +8381,7 @@
       "properties": {
         "id": "pgd_way/817205462",
         "name": "PGD Srpenica",
-        "elev": 0,
+        "elev": 666,
         "kind": "pgd"
       }
     },
@@ -8397,7 +8397,7 @@
       "properties": {
         "id": "pgd_way/821602747",
         "name": "PGD Brestanica",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -8413,7 +8413,7 @@
       "properties": {
         "id": "pgd_way/822163317",
         "name": "PGD Oplotnica",
-        "elev": 0,
+        "elev": 476,
         "kind": "pgd"
       }
     },
@@ -8429,7 +8429,7 @@
       "properties": {
         "id": "pgd_way/828922782",
         "name": "PGD Kanal",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -8445,7 +8445,7 @@
       "properties": {
         "id": "pgd_way/829838200",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 299,
         "kind": "pgd"
       }
     },
@@ -8461,7 +8461,7 @@
       "properties": {
         "id": "pgd_way/830014631",
         "name": "PGD Drašiči",
-        "elev": 0,
+        "elev": 219,
         "kind": "pgd"
       }
     },
@@ -8477,7 +8477,7 @@
       "properties": {
         "id": "pgd_way/830131673",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 374,
         "kind": "pgd"
       }
     },
@@ -8493,7 +8493,7 @@
       "properties": {
         "id": "pgd_way/830132847",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -8509,7 +8509,7 @@
       "properties": {
         "id": "pgd_way/835857352",
         "name": "Prostovoljno gasilsko društvo Sveti Vid",
-        "elev": 0,
+        "elev": 843,
         "kind": "pgd"
       }
     },
@@ -8525,7 +8525,7 @@
       "properties": {
         "id": "pgd_way/836154844",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 690,
         "kind": "pgd"
       }
     },
@@ -8541,7 +8541,7 @@
       "properties": {
         "id": "pgd_way/836503637",
         "name": "PGD Solčava",
-        "elev": 0,
+        "elev": 811,
         "kind": "pgd"
       }
     },
@@ -8557,7 +8557,7 @@
       "properties": {
         "id": "pgd_way/849800478",
         "name": "Prostovoljno gasilsko društvo Kot - Staje",
-        "elev": 0,
+        "elev": 366,
         "kind": "pgd"
       }
     },
@@ -8573,7 +8573,7 @@
       "properties": {
         "id": "pgd_way/857819723",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 108,
         "kind": "pgd"
       }
     },
@@ -8589,7 +8589,7 @@
       "properties": {
         "id": "pgd_node/861696663",
         "name": "PGD Gorenje",
-        "elev": 0,
+        "elev": 700,
         "kind": "pgd"
       }
     },
@@ -8605,7 +8605,7 @@
       "properties": {
         "id": "pgd_way/863492656",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 518,
         "kind": "pgd"
       }
     },
@@ -8621,7 +8621,7 @@
       "properties": {
         "id": "pgd_way/863892292",
         "name": "Prostovoljno gasilsko društvo Brest",
-        "elev": 0,
+        "elev": 326,
         "kind": "pgd"
       }
     },
@@ -8637,7 +8637,7 @@
       "properties": {
         "id": "pgd_way/867672929",
         "name": "Prostovoljno gasilsko društvo Pameče–Troblje",
-        "elev": 0,
+        "elev": 452,
         "kind": "pgd"
       }
     },
@@ -8653,7 +8653,7 @@
       "properties": {
         "id": "pgd_way/869079687",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 671,
         "kind": "pgd"
       }
     },
@@ -8669,7 +8669,7 @@
       "properties": {
         "id": "pgd_node/869293661",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 576,
         "kind": "pgd"
       }
     },
@@ -8685,7 +8685,7 @@
       "properties": {
         "id": "pgd_way/870286831",
         "name": "Gasilski dom Vače",
-        "elev": 0,
+        "elev": 573,
         "kind": "pgd"
       }
     },
@@ -8701,7 +8701,7 @@
       "properties": {
         "id": "pgd_way/872606727",
         "name": "PGD Središče",
-        "elev": 0,
+        "elev": 297,
         "kind": "pgd"
       }
     },
@@ -8717,7 +8717,7 @@
       "properties": {
         "id": "pgd_way/874827613",
         "name": "PGD Mala vas",
-        "elev": 0,
+        "elev": 220,
         "kind": "pgd"
       }
     },
@@ -8733,7 +8733,7 @@
       "properties": {
         "id": "pgd_way/877156272",
         "name": "PGD Leskovec",
-        "elev": 0,
+        "elev": 168,
         "kind": "pgd"
       }
     },
@@ -8749,7 +8749,7 @@
       "properties": {
         "id": "pgd_way/881223626",
         "name": "PGD Metlika",
-        "elev": 0,
+        "elev": 160,
         "kind": "pgd"
       }
     },
@@ -8765,7 +8765,7 @@
       "properties": {
         "id": "pgd_way/881264118",
         "name": "PGD Radlje",
-        "elev": 0,
+        "elev": 406,
         "kind": "pgd"
       }
     },
@@ -8781,7 +8781,7 @@
       "properties": {
         "id": "pgd_way/884293757",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 137,
         "kind": "pgd"
       }
     },
@@ -8797,7 +8797,7 @@
       "properties": {
         "id": "pgd_way/885227250",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 307,
         "kind": "pgd"
       }
     },
@@ -8813,7 +8813,7 @@
       "properties": {
         "id": "pgd_way/886141307",
         "name": "Gasilci Trbovlje (GZ Trbovlje in PGD Trbovlje-mesto)",
-        "elev": 0,
+        "elev": 437,
         "kind": "pgd"
       }
     },
@@ -8829,7 +8829,7 @@
       "properties": {
         "id": "pgd_way/889385221",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 835,
         "kind": "pgd"
       }
     },
@@ -8845,7 +8845,7 @@
       "properties": {
         "id": "pgd_way/890249872",
         "name": "PGD Dobrovnik",
-        "elev": 0,
+        "elev": 184,
         "kind": "pgd"
       }
     },
@@ -8861,7 +8861,7 @@
       "properties": {
         "id": "pgd_way/893894070",
         "name": "PGD Želimlje",
-        "elev": 0,
+        "elev": 414,
         "kind": "pgd"
       }
     },
@@ -8877,7 +8877,7 @@
       "properties": {
         "id": "pgd_way/896117485",
         "name": "PGD Velika Račna",
-        "elev": 0,
+        "elev": 440,
         "kind": "pgd"
       }
     },
@@ -8893,7 +8893,7 @@
       "properties": {
         "id": "pgd_way/900457942",
         "name": "PGD Zakriž",
-        "elev": 0,
+        "elev": 768,
         "kind": "pgd"
       }
     },
@@ -8909,7 +8909,7 @@
       "properties": {
         "id": "pgd_way/900461893",
         "name": "PGD Bukovo-Zakojca",
-        "elev": 0,
+        "elev": 939,
         "kind": "pgd"
       }
     },
@@ -8925,7 +8925,7 @@
       "properties": {
         "id": "pgd_way/900480423",
         "name": "PGD Gorje-Poče-Trebenče",
-        "elev": 0,
+        "elev": 889,
         "kind": "pgd"
       }
     },
@@ -8941,7 +8941,7 @@
       "properties": {
         "id": "pgd_way/900480432",
         "name": "PGD Novaki",
-        "elev": 0,
+        "elev": 598,
         "kind": "pgd"
       }
     },
@@ -8957,7 +8957,7 @@
       "properties": {
         "id": "pgd_way/900480433",
         "name": "PGD Planina-Čeplez",
-        "elev": 0,
+        "elev": 471,
         "kind": "pgd"
       }
     },
@@ -8973,7 +8973,7 @@
       "properties": {
         "id": "pgd_way/900480434",
         "name": "PGD Ravne",
-        "elev": 0,
+        "elev": 743,
         "kind": "pgd"
       }
     },
@@ -8989,7 +8989,7 @@
       "properties": {
         "id": "pgd_way/900480436",
         "name": "PGD Šebrelje",
-        "elev": 0,
+        "elev": 592,
         "kind": "pgd"
       }
     },
@@ -9005,7 +9005,7 @@
       "properties": {
         "id": "pgd_way/900480444",
         "name": "Dom krajanov in gasilcev Vojsko",
-        "elev": 0,
+        "elev": 957,
         "kind": "pgd"
       }
     },
@@ -9021,7 +9021,7 @@
       "properties": {
         "id": "pgd_node/900635602",
         "name": "PGD Podlipa",
-        "elev": 0,
+        "elev": 570,
         "kind": "pgd"
       }
     },
@@ -9037,7 +9037,7 @@
       "properties": {
         "id": "pgd_way/901803334",
         "name": "Servis ročnih gasilnih aparatov",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -9053,7 +9053,7 @@
       "properties": {
         "id": "pgd_way/901803335",
         "name": "Uprava civilne zaščite Krško",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -9069,7 +9069,7 @@
       "properties": {
         "id": "pgd_way/902838710",
         "name": "Gasilski dom Kolovrat",
-        "elev": 0,
+        "elev": 508,
         "kind": "pgd"
       }
     },
@@ -9085,7 +9085,7 @@
       "properties": {
         "id": "pgd_way/907812224",
         "name": "PGD Višnja Gora",
-        "elev": 0,
+        "elev": 425,
         "kind": "pgd"
       }
     },
@@ -9101,7 +9101,7 @@
       "properties": {
         "id": "pgd_way/908352418",
         "name": "PGD Kneža",
-        "elev": 0,
+        "elev": 541,
         "kind": "pgd"
       }
     },
@@ -9117,7 +9117,7 @@
       "properties": {
         "id": "pgd_way/908352419",
         "name": "PGD Grahovo ob Bači",
-        "elev": 0,
+        "elev": 595,
         "kind": "pgd"
       }
     },
@@ -9133,7 +9133,7 @@
       "properties": {
         "id": "pgd_way/908352420",
         "name": "PGD Ponikve - Planota",
-        "elev": 0,
+        "elev": 456,
         "kind": "pgd"
       }
     },
@@ -9149,7 +9149,7 @@
       "properties": {
         "id": "pgd_way/908352421",
         "name": "PGD Rut - Grant",
-        "elev": 0,
+        "elev": 797,
         "kind": "pgd"
       }
     },
@@ -9165,7 +9165,7 @@
       "properties": {
         "id": "pgd_way/914829363",
         "name": "PGD Notranje Gorice-Plešivica",
-        "elev": 0,
+        "elev": 314,
         "kind": "pgd"
       }
     },
@@ -9181,7 +9181,7 @@
       "properties": {
         "id": "pgd_way/920373756",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 285,
         "kind": "pgd"
       }
     },
@@ -9197,7 +9197,7 @@
       "properties": {
         "id": "pgd_way/927213752",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 653,
         "kind": "pgd"
       }
     },
@@ -9213,7 +9213,7 @@
       "properties": {
         "id": "pgd_way/927743193",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 220,
         "kind": "pgd"
       }
     },
@@ -9229,7 +9229,7 @@
       "properties": {
         "id": "pgd_way/940365068",
         "name": "PGD Velika vas",
-        "elev": 0,
+        "elev": 169,
         "kind": "pgd"
       }
     },
@@ -9245,7 +9245,7 @@
       "properties": {
         "id": "pgd_way/940365733",
         "name": "PGD Velika vas",
-        "elev": 0,
+        "elev": 169,
         "kind": "pgd"
       }
     },
@@ -9261,7 +9261,7 @@
       "properties": {
         "id": "pgd_way/942603905",
         "name": "Prostovoljno gasilsko društvo Mokronog",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -9277,7 +9277,7 @@
       "properties": {
         "id": "pgd_way/943539688",
         "name": "PGD Tržič",
-        "elev": 0,
+        "elev": 621,
         "kind": "pgd"
       }
     },
@@ -9293,7 +9293,7 @@
       "properties": {
         "id": "pgd_way/945591236",
         "name": "PGD Šempeter",
-        "elev": 0,
+        "elev": 273,
         "kind": "pgd"
       }
     },
@@ -9309,7 +9309,7 @@
       "properties": {
         "id": "pgd_way/948409624",
         "name": "PGD Šentilj v Slov. goricah",
-        "elev": 0,
+        "elev": 348,
         "kind": "pgd"
       }
     },
@@ -9325,7 +9325,7 @@
       "properties": {
         "id": "pgd_way/957601596",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 198,
         "kind": "pgd"
       }
     },
@@ -9341,7 +9341,7 @@
       "properties": {
         "id": "pgd_way/958046980",
         "name": "PGD Gabrje",
-        "elev": 0,
+        "elev": 149,
         "kind": "pgd"
       }
     },
@@ -9357,7 +9357,7 @@
       "properties": {
         "id": "pgd_way/958680923",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 673,
         "kind": "pgd"
       }
     },
@@ -9373,7 +9373,7 @@
       "properties": {
         "id": "pgd_way/960156336",
         "name": "Vaško gasilni dom Beznovci",
-        "elev": 0,
+        "elev": 244,
         "kind": "pgd"
       }
     },
@@ -9389,7 +9389,7 @@
       "properties": {
         "id": "pgd_way/963341864",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 258,
         "kind": "pgd"
       }
     },
@@ -9405,7 +9405,7 @@
       "properties": {
         "id": "pgd_way/963704377",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 270,
         "kind": "pgd"
       }
     },
@@ -9421,7 +9421,7 @@
       "properties": {
         "id": "pgd_way/965320403",
         "name": "PGD Bistrica pri Tržiču",
-        "elev": 0,
+        "elev": 713,
         "kind": "pgd"
       }
     },
@@ -9437,7 +9437,7 @@
       "properties": {
         "id": "pgd_way/965988944",
         "name": "Prostovoljno gasilsko društvo Zaplana",
-        "elev": 0,
+        "elev": 597,
         "kind": "pgd"
       }
     },
@@ -9453,7 +9453,7 @@
       "properties": {
         "id": "pgd_way/966584573",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -9469,7 +9469,7 @@
       "properties": {
         "id": "pgd_way/966760370",
         "name": "Prostovoljno gasilsko društvo Koprivnik",
-        "elev": 0,
+        "elev": 889,
         "kind": "pgd"
       }
     },
@@ -9485,7 +9485,7 @@
       "properties": {
         "id": "pgd_way/966792539",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 251,
         "kind": "pgd"
       }
     },
@@ -9501,7 +9501,7 @@
       "properties": {
         "id": "pgd_way/967292789",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 141,
         "kind": "pgd"
       }
     },
@@ -9517,7 +9517,7 @@
       "properties": {
         "id": "pgd_way/968259213",
         "name": "PGD Sovodenj",
-        "elev": 0,
+        "elev": 767,
         "kind": "pgd"
       }
     },
@@ -9533,7 +9533,7 @@
       "properties": {
         "id": "pgd_way/970120571",
         "name": "PGD Šentjošt",
-        "elev": 0,
+        "elev": 653,
         "kind": "pgd"
       }
     },
@@ -9549,7 +9549,7 @@
       "properties": {
         "id": "pgd_way/970436807",
         "name": "PGD Žetale",
-        "elev": 0,
+        "elev": 367,
         "kind": "pgd"
       }
     },
@@ -9565,7 +9565,7 @@
       "properties": {
         "id": "pgd_way/972930945",
         "name": "Prostovoljno gasilsko društvo Butajnova-Planina",
-        "elev": 0,
+        "elev": 684,
         "kind": "pgd"
       }
     },
@@ -9581,7 +9581,7 @@
       "properties": {
         "id": "pgd_way/978204296",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 584,
         "kind": "pgd"
       }
     },
@@ -9597,7 +9597,7 @@
       "properties": {
         "id": "pgd_way/980153999",
         "name": "Gasilski dom Občine",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -9613,7 +9613,7 @@
       "properties": {
         "id": "pgd_way/982927857",
         "name": "Center za zaščito in reševanje Domžale",
-        "elev": 0,
+        "elev": 314,
         "kind": "pgd"
       }
     },
@@ -9629,7 +9629,7 @@
       "properties": {
         "id": "pgd_way/993471301",
         "name": "PGD Gorenja vas",
-        "elev": 0,
+        "elev": 434,
         "kind": "pgd"
       }
     },
@@ -9645,7 +9645,7 @@
       "properties": {
         "id": "pgd_way/996360698",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 397,
         "kind": "pgd"
       }
     },
@@ -9661,7 +9661,7 @@
       "properties": {
         "id": "pgd_way/1020650936",
         "name": "PGD Brezovica pri Ljubljani",
-        "elev": 0,
+        "elev": 302,
         "kind": "pgd"
       }
     },
@@ -9677,7 +9677,7 @@
       "properties": {
         "id": "pgd_way/1020770626",
         "name": "PGD Posmreka",
-        "elev": 0,
+        "elev": 321,
         "kind": "pgd"
       }
     },
@@ -9693,7 +9693,7 @@
       "properties": {
         "id": "pgd_way/1022282904",
         "name": "Gasilski dom PGD Gora",
-        "elev": 0,
+        "elev": 324,
         "kind": "pgd"
       }
     },
@@ -9709,7 +9709,7 @@
       "properties": {
         "id": "pgd_way/1023908172",
         "name": "PGD Žiri",
-        "elev": 0,
+        "elev": 602,
         "kind": "pgd"
       }
     },
@@ -9725,7 +9725,7 @@
       "properties": {
         "id": "pgd_way/1024083054",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 427,
         "kind": "pgd"
       }
     },
@@ -9741,7 +9741,7 @@
       "properties": {
         "id": "pgd_way/1030813097",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 476,
         "kind": "pgd"
       }
     },
@@ -9757,7 +9757,7 @@
       "properties": {
         "id": "pgd_way/1032347305",
         "name": "Gasilski Dom Zaglog",
-        "elev": 0,
+        "elev": 471,
         "kind": "pgd"
       }
     },
@@ -9773,7 +9773,7 @@
       "properties": {
         "id": "pgd_way/1034160196",
         "name": "Gasilsko društvo Zlatoličje",
-        "elev": 0,
+        "elev": 238,
         "kind": "pgd"
       }
     },
@@ -9789,7 +9789,7 @@
       "properties": {
         "id": "pgd_node/1037188290",
         "name": "Dob pri Šentvidu",
-        "elev": 0,
+        "elev": 336,
         "kind": "pgd"
       }
     },
@@ -9805,7 +9805,7 @@
       "properties": {
         "id": "pgd_way/1038374790",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 310,
         "kind": "pgd"
       }
     },
@@ -9821,7 +9821,7 @@
       "properties": {
         "id": "pgd_way/1046601192",
         "name": "PGD Mlačevo",
-        "elev": 0,
+        "elev": 348,
         "kind": "pgd"
       }
     },
@@ -9837,7 +9837,7 @@
       "properties": {
         "id": "pgd_way/1049428664",
         "name": "PGD Vitan",
-        "elev": 0,
+        "elev": 236,
         "kind": "pgd"
       }
     },
@@ -9853,7 +9853,7 @@
       "properties": {
         "id": "pgd_way/1050545634",
         "name": "Prostovoljno gasilsko društvo Verd",
-        "elev": 0,
+        "elev": 349,
         "kind": "pgd"
       }
     },
@@ -9869,7 +9869,7 @@
       "properties": {
         "id": "pgd_way/1052619571",
         "name": "PGD Globoka",
-        "elev": 0,
+        "elev": 226,
         "kind": "pgd"
       }
     },
@@ -9885,7 +9885,7 @@
       "properties": {
         "id": "pgd_way/1053827229",
         "name": "PGD DOLNJA BISTRICA",
-        "elev": 0,
+        "elev": 176,
         "kind": "pgd"
       }
     },
@@ -9901,7 +9901,7 @@
       "properties": {
         "id": "pgd_way/1065318789",
         "name": "gasilska postaja Mozirje",
-        "elev": 0,
+        "elev": 398,
         "kind": "pgd"
       }
     },
@@ -9917,7 +9917,7 @@
       "properties": {
         "id": "pgd_way/1075937167",
         "name": "PGD Log pri Žužemberku",
-        "elev": 0,
+        "elev": 407,
         "kind": "pgd"
       }
     },
@@ -9933,7 +9933,7 @@
       "properties": {
         "id": "pgd_way/1075939801",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 237,
         "kind": "pgd"
       }
     },
@@ -9949,7 +9949,7 @@
       "properties": {
         "id": "pgd_way/1075964645",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 624,
         "kind": "pgd"
       }
     },
@@ -9965,7 +9965,7 @@
       "properties": {
         "id": "pgd_way/1076412960",
         "name": "PGD Desenci",
-        "elev": 0,
+        "elev": 235,
         "kind": "pgd"
       }
     },
@@ -9981,7 +9981,7 @@
       "properties": {
         "id": "pgd_way/1077260566",
         "name": "Gasilski dom Grabšinski breg",
-        "elev": 0,
+        "elev": 263,
         "kind": "pgd"
       }
     },
@@ -9997,7 +9997,7 @@
       "properties": {
         "id": "pgd_way/1077667879",
         "name": "Gasilski dom Muljava",
-        "elev": 0,
+        "elev": 359,
         "kind": "pgd"
       }
     },
@@ -10013,7 +10013,7 @@
       "properties": {
         "id": "pgd_way/1078038639",
         "name": "Gasilski dom Gabrnik",
-        "elev": 0,
+        "elev": 230,
         "kind": "pgd"
       }
     },
@@ -10029,7 +10029,7 @@
       "properties": {
         "id": "pgd_way/1082051813",
         "name": "Gasilski dom Dobračeva",
-        "elev": 0,
+        "elev": 653,
         "kind": "pgd"
       }
     },
@@ -10045,7 +10045,7 @@
       "properties": {
         "id": "pgd_way/1082425094",
         "name": "Prostovoljno gasilsko društvo Kapca",
-        "elev": 0,
+        "elev": 163,
         "kind": "pgd"
       }
     },
@@ -10061,7 +10061,7 @@
       "properties": {
         "id": "pgd_way/1082561948",
         "name": "PGD Gaberje",
-        "elev": 0,
+        "elev": 164,
         "kind": "pgd"
       }
     },
@@ -10077,7 +10077,7 @@
       "properties": {
         "id": "pgd_way/1082834913",
         "name": "Območna gasilska zveza Ptuj",
-        "elev": 0,
+        "elev": 241,
         "kind": "pgd"
       }
     },
@@ -10093,7 +10093,7 @@
       "properties": {
         "id": "pgd_way/1083848922",
         "name": "PGD Dolnji Lakoš",
-        "elev": 0,
+        "elev": 162,
         "kind": "pgd"
       }
     },
@@ -10109,7 +10109,7 @@
       "properties": {
         "id": "pgd_way/1087990760",
         "name": "PGD Letuš",
-        "elev": 0,
+        "elev": 372,
         "kind": "pgd"
       }
     },
@@ -10125,7 +10125,7 @@
       "properties": {
         "id": "pgd_way/1088162781",
         "name": "PGD Vrh nad Želimljami",
-        "elev": 0,
+        "elev": 344,
         "kind": "pgd"
       }
     },
@@ -10141,7 +10141,7 @@
       "properties": {
         "id": "pgd_way/1089716801",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 359,
         "kind": "pgd"
       }
     },
@@ -10157,7 +10157,7 @@
       "properties": {
         "id": "pgd_way/1092935680",
         "name": "PGD Nova Cerkev",
-        "elev": 0,
+        "elev": 303,
         "kind": "pgd"
       }
     },
@@ -10173,7 +10173,7 @@
       "properties": {
         "id": "pgd_way/1092940288",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 470,
         "kind": "pgd"
       }
     },
@@ -10189,7 +10189,7 @@
       "properties": {
         "id": "pgd_way/1093589920",
         "name": "PGD Zemostec",
-        "elev": 0,
+        "elev": 647,
         "kind": "pgd"
       }
     },
@@ -10205,7 +10205,7 @@
       "properties": {
         "id": "pgd_way/1093599439",
         "name": "PGD Sodražica",
-        "elev": 0,
+        "elev": 689,
         "kind": "pgd"
       }
     },
@@ -10221,7 +10221,7 @@
       "properties": {
         "id": "pgd_way/1095366776",
         "name": "Gasilski dom Jarše-Rodica",
-        "elev": 0,
+        "elev": 312,
         "kind": "pgd"
       }
     },
@@ -10237,7 +10237,7 @@
       "properties": {
         "id": "pgd_way/1095396956",
         "name": "PGD Palčje",
-        "elev": 0,
+        "elev": 661,
         "kind": "pgd"
       }
     },
@@ -10253,7 +10253,7 @@
       "properties": {
         "id": "pgd_way/1097212146",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 413,
         "kind": "pgd"
       }
     },
@@ -10269,7 +10269,7 @@
       "properties": {
         "id": "pgd_way/1097212255",
         "name": "PGD Žažar",
-        "elev": 0,
+        "elev": 404,
         "kind": "pgd"
       }
     },
@@ -10285,7 +10285,7 @@
       "properties": {
         "id": "pgd_way/1097359406",
         "name": "PGD Parižlje-Topovlje",
-        "elev": 0,
+        "elev": 299,
         "kind": "pgd"
       }
     },
@@ -10301,7 +10301,7 @@
       "properties": {
         "id": "pgd_way/1099704072",
         "name": "PGD Ljubečna",
-        "elev": 0,
+        "elev": 272,
         "kind": "pgd"
       }
     },
@@ -10317,7 +10317,7 @@
       "properties": {
         "id": "pgd_way/1100705361",
         "name": "Gasilska brigada Ljubljana",
-        "elev": 0,
+        "elev": 303,
         "kind": "pgd"
       }
     },
@@ -10333,7 +10333,7 @@
       "properties": {
         "id": "pgd_way/1101315585",
         "name": "Prostovoljno gasilsko društvo Črni Vrh",
-        "elev": 0,
+        "elev": 793,
         "kind": "pgd"
       }
     },
@@ -10349,7 +10349,7 @@
       "properties": {
         "id": "pgd_way/1101551720",
         "name": "PGD Godovič",
-        "elev": 0,
+        "elev": 616,
         "kind": "pgd"
       }
     },
@@ -10365,7 +10365,7 @@
       "properties": {
         "id": "pgd_way/1101664217",
         "name": "PGD Zavratec",
-        "elev": 0,
+        "elev": 652,
         "kind": "pgd"
       }
     },
@@ -10381,7 +10381,7 @@
       "properties": {
         "id": "pgd_way/1104336372",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 485,
         "kind": "pgd"
       }
     },
@@ -10397,7 +10397,7 @@
       "properties": {
         "id": "pgd_way/1105362764",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 594,
         "kind": "pgd"
       }
     },
@@ -10413,7 +10413,7 @@
       "properties": {
         "id": "pgd_way/1106800092",
         "name": "PGD Livold",
-        "elev": 0,
+        "elev": 464,
         "kind": "pgd"
       }
     },
@@ -10429,7 +10429,7 @@
       "properties": {
         "id": "pgd_way/1109207318",
         "name": "PGD Jošt",
-        "elev": 0,
+        "elev": 524,
         "kind": "pgd"
       }
     },
@@ -10445,7 +10445,7 @@
       "properties": {
         "id": "pgd_way/1110351410",
         "name": "PGD Hotavlje",
-        "elev": 0,
+        "elev": 488,
         "kind": "pgd"
       }
     },
@@ -10461,7 +10461,7 @@
       "properties": {
         "id": "pgd_way/1115576281",
         "name": "PGD Križe",
-        "elev": 0,
+        "elev": 406,
         "kind": "pgd"
       }
     },
@@ -10477,7 +10477,7 @@
       "properties": {
         "id": "pgd_way/1117615571",
         "name": "PGD Spodnja Kungota",
-        "elev": 0,
+        "elev": 287,
         "kind": "pgd"
       }
     },
@@ -10493,7 +10493,7 @@
       "properties": {
         "id": "pgd_way/1123568627",
         "name": "Gasilski dom Vrsnik",
-        "elev": 0,
+        "elev": 532,
         "kind": "pgd"
       }
     },
@@ -10509,7 +10509,7 @@
       "properties": {
         "id": "pgd_way/1124407498",
         "name": "PGD Ledine",
-        "elev": 0,
+        "elev": 800,
         "kind": "pgd"
       }
     },
@@ -10525,7 +10525,7 @@
       "properties": {
         "id": "pgd_way/1132416048",
         "name": "PGD Mala Ilova Gora",
-        "elev": 0,
+        "elev": 455,
         "kind": "pgd"
       }
     },
@@ -10541,7 +10541,7 @@
       "properties": {
         "id": "pgd_way/1133292066",
         "name": "Novi gasilski dom Bohova",
-        "elev": 0,
+        "elev": 281,
         "kind": "pgd"
       }
     },
@@ -10557,7 +10557,7 @@
       "properties": {
         "id": "pgd_way/1149460614",
         "name": "PGD Čeče",
-        "elev": 0,
+        "elev": 510,
         "kind": "pgd"
       }
     },
@@ -10573,7 +10573,7 @@
       "properties": {
         "id": "pgd_way/1152246349",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 270,
         "kind": "pgd"
       }
     },
@@ -10589,7 +10589,7 @@
       "properties": {
         "id": "pgd_way/1152772637",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 322,
         "kind": "pgd"
       }
     },
@@ -10605,7 +10605,7 @@
       "properties": {
         "id": "pgd_way/1158009528",
         "name": "PGD Šentvid",
-        "elev": 0,
+        "elev": 368,
         "kind": "pgd"
       }
     },
@@ -10621,7 +10621,7 @@
       "properties": {
         "id": "pgd_way/1159856823",
         "name": "PGD Ravenska vas",
-        "elev": 0,
+        "elev": 479,
         "kind": "pgd"
       }
     },
@@ -10637,7 +10637,7 @@
       "properties": {
         "id": "pgd_way/1160895928",
         "name": "Center za zaščito in reševanje",
-        "elev": 0,
+        "elev": 176,
         "kind": "pgd"
       }
     },
@@ -10653,7 +10653,7 @@
       "properties": {
         "id": "pgd_way/1164159102",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 536,
         "kind": "pgd"
       }
     },
@@ -10669,7 +10669,7 @@
       "properties": {
         "id": "pgd_way/1168202487",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 256,
         "kind": "pgd"
       }
     },
@@ -10685,7 +10685,7 @@
       "properties": {
         "id": "pgd_way/1168596956",
         "name": "PGD Dolga vas - Kočevje",
-        "elev": 0,
+        "elev": 579,
         "kind": "pgd"
       }
     },
@@ -10701,7 +10701,7 @@
       "properties": {
         "id": "pgd_way/1187825102",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 711,
         "kind": "pgd"
       }
     },
@@ -10717,7 +10717,7 @@
       "properties": {
         "id": "pgd_way/1189245481",
         "name": "Poligon PGD Dogoše",
-        "elev": 0,
+        "elev": 249,
         "kind": "pgd"
       }
     },
@@ -10733,7 +10733,7 @@
       "properties": {
         "id": "pgd_way/1192514520",
         "name": "Pgd Žimarice Globel Podklanec",
-        "elev": 0,
+        "elev": 727,
         "kind": "pgd"
       }
     },
@@ -10749,7 +10749,7 @@
       "properties": {
         "id": "pgd_way/1195217101",
         "name": "PGD Sinji Vrh",
-        "elev": 0,
+        "elev": 349,
         "kind": "pgd"
       }
     },
@@ -10765,7 +10765,7 @@
       "properties": {
         "id": "pgd_way/1195664126",
         "name": "PGD Vranoviči",
-        "elev": 0,
+        "elev": 155,
         "kind": "pgd"
       }
     },
@@ -10781,7 +10781,7 @@
       "properties": {
         "id": "pgd_way/1196172166",
         "name": "PGD Bohinjska Bela",
-        "elev": 0,
+        "elev": 728,
         "kind": "pgd"
       }
     },
@@ -10797,7 +10797,7 @@
       "properties": {
         "id": "pgd_way/1198928312",
         "name": "PGD Podnanos",
-        "elev": 0,
+        "elev": 380,
         "kind": "pgd"
       }
     },
@@ -10813,7 +10813,7 @@
       "properties": {
         "id": "pgd_way/1201541242",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 250,
         "kind": "pgd"
       }
     },
@@ -10829,7 +10829,7 @@
       "properties": {
         "id": "pgd_way/1201541244",
         "name": "PGD Drešinja vas",
-        "elev": 0,
+        "elev": 250,
         "kind": "pgd"
       }
     },
@@ -10845,7 +10845,7 @@
       "properties": {
         "id": "pgd_way/1204903177",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 385,
         "kind": "pgd"
       }
     },
@@ -10861,7 +10861,7 @@
       "properties": {
         "id": "pgd_way/1208451013",
         "name": "PGD Dobrna",
-        "elev": 0,
+        "elev": 461,
         "kind": "pgd"
       }
     },
@@ -10877,7 +10877,7 @@
       "properties": {
         "id": "pgd_way/1209374993",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 830,
         "kind": "pgd"
       }
     },
@@ -10893,7 +10893,7 @@
       "properties": {
         "id": "pgd_way/1210421403",
         "name": "PGD Mala Polana",
-        "elev": 0,
+        "elev": 172,
         "kind": "pgd"
       }
     },
@@ -10909,7 +10909,7 @@
       "properties": {
         "id": "pgd_way/1210548434",
         "name": "Vaškogasilski dom Nedelica",
-        "elev": 0,
+        "elev": 169,
         "kind": "pgd"
       }
     },
@@ -10925,7 +10925,7 @@
       "properties": {
         "id": "pgd_way/1210842749",
         "name": "Prostovoljno gasilsko društvo Gorjuše",
-        "elev": 0,
+        "elev": 1040,
         "kind": "pgd"
       }
     },
@@ -10941,7 +10941,7 @@
       "properties": {
         "id": "pgd_way/1211531561",
         "name": "PGD Otavice",
-        "elev": 0,
+        "elev": 556,
         "kind": "pgd"
       }
     },
@@ -10957,7 +10957,7 @@
       "properties": {
         "id": "pgd_way/1214466372",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 441,
         "kind": "pgd"
       }
     },
@@ -10973,7 +10973,7 @@
       "properties": {
         "id": "pgd_way/1215553313",
         "name": "PGD Trnje",
-        "elev": 0,
+        "elev": 168,
         "kind": "pgd"
       }
     },
@@ -10989,7 +10989,7 @@
       "properties": {
         "id": "pgd_way/1215786839",
         "name": "PGD Črenšovci",
-        "elev": 0,
+        "elev": 170,
         "kind": "pgd"
       }
     },
@@ -11005,7 +11005,7 @@
       "properties": {
         "id": "pgd_way/1216462267",
         "name": "Prostovoljno gasilsko društvo Gradišče Bitnje v Bohinju",
-        "elev": 0,
+        "elev": 618,
         "kind": "pgd"
       }
     },
@@ -11021,7 +11021,7 @@
       "properties": {
         "id": "pgd_way/1218293351",
         "name": "PGD Miklavž",
-        "elev": 0,
+        "elev": 256,
         "kind": "pgd"
       }
     },
@@ -11037,7 +11037,7 @@
       "properties": {
         "id": "pgd_way/1219317436",
         "name": "Prostovoljno gasilsko društvo Sorica",
-        "elev": 0,
+        "elev": 977,
         "kind": "pgd"
       }
     },
@@ -11053,7 +11053,7 @@
       "properties": {
         "id": "pgd_way/1219610431",
         "name": "Prostovoljno gasilsko društvo Nomenj",
-        "elev": 0,
+        "elev": 590,
         "kind": "pgd"
       }
     },
@@ -11069,7 +11069,7 @@
       "properties": {
         "id": "pgd_way/1223043821",
         "name": "PGD Križevci",
-        "elev": 0,
+        "elev": 336,
         "kind": "pgd"
       }
     },
@@ -11085,7 +11085,7 @@
       "properties": {
         "id": "pgd_way/1223377850",
         "name": "Vaško gasilski dom Suhi Vrh",
-        "elev": 0,
+        "elev": 243,
         "kind": "pgd"
       }
     },
@@ -11101,7 +11101,7 @@
       "properties": {
         "id": "pgd_way/1224996809",
         "name": "Prostovoljno gasilsko društvo Sovjak",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -11117,7 +11117,7 @@
       "properties": {
         "id": "pgd_way/1225544415",
         "name": "Prostovoljno gasilsko društvo Štepanjsko naselje",
-        "elev": 0,
+        "elev": 304,
         "kind": "pgd"
       }
     },
@@ -11133,7 +11133,7 @@
       "properties": {
         "id": "pgd_way/1226182260",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 473,
         "kind": "pgd"
       }
     },
@@ -11149,7 +11149,7 @@
       "properties": {
         "id": "pgd_way/1226618272",
         "name": "PGD Gornji Grad",
-        "elev": 0,
+        "elev": 745,
         "kind": "pgd"
       }
     },
@@ -11165,7 +11165,7 @@
       "properties": {
         "id": "pgd_way/1226916038",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 406,
         "kind": "pgd"
       }
     },
@@ -11181,7 +11181,7 @@
       "properties": {
         "id": "pgd_way/1227029202",
         "name": "PGD Grušovlje",
-        "elev": 0,
+        "elev": 420,
         "kind": "pgd"
       }
     },
@@ -11197,7 +11197,7 @@
       "properties": {
         "id": "pgd_way/1228621420",
         "name": "Prostovoljno gasilsko društvo Bojanci",
-        "elev": 0,
+        "elev": 257,
         "kind": "pgd"
       }
     },
@@ -11213,7 +11213,7 @@
       "properties": {
         "id": "pgd_way/1229100430",
         "name": "Prostovoljno gasilsko društvo Slamna Vas",
-        "elev": 0,
+        "elev": 277,
         "kind": "pgd"
       }
     },
@@ -11229,7 +11229,7 @@
       "properties": {
         "id": "pgd_way/1229442412",
         "name": "Prostovoljno gasilsko društvo Bolehnečici",
-        "elev": 0,
+        "elev": 201,
         "kind": "pgd"
       }
     },
@@ -11245,7 +11245,7 @@
       "properties": {
         "id": "pgd_way/1229670916",
         "name": "Prostovoljno gasilsko društvo Borovci",
-        "elev": 0,
+        "elev": 218,
         "kind": "pgd"
       }
     },
@@ -11261,7 +11261,7 @@
       "properties": {
         "id": "pgd_way/1230106299",
         "name": "Gasilski dom Ivanci",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -11277,7 +11277,7 @@
       "properties": {
         "id": "pgd_way/1231165359",
         "name": "Prostovoljno gasilsko društvo Majšperk-Breg",
-        "elev": 0,
+        "elev": 281,
         "kind": "pgd"
       }
     },
@@ -11293,7 +11293,7 @@
       "properties": {
         "id": "pgd_way/1231350644",
         "name": "Prostovoljno gasilsko društvo Breg",
-        "elev": 0,
+        "elev": 213,
         "kind": "pgd"
       }
     },
@@ -11309,7 +11309,7 @@
       "properties": {
         "id": "pgd_way/1232251168",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 366,
         "kind": "pgd"
       }
     },
@@ -11325,7 +11325,7 @@
       "properties": {
         "id": "pgd_way/1235780992",
         "name": "PGD Moravske Toplice",
-        "elev": 0,
+        "elev": 202,
         "kind": "pgd"
       }
     },
@@ -11341,7 +11341,7 @@
       "properties": {
         "id": "pgd_way/1236129303",
         "name": "Dom gasilcev Leše",
-        "elev": 0,
+        "elev": 754,
         "kind": "pgd"
       }
     },
@@ -11357,7 +11357,7 @@
       "properties": {
         "id": "pgd_way/1236762025",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 493,
         "kind": "pgd"
       }
     },
@@ -11373,7 +11373,7 @@
       "properties": {
         "id": "pgd_way/1237479667",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 478,
         "kind": "pgd"
       }
     },
@@ -11389,7 +11389,7 @@
       "properties": {
         "id": "pgd_way/1237504691",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 218,
         "kind": "pgd"
       }
     },
@@ -11405,7 +11405,7 @@
       "properties": {
         "id": "pgd_way/1240308241",
         "name": "PGD Smokuč",
-        "elev": 0,
+        "elev": 659,
         "kind": "pgd"
       }
     },
@@ -11421,7 +11421,7 @@
       "properties": {
         "id": "pgd_way/1240877330",
         "name": "PGD Zabreznica",
-        "elev": 0,
+        "elev": 568,
         "kind": "pgd"
       }
     },
@@ -11437,7 +11437,7 @@
       "properties": {
         "id": "pgd_way/1241024635",
         "name": "Prostovoljno gasilsko društvo Butoraj",
-        "elev": 0,
+        "elev": 186,
         "kind": "pgd"
       }
     },
@@ -11453,7 +11453,7 @@
       "properties": {
         "id": "pgd_way/1241585503",
         "name": "PGD Koroška Bela",
-        "elev": 0,
+        "elev": 890,
         "kind": "pgd"
       }
     },
@@ -11469,7 +11469,7 @@
       "properties": {
         "id": "pgd_way/1242193512",
         "name": "Prostovoljno gasilsko društvo Cerina",
-        "elev": 0,
+        "elev": 315,
         "kind": "pgd"
       }
     },
@@ -11485,7 +11485,7 @@
       "properties": {
         "id": "pgd_way/1243675381",
         "name": "PGD Jesenice",
-        "elev": 0,
+        "elev": 951,
         "kind": "pgd"
       }
     },
@@ -11501,7 +11501,7 @@
       "properties": {
         "id": "pgd_way/1245791624",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 791,
         "kind": "pgd"
       }
     },
@@ -11517,7 +11517,7 @@
       "properties": {
         "id": "pgd_way/1245791643",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 795,
         "kind": "pgd"
       }
     },
@@ -11533,7 +11533,7 @@
       "properties": {
         "id": "pgd_way/1246471558",
         "name": "PGD Gozd Martuljek",
-        "elev": 0,
+        "elev": 1132,
         "kind": "pgd"
       }
     },
@@ -11549,7 +11549,7 @@
       "properties": {
         "id": "pgd_way/1248219268",
         "name": "PGD Kranjska Gora",
-        "elev": 0,
+        "elev": 1280,
         "kind": "pgd"
       }
     },
@@ -11565,7 +11565,7 @@
       "properties": {
         "id": "pgd_way/1248219288",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 1280,
         "kind": "pgd"
       }
     },
@@ -11581,7 +11581,7 @@
       "properties": {
         "id": "pgd_way/1248770604",
         "name": "Podkoren",
-        "elev": 0,
+        "elev": 1192,
         "kind": "pgd"
       }
     },
@@ -11597,7 +11597,7 @@
       "properties": {
         "id": "pgd_way/1249112022",
         "name": "Gasilski dom Šmarje",
-        "elev": 0,
+        "elev": 293,
         "kind": "pgd"
       }
     },
@@ -11613,7 +11613,7 @@
       "properties": {
         "id": "pgd_way/1249242143",
         "name": "Gasilski dom Log pod Mangartom",
-        "elev": 0,
+        "elev": 1362,
         "kind": "pgd"
       }
     },
@@ -11629,7 +11629,7 @@
       "properties": {
         "id": "pgd_way/1251514415",
         "name": "PGD Breginj",
-        "elev": 0,
+        "elev": 842,
         "kind": "pgd"
       }
     },
@@ -11645,7 +11645,7 @@
       "properties": {
         "id": "pgd_way/1252519177",
         "name": "PGD Krašnja",
-        "elev": 0,
+        "elev": 550,
         "kind": "pgd"
       }
     },
@@ -11661,7 +11661,7 @@
       "properties": {
         "id": "pgd_way/1256330475",
         "name": "PGD Mlajtinci",
-        "elev": 0,
+        "elev": 184,
         "kind": "pgd"
       }
     },
@@ -11677,7 +11677,7 @@
       "properties": {
         "id": "pgd_way/1256691775",
         "name": "PGD Vrhpolje",
-        "elev": 0,
+        "elev": 280,
         "kind": "pgd"
       }
     },
@@ -11693,7 +11693,7 @@
       "properties": {
         "id": "pgd_way/1256949480",
         "name": "Vaško gasilski dom Tešanovci",
-        "elev": 0,
+        "elev": 206,
         "kind": "pgd"
       }
     },
@@ -11709,7 +11709,7 @@
       "properties": {
         "id": "pgd_way/1257152862",
         "name": "Vaško-gasilni dom",
-        "elev": 0,
+        "elev": 238,
         "kind": "pgd"
       }
     },
@@ -11725,7 +11725,7 @@
       "properties": {
         "id": "pgd_way/1259594874",
         "name": "Vaško gasilni dom Selo",
-        "elev": 0,
+        "elev": 266,
         "kind": "pgd"
       }
     },
@@ -11741,7 +11741,7 @@
       "properties": {
         "id": "pgd_way/1262855292",
         "name": "PGD Velika Pirešica",
-        "elev": 0,
+        "elev": 319,
         "kind": "pgd"
       }
     },
@@ -11757,7 +11757,7 @@
       "properties": {
         "id": "pgd_way/1269240347",
         "name": "Prostovoljno gasilsko društvo Fram",
-        "elev": 0,
+        "elev": 316,
         "kind": "pgd"
       }
     },
@@ -11773,7 +11773,7 @@
       "properties": {
         "id": "pgd_way/1270362158",
         "name": "PGD MS",
-        "elev": 0,
+        "elev": 190,
         "kind": "pgd"
       }
     },
@@ -11789,7 +11789,7 @@
       "properties": {
         "id": "pgd_way/1271526862",
         "name": "PGD Rakek",
-        "elev": 0,
+        "elev": 564,
         "kind": "pgd"
       }
     },
@@ -11805,7 +11805,7 @@
       "properties": {
         "id": "pgd_way/1274358405",
         "name": "PGD Žiberci",
-        "elev": 0,
+        "elev": 237,
         "kind": "pgd"
       }
     },
@@ -11821,7 +11821,7 @@
       "properties": {
         "id": "pgd_way/1278166822",
         "name": "PGD Bovec",
-        "elev": 0,
+        "elev": 538,
         "kind": "pgd"
       }
     },
@@ -11837,7 +11837,7 @@
       "properties": {
         "id": "pgd_way/1278166927",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 537,
         "kind": "pgd"
       }
     },
@@ -11853,7 +11853,7 @@
       "properties": {
         "id": "pgd_way/1279017337",
         "name": "PGD Križe",
-        "elev": 0,
+        "elev": 645,
         "kind": "pgd"
       }
     },
@@ -11869,7 +11869,7 @@
       "properties": {
         "id": "pgd_way/1279065578",
         "name": "Prostovoljno gasilsko društvo Selo na Vipavskem",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -11885,7 +11885,7 @@
       "properties": {
         "id": "pgd_way/1279643259",
         "name": "PGD",
-        "elev": 0,
+        "elev": 932,
         "kind": "pgd"
       }
     },
@@ -11901,7 +11901,7 @@
       "properties": {
         "id": "pgd_way/1280652141",
         "name": "PGD Podgora Podgraje",
-        "elev": 0,
+        "elev": 516,
         "kind": "pgd"
       }
     },
@@ -11917,7 +11917,7 @@
       "properties": {
         "id": "pgd_way/1280660860",
         "name": "PGD Vrbovo",
-        "elev": 0,
+        "elev": 523,
         "kind": "pgd"
       }
     },
@@ -11933,7 +11933,7 @@
       "properties": {
         "id": "pgd_way/1283673589",
         "name": "PGD Predoslje",
-        "elev": 0,
+        "elev": 417,
         "kind": "pgd"
       }
     },
@@ -11949,7 +11949,7 @@
       "properties": {
         "id": "pgd_way/1285832980",
         "name": "Gasilska postaja Kranj",
-        "elev": 0,
+        "elev": 407,
         "kind": "pgd"
       }
     },
@@ -11965,7 +11965,7 @@
       "properties": {
         "id": "pgd_way/1286651110",
         "name": "PGD Srednja vas v Bohinju",
-        "elev": 0,
+        "elev": 842,
         "kind": "pgd"
       }
     },
@@ -11981,7 +11981,7 @@
       "properties": {
         "id": "pgd_way/1286854321",
         "name": "PGD Lokovica",
-        "elev": 0,
+        "elev": 469,
         "kind": "pgd"
       }
     },
@@ -11997,7 +11997,7 @@
       "properties": {
         "id": "pgd_way/1287012245",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 646,
         "kind": "pgd"
       }
     },
@@ -12013,7 +12013,7 @@
       "properties": {
         "id": "pgd_way/1287273612",
         "name": "PGD Selca",
-        "elev": 0,
+        "elev": 668,
         "kind": "pgd"
       }
     },
@@ -12029,7 +12029,7 @@
       "properties": {
         "id": "pgd_way/1287672999",
         "name": "Prostovoljno gasilsko društvo Nemški Rovt",
-        "elev": 0,
+        "elev": 727,
         "kind": "pgd"
       }
     },
@@ -12045,7 +12045,7 @@
       "properties": {
         "id": "pgd_way/1288978829",
         "name": "Gasilski dom PGD Divača",
-        "elev": 0,
+        "elev": 424,
         "kind": "pgd"
       }
     },
@@ -12061,7 +12061,7 @@
       "properties": {
         "id": "pgd_way/1290040127",
         "name": "Prostovoljno gasilsko društvo Radovljica",
-        "elev": 0,
+        "elev": 463,
         "kind": "pgd"
       }
     },
@@ -12077,7 +12077,7 @@
       "properties": {
         "id": "pgd_way/1290109180",
         "name": "PGD Podhom",
-        "elev": 0,
+        "elev": 620,
         "kind": "pgd"
       }
     },
@@ -12093,7 +12093,7 @@
       "properties": {
         "id": "pgd_way/1290640992",
         "name": "PGD Gorje",
-        "elev": 0,
+        "elev": 718,
         "kind": "pgd"
       }
     },
@@ -12109,7 +12109,7 @@
       "properties": {
         "id": "pgd_way/1291585594",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 213,
         "kind": "pgd"
       }
     },
@@ -12125,7 +12125,7 @@
       "properties": {
         "id": "pgd_way/1291971656",
         "name": "Gasilci PGD Bled-Rečica",
-        "elev": 0,
+        "elev": 627,
         "kind": "pgd"
       }
     },
@@ -12141,7 +12141,7 @@
       "properties": {
         "id": "pgd_way/1295604871",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 510,
         "kind": "pgd"
       }
     },
@@ -12157,7 +12157,7 @@
       "properties": {
         "id": "pgd_way/1296082884",
         "name": "Gasilski dom Britof",
-        "elev": 0,
+        "elev": 409,
         "kind": "pgd"
       }
     },
@@ -12173,7 +12173,7 @@
       "properties": {
         "id": "pgd_way/1296219895",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 439,
         "kind": "pgd"
       }
     },
@@ -12189,7 +12189,7 @@
       "properties": {
         "id": "pgd_way/1296435704",
         "name": "PGD Srednja Vas",
-        "elev": 0,
+        "elev": 424,
         "kind": "pgd"
       }
     },
@@ -12205,7 +12205,7 @@
       "properties": {
         "id": "pgd_way/1297345739",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 245,
         "kind": "pgd"
       }
     },
@@ -12221,7 +12221,7 @@
       "properties": {
         "id": "pgd_way/1297591462",
         "name": "PGD Štefanja Gora",
-        "elev": 0,
+        "elev": 718,
         "kind": "pgd"
       }
     },
@@ -12237,7 +12237,7 @@
       "properties": {
         "id": "pgd_way/1298203304",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 157,
         "kind": "pgd"
       }
     },
@@ -12253,7 +12253,7 @@
       "properties": {
         "id": "pgd_way/1298602882",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 690,
         "kind": "pgd"
       }
     },
@@ -12269,7 +12269,7 @@
       "properties": {
         "id": "pgd_way/1299469851",
         "name": "PGD Ivanjševci",
-        "elev": 0,
+        "elev": 260,
         "kind": "pgd"
       }
     },
@@ -12285,7 +12285,7 @@
       "properties": {
         "id": "pgd_way/1299690913",
         "name": "PGD Lahovče",
-        "elev": 0,
+        "elev": 363,
         "kind": "pgd"
       }
     },
@@ -12301,7 +12301,7 @@
       "properties": {
         "id": "pgd_way/1300470996",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 261,
         "kind": "pgd"
       }
     },
@@ -12317,7 +12317,7 @@
       "properties": {
         "id": "pgd_way/1301372535",
         "name": "PGD Gočova",
-        "elev": 0,
+        "elev": 234,
         "kind": "pgd"
       }
     },
@@ -12333,7 +12333,7 @@
       "properties": {
         "id": "pgd_way/1305532174",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 149,
         "kind": "pgd"
       }
     },
@@ -12349,7 +12349,7 @@
       "properties": {
         "id": "pgd_way/1314384880",
         "name": "PGD Vrh nad Laškim",
-        "elev": 0,
+        "elev": 475,
         "kind": "pgd"
       }
     },
@@ -12365,7 +12365,7 @@
       "properties": {
         "id": "pgd_way/1314795512",
         "name": "PGD Donačka Gora",
-        "elev": 0,
+        "elev": 426,
         "kind": "pgd"
       }
     },
@@ -12381,7 +12381,7 @@
       "properties": {
         "id": "pgd_way/1315749919",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 834,
         "kind": "pgd"
       }
     },
@@ -12397,7 +12397,7 @@
       "properties": {
         "id": "pgd_way/1317328823",
         "name": "PGD Leskovec",
-        "elev": 0,
+        "elev": 265,
         "kind": "pgd"
       }
     },
@@ -12413,7 +12413,7 @@
       "properties": {
         "id": "pgd_way/1318437549",
         "name": "PGD Brnik - Vopovlje",
-        "elev": 0,
+        "elev": 374,
         "kind": "pgd"
       }
     },
@@ -12429,7 +12429,7 @@
       "properties": {
         "id": "pgd_way/1321761648",
         "name": "PGD Polica",
-        "elev": 0,
+        "elev": 477,
         "kind": "pgd"
       }
     },
@@ -12445,7 +12445,7 @@
       "properties": {
         "id": "pgd_way/1323352467",
         "name": "PGD Formin",
-        "elev": 0,
+        "elev": 208,
         "kind": "pgd"
       }
     },
@@ -12461,7 +12461,7 @@
       "properties": {
         "id": "pgd_way/1328622102",
         "name": "PGD Muretinci",
-        "elev": 0,
+        "elev": 220,
         "kind": "pgd"
       }
     },
@@ -12477,7 +12477,7 @@
       "properties": {
         "id": "pgd_way/1331697230",
         "name": "PGD Velike Brusnice",
-        "elev": 0,
+        "elev": 234,
         "kind": "pgd"
       }
     },
@@ -12493,7 +12493,7 @@
       "properties": {
         "id": "pgd_way/1332699391",
         "name": "PGD Cerov Log",
-        "elev": 0,
+        "elev": 295,
         "kind": "pgd"
       }
     },
@@ -12509,7 +12509,7 @@
       "properties": {
         "id": "pgd_way/1346112771",
         "name": "Gasilski dom Radomerje",
-        "elev": 0,
+        "elev": 209,
         "kind": "pgd"
       }
     },
@@ -12525,7 +12525,7 @@
       "properties": {
         "id": "pgd_way/1346336886",
         "name": "PGD Žerovinci",
-        "elev": 0,
+        "elev": 245,
         "kind": "pgd"
       }
     },
@@ -12541,7 +12541,7 @@
       "properties": {
         "id": "pgd_way/1348211746",
         "name": "PGD Grajena",
-        "elev": 0,
+        "elev": 299,
         "kind": "pgd"
       }
     },
@@ -12557,7 +12557,7 @@
       "properties": {
         "id": "pgd_way/1348211748",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 299,
         "kind": "pgd"
       }
     },
@@ -12573,7 +12573,7 @@
       "properties": {
         "id": "pgd_way/1348508987",
         "name": "PGD Korovci",
-        "elev": 0,
+        "elev": 235,
         "kind": "pgd"
       }
     },
@@ -12589,7 +12589,7 @@
       "properties": {
         "id": "pgd_way/1349108265",
         "name": "PGD Fikšinci",
-        "elev": 0,
+        "elev": 273,
         "kind": "pgd"
       }
     },
@@ -12605,7 +12605,7 @@
       "properties": {
         "id": "pgd_way/1349235939",
         "name": "PGD Kramarovci",
-        "elev": 0,
+        "elev": 269,
         "kind": "pgd"
       }
     },
@@ -12621,7 +12621,7 @@
       "properties": {
         "id": "pgd_way/1349608630",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 216,
         "kind": "pgd"
       }
     },
@@ -12637,7 +12637,7 @@
       "properties": {
         "id": "pgd_way/1349608631",
         "name": "Vaško gasilski dom",
-        "elev": 0,
+        "elev": 216,
         "kind": "pgd"
       }
     },
@@ -12653,7 +12653,7 @@
       "properties": {
         "id": "pgd_way/1350006669",
         "name": "Gasilsko-Vaški Dom",
-        "elev": 0,
+        "elev": 211,
         "kind": "pgd"
       }
     },
@@ -12669,7 +12669,7 @@
       "properties": {
         "id": "pgd_way/1350137870",
         "name": "Gasilski dom Krajna",
-        "elev": 0,
+        "elev": 202,
         "kind": "pgd"
       }
     },
@@ -12685,7 +12685,7 @@
       "properties": {
         "id": "pgd_way/1351642607",
         "name": "Gasilski dom Predgrad",
-        "elev": 0,
+        "elev": 401,
         "kind": "pgd"
       }
     },
@@ -12701,7 +12701,7 @@
       "properties": {
         "id": "pgd_way/1353705619",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 451,
         "kind": "pgd"
       }
     },
@@ -12717,7 +12717,7 @@
       "properties": {
         "id": "pgd_way/1357686058",
         "name": "PGD Spodnja Ščavnica",
-        "elev": 0,
+        "elev": 263,
         "kind": "pgd"
       }
     },
@@ -12733,7 +12733,7 @@
       "properties": {
         "id": "pgd_way/1359570604",
         "name": "Prostovoljno gasilsko društvo Slovenj Gradec",
-        "elev": 0,
+        "elev": 453,
         "kind": "pgd"
       }
     },
@@ -12749,7 +12749,7 @@
       "properties": {
         "id": "pgd_way/1363116146",
         "name": "PGD Virmaše - Sv. Duh",
-        "elev": 0,
+        "elev": 370,
         "kind": "pgd"
       }
     },
@@ -12765,7 +12765,7 @@
       "properties": {
         "id": "pgd_way/1363124511",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 364,
         "kind": "pgd"
       }
     },
@@ -12781,7 +12781,7 @@
       "properties": {
         "id": "pgd_way/1370314989",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 178,
         "kind": "pgd"
       }
     },
@@ -12797,7 +12797,7 @@
       "properties": {
         "id": "pgd_way/1374325342",
         "name": "Gasilska postaja Brnik",
-        "elev": 0,
+        "elev": 383,
         "kind": "pgd"
       }
     },
@@ -12813,7 +12813,7 @@
       "properties": {
         "id": "pgd_way/1374762154",
         "name": "PGD Mavčiče",
-        "elev": 0,
+        "elev": 364,
         "kind": "pgd"
       }
     },
@@ -12829,7 +12829,7 @@
       "properties": {
         "id": "pgd_way/1376974090",
         "name": "PGD Gradac",
-        "elev": 0,
+        "elev": 143,
         "kind": "pgd"
       }
     },
@@ -12845,7 +12845,7 @@
       "properties": {
         "id": "pgd_way/1378584416",
         "name": "PGD Prepolje",
-        "elev": 0,
+        "elev": 244,
         "kind": "pgd"
       }
     },
@@ -12861,7 +12861,7 @@
       "properties": {
         "id": "pgd_way/1379111280",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 380,
         "kind": "pgd"
       }
     },
@@ -12877,7 +12877,7 @@
       "properties": {
         "id": "pgd_way/1382702232",
         "name": "PGD Ropoča",
-        "elev": 0,
+        "elev": 272,
         "kind": "pgd"
       }
     },
@@ -12893,7 +12893,7 @@
       "properties": {
         "id": "pgd_node/1395258991",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 638,
         "kind": "pgd"
       }
     },
@@ -12909,7 +12909,7 @@
       "properties": {
         "id": "pgd_way/1419344076",
         "name": "PGD Šentjernej",
-        "elev": 0,
+        "elev": 199,
         "kind": "pgd"
       }
     },
@@ -12925,7 +12925,7 @@
       "properties": {
         "id": "pgd_way/1423026384",
         "name": "Prostovoljno gasilsko društvo Bizeljsko",
-        "elev": 0,
+        "elev": 312,
         "kind": "pgd"
       }
     },
@@ -12941,7 +12941,7 @@
       "properties": {
         "id": "pgd_way/1425094753",
         "name": "PGD Loke",
-        "elev": 0,
+        "elev": 508,
         "kind": "pgd"
       }
     },
@@ -12957,7 +12957,7 @@
       "properties": {
         "id": "pgd_way/1426668670",
         "name": "Prostovoljno gasilsko društvo Dolenja Stara vas",
-        "elev": 0,
+        "elev": 224,
         "kind": "pgd"
       }
     },
@@ -12973,7 +12973,7 @@
       "properties": {
         "id": "pgd_way/1427679507",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 738,
         "kind": "pgd"
       }
     },
@@ -12989,7 +12989,7 @@
       "properties": {
         "id": "pgd_way/1427741243",
         "name": "PGD Gasilski dom 1888",
-        "elev": 0,
+        "elev": 590,
         "kind": "pgd"
       }
     },
@@ -13005,7 +13005,7 @@
       "properties": {
         "id": "pgd_way/1430294247",
         "name": "Gasilski center Ajdovščina",
-        "elev": 0,
+        "elev": 143,
         "kind": "pgd"
       }
     },
@@ -13021,7 +13021,7 @@
       "properties": {
         "id": "pgd_way/1431986993",
         "name": "Prostovoljno gasilsko društvo Vavta Vas",
-        "elev": 0,
+        "elev": 268,
         "kind": "pgd"
       }
     },
@@ -13037,7 +13037,7 @@
       "properties": {
         "id": "pgd_way/1434351963",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 310,
         "kind": "pgd"
       }
     },
@@ -13053,7 +13053,7 @@
       "properties": {
         "id": "pgd_way/1435271936",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 363,
         "kind": "pgd"
       }
     },
@@ -13069,7 +13069,7 @@
       "properties": {
         "id": "pgd_node/1436558853",
         "name": "GD Dovže",
-        "elev": 0,
+        "elev": 671,
         "kind": "pgd"
       }
     },
@@ -13085,7 +13085,7 @@
       "properties": {
         "id": "pgd_way/1443910759",
         "name": "Dom zaščite in reševanja",
-        "elev": 0,
+        "elev": 310,
         "kind": "pgd"
       }
     },
@@ -13101,7 +13101,7 @@
       "properties": {
         "id": "pgd_way/1443910761",
         "name": "PGD Trzin",
-        "elev": 0,
+        "elev": 311,
         "kind": "pgd"
       }
     },
@@ -13117,7 +13117,7 @@
       "properties": {
         "id": "pgd_way/1444040628",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 514,
         "kind": "pgd"
       }
     },
@@ -13133,7 +13133,7 @@
       "properties": {
         "id": "pgd_way/1448489892",
         "name": "Gasilci Livek",
-        "elev": 0,
+        "elev": 761,
         "kind": "pgd"
       }
     },
@@ -13149,7 +13149,7 @@
       "properties": {
         "id": "pgd_way/1450073905",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 353,
         "kind": "pgd"
       }
     },
@@ -13165,7 +13165,7 @@
       "properties": {
         "id": "pgd_way/1452827418",
         "name": "PGD Križ",
-        "elev": 0,
+        "elev": 352,
         "kind": "pgd"
       }
     },
@@ -13181,7 +13181,7 @@
       "properties": {
         "id": "pgd_way/1456718600",
         "name": "Prostovoljno gasilsko društvo Ložnica pri Žalcu",
-        "elev": 0,
+        "elev": 261,
         "kind": "pgd"
       }
     },
@@ -13197,7 +13197,7 @@
       "properties": {
         "id": "pgd_way/1464123864",
         "name": "PGD Zagorica",
-        "elev": 0,
+        "elev": 532,
         "kind": "pgd"
       }
     },
@@ -13213,7 +13213,7 @@
       "properties": {
         "id": "pgd_way/1465272563",
         "name": "Gasilska postaja Brežice",
-        "elev": 0,
+        "elev": 163,
         "kind": "pgd"
       }
     },
@@ -13229,7 +13229,7 @@
       "properties": {
         "id": "pgd_way/1470239407",
         "name": "Gasilski dom Sava",
-        "elev": 0,
+        "elev": 527,
         "kind": "pgd"
       }
     },
@@ -13245,7 +13245,7 @@
       "properties": {
         "id": "pgd_way/1473292733",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 570,
         "kind": "pgd"
       }
     },
@@ -13261,7 +13261,7 @@
       "properties": {
         "id": "pgd_node/1489716106",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 488,
         "kind": "pgd"
       }
     },
@@ -13277,7 +13277,7 @@
       "properties": {
         "id": "pgd_way/1498974925",
         "name": "PGD Trojane",
-        "elev": 0,
+        "elev": 525,
         "kind": "pgd"
       }
     },
@@ -13293,7 +13293,7 @@
       "properties": {
         "id": "pgd_way/1516405039",
         "name": "Gasilski dom Tirna",
-        "elev": 0,
+        "elev": 563,
         "kind": "pgd"
       }
     },
@@ -13309,7 +13309,7 @@
       "properties": {
         "id": "pgd_way/1530437498",
         "name": "Gasilski dom Škofja Vas",
-        "elev": 0,
+        "elev": 269,
         "kind": "pgd"
       }
     },
@@ -13325,7 +13325,7 @@
       "properties": {
         "id": "pgd_way/1532452918",
         "name": "Gasilni dom Stob",
-        "elev": 0,
+        "elev": 312,
         "kind": "pgd"
       }
     },
@@ -13341,7 +13341,7 @@
       "properties": {
         "id": "pgd_way/1532452929",
         "name": "Prostovoljno gasilsko društvo Domžale - mesto",
-        "elev": 0,
+        "elev": 317,
         "kind": "pgd"
       }
     },
@@ -13357,7 +13357,7 @@
       "properties": {
         "id": "pgd_way/1537150119",
         "name": "Prostovoljno gasilsko društvo Liberga",
-        "elev": 0,
+        "elev": 449,
         "kind": "pgd"
       }
     },
@@ -13373,7 +13373,7 @@
       "properties": {
         "id": "pgd_way/1538994189",
         "name": "Prostovoljno gasilsko društvo Zgornje Pirniče",
-        "elev": 0,
+        "elev": 394,
         "kind": "pgd"
       }
     },
@@ -13389,7 +13389,7 @@
       "properties": {
         "id": "pgd_way/1545333399",
         "name": "PGD Zabukovica",
-        "elev": 0,
+        "elev": 426,
         "kind": "pgd"
       }
     },
@@ -13405,7 +13405,7 @@
       "properties": {
         "id": "pgd_way/1545788100",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 426,
         "kind": "pgd"
       }
     },
@@ -13421,7 +13421,7 @@
       "properties": {
         "id": "pgd_way/1548283573",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 143,
         "kind": "pgd"
       }
     },
@@ -13437,7 +13437,7 @@
       "properties": {
         "id": "pgd_way/1548930303",
         "name": "Gasilski dom Reber",
-        "elev": 0,
+        "elev": 312,
         "kind": "pgd"
       }
     },
@@ -13453,7 +13453,7 @@
       "properties": {
         "id": "pgd_way/1550650680",
         "name": "Prostovoljno gasilsko društvo Metnaj",
-        "elev": 0,
+        "elev": 534,
         "kind": "pgd"
       }
     },
@@ -13469,7 +13469,7 @@
       "properties": {
         "id": "pgd_way/1551391792",
         "name": "Gasilsko društvo Breg - Tenetiše",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -13485,7 +13485,7 @@
       "properties": {
         "id": "pgd_way/1553247973",
         "name": "Prostovoljno gasilsko društvo Ždinja vas",
-        "elev": 0,
+        "elev": 369,
         "kind": "pgd"
       }
     },
@@ -13501,7 +13501,7 @@
       "properties": {
         "id": "pgd_node/1638998106",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 624,
         "kind": "pgd"
       }
     },
@@ -13517,7 +13517,7 @@
       "properties": {
         "id": "pgd_node/1725618809",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 485,
         "kind": "pgd"
       }
     },
@@ -13533,7 +13533,7 @@
       "properties": {
         "id": "pgd_node/1781473649",
         "name": "Gasilski dom PGD Zagorje",
-        "elev": 0,
+        "elev": 499,
         "kind": "pgd"
       }
     },
@@ -13549,7 +13549,7 @@
       "properties": {
         "id": "pgd_node/1824917737",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 575,
         "kind": "pgd"
       }
     },
@@ -13565,7 +13565,7 @@
       "properties": {
         "id": "pgd_node/1857592747",
         "name": "PGD Kompolje",
-        "elev": 0,
+        "elev": 576,
         "kind": "pgd"
       }
     },
@@ -13581,7 +13581,7 @@
       "properties": {
         "id": "pgd_node/1867623351",
         "name": "PGD Brezovica pri Borovnici",
-        "elev": 0,
+        "elev": 491,
         "kind": "pgd"
       }
     },
@@ -13597,7 +13597,7 @@
       "properties": {
         "id": "pgd_node/1870516113",
         "name": "Gasilska enota Nova Gorica",
-        "elev": 0,
+        "elev": 100,
         "kind": "pgd"
       }
     },
@@ -13613,7 +13613,7 @@
       "properties": {
         "id": "pgd_node/2192881724",
         "name": "Gasilski dom Zgornja Jablanica",
-        "elev": 0,
+        "elev": 389,
         "kind": "pgd"
       }
     },
@@ -13629,7 +13629,7 @@
       "properties": {
         "id": "pgd_node/2606913759",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 575,
         "kind": "pgd"
       }
     },
@@ -13645,7 +13645,7 @@
       "properties": {
         "id": "pgd_node/2695143492",
         "name": "PGD Preddvor",
-        "elev": 0,
+        "elev": 543,
         "kind": "pgd"
       }
     },
@@ -13661,7 +13661,7 @@
       "properties": {
         "id": "pgd_node/2981542597",
         "name": "Gasilski dom Klopce",
-        "elev": 0,
+        "elev": 468,
         "kind": "pgd"
       }
     },
@@ -13677,7 +13677,7 @@
       "properties": {
         "id": "pgd_node/2981543955",
         "name": "PGD Velika vas 1928",
-        "elev": 0,
+        "elev": 374,
         "kind": "pgd"
       }
     },
@@ -13693,7 +13693,7 @@
       "properties": {
         "id": "pgd_node/2991177691",
         "name": "PGD DT poveljnik",
-        "elev": 0,
+        "elev": 253,
         "kind": "pgd"
       }
     },
@@ -13709,7 +13709,7 @@
       "properties": {
         "id": "pgd_node/3011027540",
         "name": "PGD Tolmin",
-        "elev": 0,
+        "elev": 335,
         "kind": "pgd"
       }
     },
@@ -13725,7 +13725,7 @@
       "properties": {
         "id": "pgd_node/3068442262",
         "name": "Gasilsko društvo Ljubljana Mesto",
-        "elev": 0,
+        "elev": 300,
         "kind": "pgd"
       }
     },
@@ -13741,7 +13741,7 @@
       "properties": {
         "id": "pgd_node/3138458148",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 228,
         "kind": "pgd"
       }
     },
@@ -13757,7 +13757,7 @@
       "properties": {
         "id": "pgd_node/3309113662",
         "name": "PGD Kašelj",
-        "elev": 0,
+        "elev": 279,
         "kind": "pgd"
       }
     },
@@ -13773,7 +13773,7 @@
       "properties": {
         "id": "pgd_node/3421661585",
         "name": "PGD Černelavci",
-        "elev": 0,
+        "elev": 192,
         "kind": "pgd"
       }
     },
@@ -13789,7 +13789,7 @@
       "properties": {
         "id": "pgd_node/3428150268",
         "name": "PGD Bratonci",
-        "elev": 0,
+        "elev": 181,
         "kind": "pgd"
       }
     },
@@ -13805,7 +13805,7 @@
       "properties": {
         "id": "pgd_node/3442951163",
         "name": "PGD Križevci pri Ljutomeru",
-        "elev": 0,
+        "elev": 185,
         "kind": "pgd"
       }
     },
@@ -13821,7 +13821,7 @@
       "properties": {
         "id": "pgd_node/3509498412",
         "name": "PGD Bakovci",
-        "elev": 0,
+        "elev": 189,
         "kind": "pgd"
       }
     },
@@ -13837,7 +13837,7 @@
       "properties": {
         "id": "pgd_node/3519853334",
         "name": "PGD Dole",
-        "elev": 0,
+        "elev": 693,
         "kind": "pgd"
       }
     },
@@ -13853,7 +13853,7 @@
       "properties": {
         "id": "pgd_node/3676812092",
         "name": "PGD Turjak",
-        "elev": 0,
+        "elev": 595,
         "kind": "pgd"
       }
     },
@@ -13869,7 +13869,7 @@
       "properties": {
         "id": "pgd_node/3710152929",
         "name": "PGD Domanjševci",
-        "elev": 0,
+        "elev": 307,
         "kind": "pgd"
       }
     },
@@ -13885,7 +13885,7 @@
       "properties": {
         "id": "pgd_node/3726603355",
         "name": "PGD D. Košana",
-        "elev": 0,
+        "elev": 468,
         "kind": "pgd"
       }
     },
@@ -13901,7 +13901,7 @@
       "properties": {
         "id": "pgd_node/3751966562",
         "name": "Gasilci",
-        "elev": 0,
+        "elev": 293,
         "kind": "pgd"
       }
     },
@@ -13917,7 +13917,7 @@
       "properties": {
         "id": "pgd_node/3778124090",
         "name": "PGD Mestinje",
-        "elev": 0,
+        "elev": 251,
         "kind": "pgd"
       }
     },
@@ -13933,7 +13933,7 @@
       "properties": {
         "id": "pgd_node/3906852197",
         "name": "Gasilska zveza Žalec",
-        "elev": 0,
+        "elev": 265,
         "kind": "pgd"
       }
     },
@@ -13949,7 +13949,7 @@
       "properties": {
         "id": "pgd_node/3910612159",
         "name": "PGD Šalovci",
-        "elev": 0,
+        "elev": 278,
         "kind": "pgd"
       }
     },
@@ -13965,7 +13965,7 @@
       "properties": {
         "id": "pgd_node/3994165793",
         "name": "Vaško gasilski dom",
-        "elev": 0,
+        "elev": 187,
         "kind": "pgd"
       }
     },
@@ -13981,7 +13981,7 @@
       "properties": {
         "id": "pgd_node/4030130980",
         "name": "PDG Temenica",
-        "elev": 0,
+        "elev": 375,
         "kind": "pgd"
       }
     },
@@ -13997,7 +13997,7 @@
       "properties": {
         "id": "pgd_node/4252832508",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 467,
         "kind": "pgd"
       }
     },
@@ -14013,7 +14013,7 @@
       "properties": {
         "id": "pgd_node/4359075175",
         "name": "PGD Spodnji Kamenščak",
-        "elev": 0,
+        "elev": 207,
         "kind": "pgd"
       }
     },
@@ -14029,7 +14029,7 @@
       "properties": {
         "id": "pgd_node/4471003478",
         "name": "PGD Puconci",
-        "elev": 0,
+        "elev": 210,
         "kind": "pgd"
       }
     },
@@ -14045,7 +14045,7 @@
       "properties": {
         "id": "pgd_node/4513786035",
         "name": "Prostovoljno gasilsko društvo Šenčur",
-        "elev": 0,
+        "elev": 409,
         "kind": "pgd"
       }
     },
@@ -14061,7 +14061,7 @@
       "properties": {
         "id": "pgd_node/4556122494",
         "name": "PGD Draža vas",
-        "elev": 0,
+        "elev": 296,
         "kind": "pgd"
       }
     },
@@ -14077,7 +14077,7 @@
       "properties": {
         "id": "pgd_node/4629990977",
         "name": "Trniče",
-        "elev": 0,
+        "elev": 245,
         "kind": "pgd"
       }
     },
@@ -14093,7 +14093,7 @@
       "properties": {
         "id": "pgd_node/4907922106",
         "name": "PGD Teharje",
-        "elev": 0,
+        "elev": 285,
         "kind": "pgd"
       }
     },
@@ -14109,7 +14109,7 @@
       "properties": {
         "id": "pgd_node/4944325226",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 256,
         "kind": "pgd"
       }
     },
@@ -14125,7 +14125,7 @@
       "properties": {
         "id": "pgd_node/5080143800",
         "name": "PGD Hajdina",
-        "elev": 0,
+        "elev": 235,
         "kind": "pgd"
       }
     },
@@ -14141,7 +14141,7 @@
       "properties": {
         "id": "pgd_node/5225383119",
         "name": "PGD Markišavci",
-        "elev": 0,
+        "elev": 195,
         "kind": "pgd"
       }
     },
@@ -14157,7 +14157,7 @@
       "properties": {
         "id": "pgd_node/5227211490",
         "name": "Prostovoljno gasilsko društvo Maribor - mesto",
-        "elev": 0,
+        "elev": 257,
         "kind": "pgd"
       }
     },
@@ -14173,7 +14173,7 @@
       "properties": {
         "id": "pgd_node/5302921021",
         "name": "PGD Janžev Vrh",
-        "elev": 0,
+        "elev": 236,
         "kind": "pgd"
       }
     },
@@ -14189,7 +14189,7 @@
       "properties": {
         "id": "pgd_node/5546219016",
         "name": "Gasilni dom",
-        "elev": 0,
+        "elev": 223,
         "kind": "pgd"
       }
     },
@@ -14205,7 +14205,7 @@
       "properties": {
         "id": "pgd_node/5683791959",
         "name": "PGD Nova vas pri Markovcih",
-        "elev": 0,
+        "elev": 215,
         "kind": "pgd"
       }
     },
@@ -14221,7 +14221,7 @@
       "properties": {
         "id": "pgd_node/6020497629",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 540,
         "kind": "pgd"
       }
     },
@@ -14237,7 +14237,7 @@
       "properties": {
         "id": "pgd_node/6467376407",
         "name": "PGD Cajnarje",
-        "elev": 0,
+        "elev": 702,
         "kind": "pgd"
       }
     },
@@ -14253,7 +14253,7 @@
       "properties": {
         "id": "pgd_node/6672393776",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 560,
         "kind": "pgd"
       }
     },
@@ -14269,7 +14269,7 @@
       "properties": {
         "id": "pgd_node/6679664324",
         "name": "PGD Lesce",
-        "elev": 0,
+        "elev": 504,
         "kind": "pgd"
       }
     },
@@ -14285,7 +14285,7 @@
       "properties": {
         "id": "pgd_node/6796598459",
         "name": "Prostovoljno Gasilsko društvo Idrija",
-        "elev": 0,
+        "elev": 534,
         "kind": "pgd"
       }
     },
@@ -14301,7 +14301,7 @@
       "properties": {
         "id": "pgd_node/6857150635",
         "name": "Gasilski dom Žepovci",
-        "elev": 0,
+        "elev": 226,
         "kind": "pgd"
       }
     },
@@ -14317,7 +14317,7 @@
       "properties": {
         "id": "pgd_node/7619847246",
         "name": "Gasilski dom Rudno",
-        "elev": 0,
+        "elev": 783,
         "kind": "pgd"
       }
     },
@@ -14333,7 +14333,7 @@
       "properties": {
         "id": "pgd_node/7798170353",
         "name": "PGD Soteska",
-        "elev": 0,
+        "elev": 402,
         "kind": "pgd"
       }
     },
@@ -14349,7 +14349,7 @@
       "properties": {
         "id": "pgd_node/7814109255",
         "name": "PGD Majšperk",
-        "elev": 0,
+        "elev": 259,
         "kind": "pgd"
       }
     },
@@ -14365,7 +14365,7 @@
       "properties": {
         "id": "pgd_node/7822090285",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 604,
         "kind": "pgd"
       }
     },
@@ -14381,7 +14381,7 @@
       "properties": {
         "id": "pgd_node/7962799132",
         "name": "PGD Iška vas",
-        "elev": 0,
+        "elev": 447,
         "kind": "pgd"
       }
     },
@@ -14397,7 +14397,7 @@
       "properties": {
         "id": "pgd_node/8242130202",
         "name": "Gasilci",
-        "elev": 0,
+        "elev": 294,
         "kind": "pgd"
       }
     },
@@ -14413,7 +14413,7 @@
       "properties": {
         "id": "pgd_node/8682583448",
         "name": "PGD Zdole",
-        "elev": 0,
+        "elev": 250,
         "kind": "pgd"
       }
     },
@@ -14429,7 +14429,7 @@
       "properties": {
         "id": "pgd_node/8758523004",
         "name": "PGD Dravograd",
-        "elev": 0,
+        "elev": 381,
         "kind": "pgd"
       }
     },
@@ -14445,7 +14445,7 @@
       "properties": {
         "id": "pgd_node/8957370751",
         "name": "Gasilska Zveza Idrija",
-        "elev": 0,
+        "elev": 749,
         "kind": "pgd"
       }
     },
@@ -14461,7 +14461,7 @@
       "properties": {
         "id": "pgd_node/9246306585",
         "name": "PGD Gradin",
-        "elev": 0,
+        "elev": 403,
         "kind": "pgd"
       }
     },
@@ -14477,7 +14477,7 @@
       "properties": {
         "id": "pgd_node/9800286419",
         "name": "PGD Kicar",
-        "elev": 0,
+        "elev": 265,
         "kind": "pgd"
       }
     },
@@ -14493,7 +14493,7 @@
       "properties": {
         "id": "pgd_node/9800294919",
         "name": "Gasilski dom Pacinje",
-        "elev": 0,
+        "elev": 224,
         "kind": "pgd"
       }
     },
@@ -14509,7 +14509,7 @@
       "properties": {
         "id": "pgd_node/9800313017",
         "name": "PGD Spodnji Velovlek",
-        "elev": 0,
+        "elev": 248,
         "kind": "pgd"
       }
     },
@@ -14525,7 +14525,7 @@
       "properties": {
         "id": "pgd_node/9829035218",
         "name": "PGD Podvinci",
-        "elev": 0,
+        "elev": 231,
         "kind": "pgd"
       }
     },
@@ -14541,7 +14541,7 @@
       "properties": {
         "id": "pgd_node/9864102640",
         "name": "Gasilski dom Andejci",
-        "elev": 0,
+        "elev": 271,
         "kind": "pgd"
       }
     },
@@ -14557,7 +14557,7 @@
       "properties": {
         "id": "pgd_node/9877505442",
         "name": "PGD Grabšinski breg",
-        "elev": 0,
+        "elev": 263,
         "kind": "pgd"
       }
     },
@@ -14573,7 +14573,7 @@
       "properties": {
         "id": "pgd_node/9883807651",
         "name": "PGD Gabrnik",
-        "elev": 0,
+        "elev": 230,
         "kind": "pgd"
       }
     },
@@ -14589,7 +14589,7 @@
       "properties": {
         "id": "pgd_node/10255314899",
         "name": "PGD Dol pri Hrastniku",
-        "elev": 0,
+        "elev": 516,
         "kind": "pgd"
       }
     },
@@ -14605,7 +14605,7 @@
       "properties": {
         "id": "pgd_node/10276131969",
         "name": "PGD Dekani",
-        "elev": 0,
+        "elev": 166,
         "kind": "pgd"
       }
     },
@@ -14621,7 +14621,7 @@
       "properties": {
         "id": "pgd_node/10291808076",
         "name": "PGD Svibno",
-        "elev": 0,
+        "elev": 602,
         "kind": "pgd"
       }
     },
@@ -14637,7 +14637,7 @@
       "properties": {
         "id": "pgd_node/10555141752",
         "name": "Gasilski dom",
-        "elev": 0,
+        "elev": 160,
         "kind": "pgd"
       }
     },
@@ -14653,7 +14653,7 @@
       "properties": {
         "id": "pgd_node/10861709233",
         "name": "PGD Polenšak",
-        "elev": 0,
+        "elev": 268,
         "kind": "pgd"
       }
     },
@@ -14669,7 +14669,7 @@
       "properties": {
         "id": "pgd_node/11063507638",
         "name": "Prostovoljno gasilsko društvo Trebanjski Vrh",
-        "elev": 0,
+        "elev": 371,
         "kind": "pgd"
       }
     },
@@ -14685,7 +14685,7 @@
       "properties": {
         "id": "pgd_node/11152543968",
         "name": "Prostovoljno gasilsko društvo Jelendol-Dolina",
-        "elev": 0,
+        "elev": 970,
         "kind": "pgd"
       }
     },
@@ -14701,7 +14701,7 @@
       "properties": {
         "id": "pgd_node/11252472358",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 429,
         "kind": "pgd"
       }
     },
@@ -14717,7 +14717,7 @@
       "properties": {
         "id": "pgd_node/11283907827",
         "name": "Prostovoljno gasilsko društvo Blejska Dobrava",
-        "elev": 0,
+        "elev": 698,
         "kind": "pgd"
       }
     },
@@ -14733,7 +14733,7 @@
       "properties": {
         "id": "pgd_node/11329130712",
         "name": "PGD Podsreda",
-        "elev": 0,
+        "elev": 364,
         "kind": "pgd"
       }
     },
@@ -14749,7 +14749,7 @@
       "properties": {
         "id": "pgd_node/11392405914",
         "name": "Prostovoljno gasilsko društvo Razvanje",
-        "elev": 0,
+        "elev": 331,
         "kind": "pgd"
       }
     },
@@ -14765,7 +14765,7 @@
       "properties": {
         "id": "pgd_node/11403212208",
         "name": "Prostovoljno gasilsko društvo Prvenci-Strelci",
-        "elev": 0,
+        "elev": 216,
         "kind": "pgd"
       }
     },
@@ -14781,7 +14781,7 @@
       "properties": {
         "id": "pgd_node/11497715444",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 829,
         "kind": "pgd"
       }
     },
@@ -14797,7 +14797,7 @@
       "properties": {
         "id": "pgd_node/11500874503",
         "name": "PGD Vitomarci",
-        "elev": 0,
+        "elev": 243,
         "kind": "pgd"
       }
     },
@@ -14813,7 +14813,7 @@
       "properties": {
         "id": "pgd_node/11523622754",
         "name": "PGD Podljubelj",
-        "elev": 0,
+        "elev": 890,
         "kind": "pgd"
       }
     },
@@ -14829,7 +14829,7 @@
       "properties": {
         "id": "pgd_node/11607397361",
         "name": "Gasilski Dom",
-        "elev": 0,
+        "elev": 1079,
         "kind": "pgd"
       }
     },
@@ -14845,7 +14845,7 @@
       "properties": {
         "id": "pgd_node/11607668747",
         "name": "PGD Turnišče Ptuj",
-        "elev": 0,
+        "elev": 224,
         "kind": "pgd"
       }
     },
@@ -14861,7 +14861,7 @@
       "properties": {
         "id": "pgd_node/11881194795",
         "name": "Dom gasilcev Duplje",
-        "elev": 0,
+        "elev": 489,
         "kind": "pgd"
       }
     },
@@ -14877,7 +14877,7 @@
       "properties": {
         "id": "pgd_node/11886920650",
         "name": "PGD Goriče",
-        "elev": 0,
+        "elev": 497,
         "kind": "pgd"
       }
     },
@@ -14893,7 +14893,7 @@
       "properties": {
         "id": "pgd_node/11899303593",
         "name": "PGD Besnica",
-        "elev": 0,
+        "elev": 452,
         "kind": "pgd"
       }
     },
@@ -14909,7 +14909,7 @@
       "properties": {
         "id": "pgd_node/11952117247",
         "name": "Prostovoljno gasilsko društvo Kočevska Reka",
-        "elev": 0,
+        "elev": 540,
         "kind": "pgd"
       }
     },
@@ -14925,7 +14925,7 @@
       "properties": {
         "id": "pgd_node/12194086813",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 214,
         "kind": "pgd"
       }
     },
@@ -14941,7 +14941,7 @@
       "properties": {
         "id": "pgd_node/12194091018",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 166,
         "kind": "pgd"
       }
     },
@@ -14957,7 +14957,7 @@
       "properties": {
         "id": "pgd_node/12580174671",
         "name": "PGD Salonit Anhovo",
-        "elev": 0,
+        "elev": 396,
         "kind": "pgd"
       }
     },
@@ -14973,7 +14973,7 @@
       "properties": {
         "id": "pgd_node/12752961477",
         "name": "112",
-        "elev": 0,
+        "elev": 193,
         "kind": "pgd"
       }
     },
@@ -14989,7 +14989,7 @@
       "properties": {
         "id": "pgd_node/12946888951",
         "name": "Prostovoljno gasilsko društvo Bukošek",
-        "elev": 0,
+        "elev": 158,
         "kind": "pgd"
       }
     },
@@ -15005,7 +15005,7 @@
       "properties": {
         "id": "pgd_node/13009349801",
         "name": "Prostovoljno gasilsko društvo Studor v Bohinju",
-        "elev": 0,
+        "elev": 786,
         "kind": "pgd"
       }
     },
@@ -15021,7 +15021,7 @@
       "properties": {
         "id": "pgd_node/13019311946",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 732,
         "kind": "pgd"
       }
     },
@@ -15037,7 +15037,7 @@
       "properties": {
         "id": "pgd_node/13048940359",
         "name": "Gasilski dom PGD Bevke",
-        "elev": 0,
+        "elev": 294,
         "kind": "pgd"
       }
     },
@@ -15053,7 +15053,7 @@
       "properties": {
         "id": "pgd_node/13059970702",
         "name": "Gasilski Dom Iga Vas",
-        "elev": 0,
+        "elev": 635,
         "kind": "pgd"
       }
     },
@@ -15069,7 +15069,7 @@
       "properties": {
         "id": "pgd_node/13147439046",
         "name": "PGD Ajdovščina",
-        "elev": 0,
+        "elev": 145,
         "kind": "pgd"
       }
     },
@@ -15085,7 +15085,7 @@
       "properties": {
         "id": "pgd_node/13227888841",
         "name": "Prostovoljno gasilsko društvo Dolenja vas pri Krškem",
-        "elev": 0,
+        "elev": 182,
         "kind": "pgd"
       }
     },
@@ -15101,7 +15101,7 @@
       "properties": {
         "id": "pgd_node/13307742993",
         "name": "Prostovoljno gasilsko društvo Ajdovec",
-        "elev": 0,
+        "elev": 432,
         "kind": "pgd"
       }
     },
@@ -15117,7 +15117,7 @@
       "properties": {
         "id": "pgd_node/13844064988",
         "name": "Gasilski dom (PGD)",
-        "elev": 0,
+        "elev": 948,
         "kind": "pgd"
       }
     },
@@ -15133,7 +15133,7 @@
       "properties": {
         "id": "pgd_node/13968420801",
         "name": "Prostovoljsko gasilsko društvo Lučine",
-        "elev": 0,
+        "elev": 710,
         "kind": "pgd"
       }
     },
@@ -15149,7 +15149,7 @@
       "properties": {
         "id": "pgd_node/13978706061",
         "name": "Gasilska zveza Tolmin",
-        "elev": 0,
+        "elev": 334,
         "kind": "pgd"
       }
     },
@@ -15165,7 +15165,7 @@
       "properties": {
         "id": "pgd_node/14008188415",
         "name": "Prostovoljno gasilsko društvo Buče",
-        "elev": 0,
+        "elev": 248,
         "kind": "pgd"
       }
     },
@@ -15181,7 +15181,7 @@
       "properties": {
         "id": "pgd_node/14013945299",
         "name": "PGD Dobrovlje",
-        "elev": 0,
+        "elev": 555,
         "kind": "pgd"
       }
     },
@@ -15197,7 +15197,7 @@
       "properties": {
         "id": "pgd_node/14162330727",
         "name": "PGD Lom pod Storžičem",
-        "elev": 0,
+        "elev": 799,
         "kind": "pgd"
       }
     },
@@ -15213,7 +15213,7 @@
       "properties": {
         "id": "pgd_node/14318471762",
         "name": "Prostovoljno gasilsko društvo Kobarid",
-        "elev": 0,
+        "elev": 407,
         "kind": "pgd"
       }
     },
@@ -15229,7 +15229,7 @@
       "properties": {
         "id": "pgd_node/14354272192",
         "name": "Prostovoljno gasilsko društvo Hrastnik",
-        "elev": 0,
+        "elev": 402,
         "kind": "pgd"
       }
     },
@@ -15245,7 +15245,7 @@
       "properties": {
         "id": "pgd_node/14359213108",
         "name": "Prostovoljno gasilsko društvo Podova",
-        "elev": 0,
+        "elev": 258,
         "kind": "pgd"
       }
     },
@@ -15261,7 +15261,7 @@
       "properties": {
         "id": "pgd_node/14370528526",
         "name": "PGD Mengeš",
-        "elev": 0,
+        "elev": 329,
         "kind": "pgd"
       }
     }
