@@ -146,7 +146,7 @@ export function SeekerMap() {
       })
       .catch((err) => console.error('Cerkve niso naložene:', err));
 
-    fetch('./data/fire_stations.geojson?v=2')
+    fetch('./data/fire_stations.geojson?v=3')
       .then((r) => r.json())
       .then((data: HideoutCentersCollection) => {
         const normalized: HideoutCentersCollection = {
