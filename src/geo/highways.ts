@@ -28,6 +28,7 @@ export async function loadHighwayZones(): Promise<HighwayZones> {
   const lines: HighwaysCollection = await res.json();
 
   const samplePoints: GeoJSON.Feature<GeoJSON.Point, { ref: string }>[] = [];
+  const seenGrid = new Set<string>();
   const names: Record<string, string> = {};
 
   for (const feat of lines.features) {
@@ -39,11 +40,19 @@ export async function loadHighwayZones(): Promise<HighwayZones> {
       const line = turf.lineString(lineCoords);
       const lenKm = turf.length(line, { units: 'kilometers' });
 
-      const steps = Math.max(1, Math.ceil(lenKm / 2));
+      const steps = Math.max(1, Math.ceil(lenKm / 1.5));
       for (let i = 0; i <= steps; i++) {
         const dist = Math.min(lenKm, (i / steps) * lenKm);
         const pt = turf.along(line, dist, { units: 'kilometers' });
-        samplePoints.push(turf.point(pt.geometry.coordinates, { ref }));
+        const [lng, lat] = pt.geometry.coordinates;
+
+        // Združi podvojene točke iz obeh vozišč iste avtoceste (~1 km mreža),
+        // da turf.voronoi ne dobi podvojenih koordinat in ne zamakne indeksov
+        const gridKey = `${ref}:${Math.round(lng * 100)}:${Math.round(lat * 100)}`;
+        if (seenGrid.has(gridKey)) continue;
+        seenGrid.add(gridKey);
+
+        samplePoints.push(turf.point([lng, lat], { ref }));
       }
     }
   }
@@ -54,13 +63,26 @@ export async function loadHighwayZones(): Promise<HighwayZones> {
 
   const grouped: Record<string, GeoJSON.Feature<GeoJSON.Polygon>[]> = {};
 
-  voronoi.features.forEach((cell, idx) => {
-    if (!cell || !cell.geometry) return;
-    const ref = samplePoints[idx]?.properties?.ref;
-    if (!ref) return;
-    if (!grouped[ref]) grouped[ref] = [];
-    grouped[ref].push(cell);
-  });
+  for (const cell of voronoi.features) {
+    if (!cell || !cell.geometry) continue;
+
+    // Poišči generatorno točko znotraj Voronojeve celice (ne zanašaj se na vrstni red indeksov!)
+    let matchedRef: string | null = null;
+    for (const pt of samplePoints) {
+      if (turf.booleanPointInPolygon(pt, cell)) {
+        matchedRef = pt.properties.ref;
+        break;
+      }
+    }
+    if (!matchedRef) {
+      const center = turf.centroid(cell);
+      matchedRef = findNearestHighwayRefFromLines(lines, center.geometry.coordinates as [number, number]);
+    }
+    if (!matchedRef) continue;
+
+    if (!grouped[matchedRef]) grouped[matchedRef] = [];
+    grouped[matchedRef].push(cell);
+  }
 
   const byRef: Record<string, PlayableArea> = {};
   for (const [ref, cells] of Object.entries(grouped)) {
@@ -71,7 +93,6 @@ export async function loadHighwayZones(): Promise<HighwayZones> {
       zone = turf.union(turf.featureCollection(cells)) ?? null;
     }
 
-    // Obreži cono z mejo Slovenije, da ne sega v sosednje države
     if (zone && sloBounds) {
       try {
         zone = turf.intersect(turf.featureCollection([zone, sloBounds])) ?? zone;
@@ -86,21 +107,33 @@ export async function loadHighwayZones(): Promise<HighwayZones> {
   return { byRef, names, lines };
 }
 
+function findNearestHighwayRefFromLines(
+  lines: HighwaysCollection,
+  coords: [number, number]
+): string | null {
+  const pt = turf.point(coords);
+  let bestRef: string | null = null;
+  let bestDist = Infinity;
+
+  for (const feat of lines.features) {
+    const ref = feat.properties.ref;
+    for (const lineCoords of feat.geometry.coordinates) {
+      if (lineCoords.length < 2) continue;
+      const d = turf.pointToLineDistance(pt, turf.lineString(lineCoords), { units: 'kilometers' });
+      if (d < bestDist) {
+        bestDist = d;
+        bestRef = ref;
+      }
+    }
+  }
+  return bestRef;
+}
+
 export function findNearestHighwayRef(
   zones: HighwayZones,
   coords: [number, number]
 ): string | null {
-  const pt = turf.point(coords);
-  for (const [ref, poly] of Object.entries(zones.byRef)) {
-    if (!poly) continue;
-    const geom = poly.geometry;
-    if (geom.type === 'Polygon' || geom.type === 'MultiPolygon') {
-      if (turf.booleanPointInPolygon(pt, geom)) {
-        return ref;
-      }
-    }
-  }
-  return null;
+  return findNearestHighwayRefFromLines(zones.lines, coords);
 }
 
 export function applyHighwayFilter(
