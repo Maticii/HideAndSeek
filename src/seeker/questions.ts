@@ -34,6 +34,13 @@ export const SEEKER_QUESTIONS: SeekerQuestion[] = [
 
   // UJEMANJE (MATCHING)
   {
+    id: 'match_center_type',
+    category: 'MATCHING',
+    title: 'Tip središča (Cerkev / PGD)',
+    detail: 'Ali je središče tvoje hiding cone cerkev ali gasilski dom (PGD)?',
+    hiderDrawReward: 'Draw 3, Keep 1',
+  },
+  {
     id: 'match_region',
     category: 'MATCHING',
     title: 'Statistična regija',
