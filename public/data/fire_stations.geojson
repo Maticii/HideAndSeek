@@ -438,22 +438,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          13.871649,
-          45.701897
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/169829646",
-        "name": "Zavod za gasilno in reševalno službo Sežana",
-        "elev": 365,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           13.871464,
           45.701702
         ]
@@ -1862,22 +1846,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          16.147523,
-          46.83624
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/319004803",
-        "name": "Gasilski dom (PGD)",
-        "elev": 355,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           16.20215,
           46.757988
         ]
@@ -2382,22 +2350,6 @@
         "id": "pgd_way/329233879",
         "name": "PGD Mezgovci ob Pesnici",
         "elev": 215,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.331821,
-          46.614037
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/329439557",
-        "name": "Gasilski dom (PGD)",
-        "elev": 168,
         "kind": "pgd"
       }
     },
@@ -5206,22 +5158,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          13.651307,
-          45.961043
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/427631317",
-        "name": "PGD Nova Gorica",
-        "elev": 99,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           15.164752,
           46.600319
         ]
@@ -5294,22 +5230,6 @@
         "id": "pgd_way/433799747",
         "name": "PGD Krplivnik",
         "elev": 237,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.311318,
-          46.771975
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/433840586",
-        "name": "Gasilski dom (PGD)",
-        "elev": 256,
         "kind": "pgd"
       }
     },
@@ -6230,22 +6150,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          14.728111,
-          45.741143
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/487626535",
-        "name": "Gasilski dom (PGD)",
-        "elev": 499,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           14.728591,
           45.7411
         ]
@@ -6316,22 +6220,6 @@
       },
       "properties": {
         "id": "pgd_way/490146967",
-        "name": "Prostovoljno gasilsko društvo Dogoše",
-        "elev": 247,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.704567,
-          46.524667
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/490146969",
         "name": "Prostovoljno gasilsko društvo Dogoše",
         "elev": 247,
         "kind": "pgd"
@@ -6478,38 +6366,6 @@
         "id": "pgd_way/493932196",
         "name": "Gasilci Kupšinci",
         "elev": 196,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.860917,
-          46.399009
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/496196525",
-        "name": "Gasilski dom (PGD)",
-        "elev": 226,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.936524,
-          46.450138
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/496273448",
-        "name": "PGD Pacinje",
-        "elev": 219,
         "kind": "pgd"
       }
     },
@@ -6918,22 +6774,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          16.227324,
-          46.625931
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/533628578",
-        "name": "Gasilski dom (PGD)",
-        "elev": 181,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           15.42134,
           46.335586
         ]
@@ -7070,22 +6910,6 @@
         "id": "pgd_way/558513337",
         "name": "PGD Socka",
         "elev": 345,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.272348,
-          46.34366
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/558513338",
-        "name": "PGD Socka",
-        "elev": 343,
         "kind": "pgd"
       }
     },
@@ -7606,22 +7430,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          15.193269,
-          45.578636
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/686668156",
-        "name": "Gasilski dom",
-        "elev": 174,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           14.131,
           45.970891
         ]
@@ -7950,38 +7758,6 @@
         "id": "pgd_way/733610484",
         "name": "PGD Krško",
         "elev": 225,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.489522,
-          45.955991
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/739438943",
-        "name": "GZ Krško",
-        "elev": 162,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.489738,
-          45.956073
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/739438958",
-        "name": "PGE Krško",
-        "elev": 162,
         "kind": "pgd"
       }
     },
@@ -8646,22 +8422,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          15.165687,
-          46.462538
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/869079687",
-        "name": "Gasilski dom (PGD)",
-        "elev": 587,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           15.236219,
           46.594235
         ]
@@ -9030,38 +8790,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          15.490041,
-          45.956174
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/901803334",
-        "name": "Servis ročnih gasilnih aparatov",
-        "elev": 163,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.489434,
-          45.955958
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/901803335",
-        "name": "Uprava civilne zaščite Krško",
-        "elev": 162,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           14.872704,
           46.169043
         ]
@@ -9228,22 +8956,6 @@
       },
       "properties": {
         "id": "pgd_way/940365068",
-        "name": "PGD Velika vas",
-        "elev": 163,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.458447,
-          45.921595
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/940365733",
         "name": "PGD Velika vas",
         "elev": 163,
         "kind": "pgd"
@@ -10070,22 +9782,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          15.885199,
-          46.427711
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1082834913",
-        "name": "Območna gasilska zveza Ptuj",
-        "elev": 230,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           16.43518,
           46.554012
         ]
@@ -10630,22 +10326,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          16.448845,
-          46.570447
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1160895928",
-        "name": "Center za zaščito in reševanje",
-        "elev": 165,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           13.977591,
           46.086298
         ]
@@ -10702,22 +10382,6 @@
         "id": "pgd_way/1187825102",
         "name": "Gasilski dom (PGD)",
         "elev": 596,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.704999,
-          46.525172
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1189245481",
-        "name": "Poligon PGD Dogoše",
-        "elev": 246,
         "kind": "pgd"
       }
     },
@@ -10798,22 +10462,6 @@
         "id": "pgd_way/1198928312",
         "name": "PGD Podnanos",
         "elev": 169,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.203651,
-          46.245131
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1201541242",
-        "name": "Gasilski dom (PGD)",
-        "elev": 248,
         "kind": "pgd"
       }
     },
@@ -11054,22 +10702,6 @@
         "id": "pgd_way/1219610431",
         "name": "Prostovoljno gasilsko društvo Nomenj",
         "elev": 520,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.234973,
-          46.781259
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1223043821",
-        "name": "PGD Križevci",
-        "elev": 347,
         "kind": "pgd"
       }
     },
@@ -11510,22 +11142,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          14.075525,
-          46.430062
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1245791643",
-        "name": "Gasilski dom (PGD)",
-        "elev": 565,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           13.828738,
           46.484903
         ]
@@ -11549,22 +11165,6 @@
       "properties": {
         "id": "pgd_way/1248219268",
         "name": "PGD Kranjska Gora",
-        "elev": 806,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          13.787527,
-          46.485606
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1248219288",
-        "name": "Gasilski Dom",
         "elev": 806,
         "kind": "pgd"
       }
@@ -11822,22 +11422,6 @@
         "id": "pgd_way/1278166822",
         "name": "PGD Bovec",
         "elev": 438,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          13.55265,
-          46.333272
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1278166927",
-        "name": "Gasilski dom (PGD)",
-        "elev": 440,
         "kind": "pgd"
       }
     },
@@ -12230,22 +11814,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          15.59265,
-          45.920906
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1298203304",
-        "name": "Gasilski dom (PGD)",
-        "elev": 154,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           14.545364,
           46.258431
         ]
@@ -12550,22 +12118,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          15.839074,
-          46.457273
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1348211748",
-        "name": "Gasilski dom (PGD)",
-        "elev": 274,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           16.003801,
           46.728879
         ]
@@ -12606,22 +12158,6 @@
         "id": "pgd_way/1349235939",
         "name": "PGD Kramarovci",
         "elev": 278,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.019387,
-          46.718879
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1349608630",
-        "name": "Gasilski dom (PGD)",
-        "elev": 216,
         "kind": "pgd"
       }
     },
@@ -12998,22 +12534,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          13.888284,
-          45.886832
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1430294247",
-        "name": "Gasilski center Ajdovščina",
-        "elev": 112,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           15.072554,
           45.782135
         ]
@@ -13070,22 +12590,6 @@
         "id": "pgd_node/1436558853",
         "name": "GD Dovže",
         "elev": 587,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          14.565223,
-          46.133698
-        ]
-      },
-      "properties": {
-        "id": "pgd_way/1443910759",
-        "name": "Dom zaščite in reševanja",
-        "elev": 300,
         "kind": "pgd"
       }
     },
@@ -14550,38 +14054,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          15.998843,
-          46.513107
-        ]
-      },
-      "properties": {
-        "id": "pgd_node/9877505442",
-        "name": "PGD Grabšinski breg",
-        "elev": 271,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          15.954731,
-          46.471667
-        ]
-      },
-      "properties": {
-        "id": "pgd_node/9883807651",
-        "name": "PGD Gabrnik",
-        "elev": 230,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           15.115943,
           46.142629
         ]
@@ -14638,22 +14110,6 @@
         "id": "pgd_node/10555141752",
         "name": "Gasilski dom",
         "elev": 156,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          16.003555,
-          46.466803
-        ]
-      },
-      "properties": {
-        "id": "pgd_node/10861709233",
-        "name": "PGD Polenšak",
-        "elev": 294,
         "kind": "pgd"
       }
     },
@@ -15134,22 +14590,6 @@
         "id": "pgd_node/13968420801",
         "name": "Prostovoljsko gasilsko društvo Lučine",
         "elev": 643,
-        "kind": "pgd"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          13.7374,
-          46.183513
-        ]
-      },
-      "properties": {
-        "id": "pgd_node/13978706061",
-        "name": "Gasilska zveza Tolmin",
-        "elev": 186,
         "kind": "pgd"
       }
     },

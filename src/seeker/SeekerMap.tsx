@@ -129,7 +129,7 @@ export function SeekerMap() {
   }, []);
 
   useEffect(() => {
-    fetch('./data/churches.geojson')
+    fetch('./data/churches.geojson?v=4')
       .then((r) => r.json())
       .then((data: HideoutCentersCollection) => {
         const normalized: HideoutCentersCollection = {
@@ -146,7 +146,7 @@ export function SeekerMap() {
       })
       .catch((err) => console.error('Cerkve niso naložene:', err));
 
-    fetch('./data/fire_stations.geojson?v=3')
+    fetch('./data/fire_stations.geojson?v=4')
       .then((r) => r.json())
       .then((data: HideoutCentersCollection) => {
         const normalized: HideoutCentersCollection = {
