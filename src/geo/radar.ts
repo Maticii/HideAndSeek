@@ -14,9 +14,9 @@ export function createInitialBounds(): Feature<Polygon> {
  * Naloži natančen GeoJSON poligon Slovenije iz public/data/slovenia.geojson
  */
 export async function loadSloveniaBounds(): Promise<PlayableArea> {
-  const response = await fetch('./data/slovenia.geojson');
+  const response = await fetch('./data/slovenia.geojson?v=2');
   if (!response.ok) {
-    throw new Error('Napaka pri nalaganju slovenia.geojson');
+    throw new Error('Napaka pri nalaganju slovenia.geojson?v=2');
   }
   const data = (await response.json()) as FeatureCollection<Polygon | MultiPolygon> | Feature<Polygon | MultiPolygon>;
 
