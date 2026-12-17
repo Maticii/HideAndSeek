@@ -113,7 +113,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'THERMOMETER' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'ELEVATION'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'THERMOMETER' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'ELEVATION' | null>(null);
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showCenters, setShowCenters] = useState<boolean>(true);
 
@@ -1708,7 +1708,7 @@ export function SeekerMap() {
                   id: 'RADAR_CAT',
                   label: 'Radar',
                   active: tool === 'RADAR',
-                  onSelect: () => setTool('RADAR'),
+                  onSelect: () => setTool((prev) => (prev === 'RADAR' ? null : 'RADAR')),
                   activeBg: 'var(--accent-seeker)',
                   activeColor: '#fff',
                 },
@@ -1716,18 +1716,20 @@ export function SeekerMap() {
                   id: 'THERM_CAT',
                   label: 'Termometer',
                   active: tool === 'THERMOMETER',
-                  onSelect: () => setTool('THERMOMETER'),
+                  onSelect: () => setTool((prev) => (prev === 'THERMOMETER' ? null : 'THERMOMETER')),
                   activeBg: '#f97316',
                   activeColor: '#fff',
                 },
                 {
                   id: 'MATCH_CAT',
                   label: 'Ujemanje',
-                  active: ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool),
+                  active: tool !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool),
                   onSelect: () => {
-                    if (!['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool)) {
-                      setTool('REGION');
-                    }
+                    setTool((prev) =>
+                      prev !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(prev)
+                        ? null
+                        : 'REGION'
+                    );
                   },
                   activeBg: '#a855f7',
                   activeColor: '#fff',
@@ -1736,7 +1738,7 @@ export function SeekerMap() {
                   id: 'MEAS_CAT',
                   label: 'Primerjava',
                   active: tool === 'ELEVATION',
-                  onSelect: () => setTool('ELEVATION'),
+                  onSelect: () => setTool((prev) => (prev === 'ELEVATION' ? null : 'ELEVATION')),
                   activeBg: '#06b6d4',
                   activeColor: '#090d16',
                 },
@@ -1787,7 +1789,7 @@ export function SeekerMap() {
               </div>
             )}
 
-            {['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool) && (
+            {tool !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool) && (
               <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', background: 'rgba(0,0,0,0.22)', padding: '4px', borderRadius: '11px' }}>
                 {[
                   { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
