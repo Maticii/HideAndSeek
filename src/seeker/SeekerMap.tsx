@@ -142,6 +142,7 @@ export function SeekerMap() {
     }
   });
   const [selectedCenter, setSelectedCenter] = useState<SelectedCenterInfo | null>(null);
+  const prevViewRef = useRef<{ center: [number, number]; zoom: number } | null>(null);
 
   useEffect(() => {
     try {
@@ -876,6 +877,12 @@ export function SeekerMap() {
         const markKey = props.markKey
           ? String(props.markKey)
           : `${kind}:${coords[0].toFixed(5)}:${coords[1].toFixed(5)}`;
+        if (!prevViewRef.current) {
+          const c = map.getCenter();
+          prevViewRef.current = { center: [c.lng, c.lat], zoom: map.getZoom() };
+        }
+        map.flyTo({ center: coords, zoom: 11.2, duration: 600 });
+
         setSelectedCenter({
           key: markKey,
           name: props.name ? String(props.name) : kind === 'pgd' ? 'PGD' : 'Cerkev',
@@ -1953,7 +1960,17 @@ export function SeekerMap() {
                   </div>
                 </div>
                 <button
-                  onClick={() => setSelectedCenter(null)}
+                  onClick={() => {
+                    setSelectedCenter(null);
+                    if (prevViewRef.current && mapRef.current) {
+                      mapRef.current.flyTo({
+                        center: prevViewRef.current.center,
+                        zoom: prevViewRef.current.zoom,
+                        duration: 600,
+                      });
+                      prevViewRef.current = null;
+                    }
+                  }}
                   className="btn"
                   style={{
                     padding: '4px 8px',
