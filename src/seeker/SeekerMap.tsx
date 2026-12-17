@@ -99,6 +99,8 @@ const SLOVENIA_AREA_KM2 = 20273;
 export function SeekerMap() {
   const mapContainer = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
+  const thermMarkerARef = useRef<maplibregl.Marker | null>(null);
+  const thermMarkerBRef = useRef<maplibregl.Marker | null>(null);
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
@@ -993,10 +995,64 @@ export function SeekerMap() {
       }
     };
 
+    const bringToFront = () => {
+      ['therm-radius-fill', 'therm-radius-outline', 'therm-ab-line', 'therm-bisector-line'].forEach((id) => {
+        if (map.getLayer(id)) {
+          try { map.moveLayer(id); } catch {}
+        }
+      });
+    };
+
     if (map.isStyleLoaded()) {
       updateThermLayers();
+      bringToFront();
     } else {
-      map.once('load', updateThermLayers);
+      map.once('load', () => {
+        updateThermLayers();
+        bringToFront();
+      });
+    }
+
+    const makeBadge = (letter: string, bg: string) => {
+      const el = document.createElement('div');
+      el.textContent = letter;
+      el.style.width = '26px';
+      el.style.height = '26px';
+      el.style.borderRadius = '9999px';
+      el.style.background = bg;
+      el.style.color = '#ffffff';
+      el.style.border = '2.5px solid #ffffff';
+      el.style.display = 'flex';
+      el.style.alignItems = 'center';
+      el.style.justifyContent = 'center';
+      el.style.fontWeight = '800';
+      el.style.fontSize = '12px';
+      el.style.boxShadow = '0 2px 8px rgba(0,0,0,0.45)';
+      return el;
+    };
+
+    if (tool === 'THERMOMETER' && thermPointA) {
+      if (!thermMarkerARef.current) {
+        thermMarkerARef.current = new maplibregl.Marker({ element: makeBadge('A', '#581c87') })
+          .setLngLat(thermPointA)
+          .addTo(map);
+      } else {
+        thermMarkerARef.current.setLngLat(thermPointA).addTo(map);
+      }
+    } else {
+      thermMarkerARef.current?.remove();
+    }
+
+    if (tool === 'THERMOMETER' && thermPointB) {
+      if (!thermMarkerBRef.current) {
+        thermMarkerBRef.current = new maplibregl.Marker({ element: makeBadge('B', '#991b1b') })
+          .setLngLat(thermPointB)
+          .addTo(map);
+      } else {
+        thermMarkerBRef.current.setLngLat(thermPointB).addTo(map);
+      }
+    } else {
+      thermMarkerBRef.current?.remove();
     }
   }, [thermPointA, thermPointB, thermMinKm, tool]);
 
