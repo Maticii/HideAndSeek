@@ -893,11 +893,29 @@ export function SeekerMap() {
       };
 
       map.on('click', 'hideout-centers-circle', handleCenterClick);
-      map.on('mouseenter', 'hideout-centers-circle', () => {
+      const hoverPopup = new maplibregl.Popup({
+        closeButton: false,
+        closeOnClick: false,
+        offset: 12,
+      });
+
+      map.on('mouseenter', 'hideout-centers-circle', (e) => {
         map.getCanvas().style.cursor = 'pointer';
+        const feat = e.features?.[0];
+        if (!feat || feat.geometry.type !== 'Point') return;
+        const props = feat.properties ?? {};
+        const kind = props.kind === 'pgd' ? 'pgd' : 'church';
+        const icon = kind === 'pgd' ? '🚒' : '⛪';
+        const name = props.name ? String(props.name) : kind === 'pgd' ? 'PGD' : 'Cerkev';
+        const elev = props.elev ? ` (${props.elev} m)` : '';
+        hoverPopup
+          .setLngLat(feat.geometry.coordinates as [number, number])
+          .setHTML(`<div style="font-size:12px;font-weight:700;color:#0f172a;padding:1px 3px;">${icon} ${name}${elev}</div>`)
+          .addTo(map);
       });
       map.on('mouseleave', 'hideout-centers-circle', () => {
         map.getCanvas().style.cursor = '';
+        hoverPopup.remove();
       });
     });
 
@@ -1512,6 +1530,117 @@ export function SeekerMap() {
 
   return (
     <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+
+      {tab === 'MAP' && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '78px',
+            left: '12px',
+            right: '12px',
+            zIndex: 15,
+            pointerEvents: selectedCenter ? 'auto' : 'none',
+            maxWidth: '520px',
+            margin: '0 auto',
+          }}
+        >
+          {selectedCenter && (
+            <div
+              style={{
+                background: 'rgba(15, 23, 42, 0.96)',
+                border: '1px solid rgba(148, 163, 184, 0.35)',
+                borderRadius: '12px',
+                padding: '10px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                boxShadow: '0 6px 18px rgba(0,0,0,0.4)',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    {selectedCenter.kind === 'pgd' ? '🚒 PGD' : '⛪ CERKEV'}
+                    {selectedCenter.elev ? ` · ${selectedCenter.elev} m` : ''}
+                  </div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#f8fafc' }}>
+                    {selectedCenter.name}
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    setSelectedCenter(null);
+                    if (prevViewRef.current && mapRef.current) {
+                      mapRef.current.flyTo({
+                        center: prevViewRef.current.center,
+                        zoom: prevViewRef.current.zoom,
+                        duration: 600,
+                      });
+                      prevViewRef.current = null;
+                    }
+                  }}
+                  className="btn"
+                  style={{
+                    padding: '4px 8px',
+                    borderRadius: '8px',
+                    fontSize: '0.75rem',
+                    background: 'rgba(255,255,255,0.08)',
+                    color: '#cbd5e1',
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                {[
+                  { id: 'found' as const, label: 'Najdena!', bg: '#16a34a' },
+                  { id: 'candidate' as const, label: 'Potencialen kandidat', bg: '#ca8a04' },
+                  { id: 'rejected' as const, label: 'Verjetno ni prava', bg: '#475569' },
+                ].map((opt) => {
+                  const active = centerMarks[selectedCenter.key] === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      onClick={() => setCenterMark(selectedCenter.key, opt.id)}
+                      className="btn"
+                      style={{
+                        flex: 1,
+                        padding: '7px 8px',
+                        borderRadius: '9px',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        whiteSpace: 'nowrap',
+                        background: active ? opt.bg : 'rgba(255,255,255,0.08)',
+                        color: '#fff',
+                        border: active ? '1px solid #fff' : '1px solid transparent',
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+                {centerMarks[selectedCenter.key] && (
+                  <button
+                    onClick={() => setCenterMark(selectedCenter.key, null)}
+                    className="btn"
+                    style={{
+                      padding: '7px 10px',
+                      borderRadius: '9px',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      background: 'rgba(239, 68, 68, 0.2)',
+                      color: '#fca5a5',
+                    }}
+                  >
+                    Počisti
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Zgornji lebdeči HUD */}
       <div
         className="glass-panel"
@@ -1934,101 +2063,6 @@ export function SeekerMap() {
                 </button>
               </div>
             </>
-          )}
-
-          {selectedCenter && (
-            <div
-              style={{
-                background: 'rgba(15, 23, 42, 0.96)',
-                border: '1px solid rgba(148, 163, 184, 0.35)',
-                borderRadius: '12px',
-                padding: '10px 12px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-                boxShadow: '0 6px 18px rgba(0,0,0,0.4)',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
-                    {selectedCenter.kind === 'pgd' ? '🚒 PGD' : '⛪ CERKEV'}
-                    {selectedCenter.elev ? ` · ${selectedCenter.elev} m` : ''}
-                  </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#f8fafc' }}>
-                    {selectedCenter.name}
-                  </div>
-                </div>
-                <button
-                  onClick={() => {
-                    setSelectedCenter(null);
-                    if (prevViewRef.current && mapRef.current) {
-                      mapRef.current.flyTo({
-                        center: prevViewRef.current.center,
-                        zoom: prevViewRef.current.zoom,
-                        duration: 600,
-                      });
-                      prevViewRef.current = null;
-                    }
-                  }}
-                  className="btn"
-                  style={{
-                    padding: '4px 8px',
-                    borderRadius: '8px',
-                    fontSize: '0.75rem',
-                    background: 'rgba(255,255,255,0.08)',
-                    color: '#cbd5e1',
-                  }}
-                >
-                  ✕
-                </button>
-              </div>
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                {[
-                  { id: 'found' as const, label: 'Najdena!', bg: '#16a34a' },
-                  { id: 'candidate' as const, label: 'Potencialen kandidat', bg: '#ca8a04' },
-                  { id: 'rejected' as const, label: 'Verjetno ni prava', bg: '#475569' },
-                ].map((opt) => {
-                  const active = centerMarks[selectedCenter.key] === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      onClick={() => setCenterMark(selectedCenter.key, opt.id)}
-                      className="btn"
-                      style={{
-                        flex: 1,
-                        padding: '7px 8px',
-                        borderRadius: '9px',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        whiteSpace: 'nowrap',
-                        background: active ? opt.bg : 'rgba(255,255,255,0.08)',
-                        color: '#fff',
-                        border: active ? '1px solid #fff' : '1px solid transparent',
-                      }}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-                {centerMarks[selectedCenter.key] && (
-                  <button
-                    onClick={() => setCenterMark(selectedCenter.key, null)}
-                    className="btn"
-                    style={{
-                      padding: '7px 10px',
-                      borderRadius: '9px',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      background: 'rgba(239, 68, 68, 0.2)',
-                      color: '#fca5a5',
-                    }}
-                  >
-                    Počisti
-                  </button>
-                )}
-              </div>
-            </div>
           )}
 
           {thermToast && (
