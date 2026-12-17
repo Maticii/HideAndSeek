@@ -120,6 +120,10 @@ export function SeekerMap() {
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
   const [tool, setTool] = useState<'RADAR' | 'THERMOMETER' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'MCDONALDS' | 'ELEVATION' | null>(null);
   const [mcdData, setMcdData] = useState<McDonaldsData | null>(null);
+  const mcdDataRef = useRef<McDonaldsData | null>(null);
+  useEffect(() => {
+    mcdDataRef.current = mcdData;
+  }, [mcdData]);
   const [selectedMcdZone, setSelectedMcdZone] = useState<{ zoneId: string; name: string } | null>(null);
   const toolRef = useRef(tool);
   useEffect(() => {
@@ -955,6 +959,7 @@ export function SeekerMap() {
       });
 
       map.on('mouseenter', 'hideout-centers-circle', (e) => {
+        if (toolRef.current !== null) return;
         map.getCanvas().style.cursor = 'pointer';
         const feat = e.features?.[0];
         if (!feat || feat.geometry.type !== 'Point') return;
@@ -972,14 +977,31 @@ export function SeekerMap() {
         map.getCanvas().style.cursor = '';
         hoverPopup.remove();
       });
+
+      map.on('mouseenter', 'mcdonalds-points-circle', (e) => {
+        map.getCanvas().style.cursor = 'pointer';
+        const feat = e.features?.[0];
+        if (!feat || feat.geometry.type !== 'Point') return;
+        const props = feat.properties ?? {};
+        const name = props.name ? String(props.name) : "McDonald's";
+        const city = props.city ? ` (${props.city})` : '';
+        hoverPopup
+          .setLngLat(feat.geometry.coordinates as [number, number])
+          .setHTML(`<div style="font-size:12px;font-weight:700;color:#0f172a;padding:1px 3px;">🍔 ${name}${city}</div>`)
+          .addTo(map);
+      });
+      map.on('mouseleave', 'mcdonalds-points-circle', () => {
+        map.getCanvas().style.cursor = '';
+        hoverPopup.remove();
+      });
     });
 
     map.on('click', (e) => {
       if (toolRef.current === null) return;
       const coords: [number, number] = [e.lngLat.lng, e.lngLat.lat];
       setSelectedPoint(coords);
-      if (toolRef.current === 'MCDONALDS' && mcdData) {
-        const hit = findMcDonaldsZone(coords, mcdData);
+      if (toolRef.current === 'MCDONALDS' && mcdDataRef.current) {
+        const hit = findMcDonaldsZone(coords, mcdDataRef.current);
         setSelectedMcdZone(hit ? { zoneId: hit.zoneId, name: hit.name } : null);
       }
 
