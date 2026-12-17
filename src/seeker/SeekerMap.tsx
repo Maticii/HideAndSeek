@@ -49,6 +49,11 @@ import {
   type RiverZones,
 } from '../geo/rivers';
 import {
+  applyThermometerFilter,
+  buildBisectorLine,
+  getThermometerDistanceKm,
+} from '../geo/thermometer';
+import {
   estimateElevationFromGrid,
   fetchElevationAtPoint,
   loadElevationGrid,
@@ -97,7 +102,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'ELEVATION'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'THERMOMETER' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'ELEVATION'>('RADAR');
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showCenters, setShowCenters] = useState<boolean>(true);
 
@@ -129,6 +134,9 @@ export function SeekerMap() {
   const [selectedCityZone, setSelectedCityZone] = useState<CityZoneFeature | null>(null);
   const [riverZones, setRiverZones] = useState<RiverZones | null>(null);
   const [selectedRiverName, setSelectedRiverName] = useState<string | null>(null);
+  const [thermMinKm, setThermMinKm] = useState<number>(5);
+  const [thermPointA, setThermPointA] = useState<[number, number] | null>(null);
+  const [thermPointB, setThermPointB] = useState<[number, number] | null>(null);
   const [selectedHighwayRef, setSelectedHighwayRef] = useState<string | null>(null);
 
   const [elevGrid, setElevGrid] = useState<ElevationGridData | null>(null);
@@ -610,6 +618,59 @@ export function SeekerMap() {
           'line-opacity': 0.85,
         },
       });
+      map.addSource('therm-radius', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'therm-radius-fill',
+        type: 'fill',
+        source: 'therm-radius',
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-color': '#f59e0b',
+          'fill-opacity': 0.08,
+        },
+      });
+      map.addLayer({
+        id: 'therm-radius-outline',
+        type: 'line',
+        source: 'therm-radius',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#fbbf24',
+          'line-width': 1.8,
+          'line-dasharray': [4, 4],
+          'line-opacity': 0.8,
+        },
+      });
+      map.addSource('therm-lines', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'therm-ab-line',
+        type: 'line',
+        source: 'therm-lines',
+        filter: ['==', 'kind', 'ab'],
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#fb923c',
+          'line-width': 2.2,
+          'line-dasharray': [3, 3],
+        },
+      });
+      map.addLayer({
+        id: 'therm-bisector-line',
+        type: 'line',
+        source: 'therm-lines',
+        filter: ['==', 'kind', 'bisector'],
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#ef4444',
+          'line-width': 2.6,
+        },
+      });
       map.addSource('selected-highway-zone', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -854,6 +915,37 @@ export function SeekerMap() {
     const map = mapRef.current;
     if (!map) return;
 
+    const radSrc = map.getSource('therm-radius') as maplibregl.GeoJSONSource | undefined;
+    if (radSrc) {
+      if (thermPointA) {
+        radSrc.setData(turf.circle(thermPointA, thermMinKm, { units: 'kilometers', steps: 64 }));
+      } else {
+        radSrc.setData({ type: 'FeatureCollection', features: [] });
+      }
+    }
+
+    const lineSrc = map.getSource('therm-lines') as maplibregl.GeoJSONSource | undefined;
+    if (lineSrc) {
+      const features: GeoJSON.Feature[] = [];
+      if (thermPointA && thermPointB) {
+        features.push({
+          type: 'Feature',
+          properties: { kind: 'ab' },
+          geometry: { type: 'LineString', coordinates: [thermPointA, thermPointB] },
+        });
+        const bisector = buildBisectorLine(thermPointA, thermPointB);
+        if (bisector) {
+          features.push({ ...bisector, properties: { kind: 'bisector' } });
+        }
+      }
+      lineSrc.setData({ type: 'FeatureCollection', features });
+    }
+  }, [thermPointA, thermPointB, thermMinKm]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
     const updateHwZone = () => {
       const source = map.getSource('selected-highway-zone') as maplibregl.GeoJSONSource | undefined;
       if (!source) return;
@@ -931,6 +1023,7 @@ export function SeekerMap() {
     const hwVis = tool === 'HIGHWAY' ? 'visible' : 'none';
     const czVis = tool === 'CITY_ZONE' ? 'visible' : 'none';
     const rvVis = tool === 'RIVER' ? 'visible' : 'none';
+    const thVis = tool === 'THERMOMETER' ? 'visible' : 'none';
 
     if (map.getLayer('municipalities-outline')) {
       map.setLayoutProperty('municipalities-outline', 'visibility', muniVis);
@@ -963,6 +1056,12 @@ export function SeekerMap() {
       map.setLayoutProperty('rivers-lines-layer', 'visibility', rvVis);
       map.setLayoutProperty('selected-river-zone-fill', 'visibility', rvVis);
       map.setLayoutProperty('selected-river-zone-outline', 'visibility', rvVis);
+    }
+    if (map.getLayer('therm-radius-fill')) {
+      map.setLayoutProperty('therm-radius-fill', 'visibility', thVis);
+      map.setLayoutProperty('therm-radius-outline', 'visibility', thVis);
+      map.setLayoutProperty('therm-ab-line', 'visibility', thVis);
+      map.setLayoutProperty('therm-bisector-line', 'visibility', thVis);
     }
   }, [tool]);
 
@@ -1009,6 +1108,23 @@ export function SeekerMap() {
       },
       { enableHighAccuracy: true }
     );
+  };
+
+  const thermDistKm =
+    thermPointA && thermPointB ? getThermometerDistanceKm(thermPointA, thermPointB) : null;
+  const thermValid = thermDistKm !== null && thermDistKm >= thermMinKm;
+
+  const handleApplyThermometer = (isWarmer: boolean) => {
+    if (!thermPointA || !thermPointB || !currentStep) {
+      alert('Najprej nastavi točko A in točko B.');
+      return;
+    }
+    if (!thermValid) {
+      alert(`Razdalja mora biti vsaj ${thermMinKm} km (trenutno ${thermDistKm?.toFixed(2)} km).`);
+      return;
+    }
+    const nextArea = applyThermometerFilter(currentStep.area, thermPointA, thermPointB, isWarmer);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
   const handleApplyRadar = (isInside: boolean) => {
@@ -1135,6 +1251,11 @@ export function SeekerMap() {
     if (q.radarRadiusKm !== undefined) {
       setRadiusKm(q.radarRadiusKm);
       setTool('RADAR');
+      setTab('MAP');
+    } else if (q.id.startsWith('therm_')) {
+      const km = Number(q.id.split('_')[1]);
+      if (!Number.isNaN(km) && km > 0) setThermMinKm(km);
+      setTool('THERMOMETER');
       setTab('MAP');
     } else if (q.id === 'match_region') {
       setTool('REGION');
@@ -1380,6 +1501,14 @@ export function SeekerMap() {
                   activeColor: '#fff',
                 },
                 {
+                  id: 'THERM_CAT',
+                  label: 'Termometer',
+                  active: tool === 'THERMOMETER',
+                  onSelect: () => setTool('THERMOMETER'),
+                  activeBg: '#f97316',
+                  activeColor: '#fff',
+                },
+                {
                   id: 'MATCH_CAT',
                   label: 'Ujemanje',
                   active: ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool),
@@ -1418,6 +1547,33 @@ export function SeekerMap() {
                 </button>
               ))}
             </div>
+
+            {tool === 'THERMOMETER' && (
+              <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', background: 'rgba(0,0,0,0.22)', padding: '4px', borderRadius: '11px' }}>
+                {[1, 5, 10, 15].map((km) => {
+                  const isActive = thermMinKm === km;
+                  return (
+                    <button
+                      key={km}
+                      onClick={() => setThermMinKm(km)}
+                      className="btn"
+                      style={{
+                        flex: 1,
+                        padding: '6px 10px',
+                        borderRadius: '8px',
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        whiteSpace: 'nowrap',
+                        background: isActive ? '#f97316' : 'transparent',
+                        color: isActive ? '#fff' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {km} km
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool) && (
               <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', background: 'rgba(0,0,0,0.22)', padding: '4px', borderRadius: '11px' }}>
@@ -1549,6 +1705,92 @@ export function SeekerMap() {
                   }}
                 >
                   ✕ Zunaj (Miss)
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'THERMOMETER' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', padding: '2px 4px' }}>
+                <div>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    TERMOMETER ({thermMinKm} KM)
+                  </div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 800, color: thermValid ? '#10b981' : thermDistKm !== null ? '#fbbf24' : 'var(--text-secondary)' }}>
+                    {thermDistKm !== null
+                      ? `${thermDistKm.toFixed(2)} / ${thermMinKm} km ${thermValid ? '✓' : '(premalo)'}`
+                      : thermPointA
+                        ? 'Izberi točko B zunaj črtkanega kroga'
+                        : 'Tapni zemljevid in nastavi točko A'}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <button
+                    onClick={() => selectedPoint && setThermPointA(selectedPoint)}
+                    disabled={!selectedPoint}
+                    className="btn"
+                    style={{
+                      padding: '6px 10px',
+                      borderRadius: '9px',
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                      background: thermPointA ? 'rgba(245, 158, 11, 0.25)' : 'rgba(255,255,255,0.08)',
+                      border: thermPointA ? '1px solid #f59e0b' : '1px solid transparent',
+                      color: thermPointA ? '#fcd34d' : 'var(--text-secondary)',
+                    }}
+                  >
+                    Nastavi A
+                  </button>
+                  <button
+                    onClick={() => selectedPoint && setThermPointB(selectedPoint)}
+                    disabled={!selectedPoint}
+                    className="btn"
+                    style={{
+                      padding: '6px 10px',
+                      borderRadius: '9px',
+                      fontSize: '0.74rem',
+                      fontWeight: 700,
+                      background: thermPointB ? 'rgba(249, 115, 22, 0.25)' : 'rgba(255,255,255,0.08)',
+                      border: thermPointB ? '1px solid #f97316' : '1px solid transparent',
+                      color: thermPointB ? '#fdba74' : 'var(--text-secondary)',
+                    }}
+                  >
+                    Nastavi B
+                  </button>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => handleApplyThermometer(true)}
+                  disabled={!thermValid}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #f97316, #ea580c)',
+                    color: 'white',
+                    boxShadow: thermValid ? '0 4px 14px rgba(249, 115, 22, 0.35)' : 'none',
+                  }}
+                >
+                  🔥 Topleje (bližje B)
+                </button>
+                <button
+                  onClick={() => handleApplyThermometer(false)}
+                  disabled={!thermValid}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                    color: 'white',
+                    boxShadow: thermValid ? '0 4px 14px rgba(14, 165, 233, 0.35)' : 'none',
+                  }}
+                >
+                  ❄️ Hladneje (bližje A)
                 </button>
               </div>
             </>
