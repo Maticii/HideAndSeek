@@ -71,6 +71,15 @@ import { SeekTimer } from './SeekTimer';
 
 export type CenterKind = 'church' | 'pgd';
 export type CenterFilter = 'ALL' | 'CHURCH' | 'PGD';
+export type CenterMarkStatus = 'candidate' | 'rejected' | 'found';
+
+interface SelectedCenterInfo {
+  key: string;
+  name: string;
+  kind: CenterKind;
+  elev?: number;
+  coords: [number, number];
+}
 
 interface HideoutCenterFeature extends GeoJSON.Feature<GeoJSON.Point> {
   properties: {
@@ -120,6 +129,21 @@ export function SeekerMap() {
 
   const [churches, setChurches] = useState<HideoutCentersCollection | null>(null);
   const [fireStations, setFireStations] = useState<HideoutCentersCollection | null>(null);
+  const [centerMarks, setCenterMarks] = useState<Record<string, CenterMarkStatus>>(() => {
+    try {
+      const saved = localStorage.getItem('seeker_center_marks');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [selectedCenter, setSelectedCenter] = useState<SelectedCenterInfo | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('seeker_center_marks', JSON.stringify(centerMarks));
+    } catch {}
+  }, [centerMarks]);
   const [selectedPoint, setSelectedPoint] = useState<[number, number] | null>(null);
   const [radiusKm, setRadiusKm] = useState<number>(10);
 
@@ -304,12 +328,20 @@ export function SeekerMap() {
         else churchCount++;
       }
 
+      const [lng, lat] = f.geometry.coordinates;
+      const markKey = f.properties?.id
+        ? `${kind}:${f.properties.id}`
+        : `${kind}:${lng.toFixed(5)}:${lat.toFixed(5)}`;
+      const mark = centerMarks[markKey] ?? '';
+
       return {
         ...f,
         properties: {
           ...f.properties,
           kind,
           valid: isValid,
+          markKey,
+          mark,
         },
       };
     });
@@ -763,23 +795,40 @@ export function SeekerMap() {
         source: 'hideout-centers',
         filter: ['==', ['coalesce', ['get', 'valid'], true], true],
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 2.5, 11, 5.2, 14, 7.8],
+          'circle-radius': [
+            'case',
+            ['==', ['get', 'mark'], 'found'],
+            ['interpolate', ['linear'], ['zoom'], 7, 5, 11, 8, 14, 10.5],
+            ['==', ['get', 'mark'], 'candidate'],
+            ['interpolate', ['linear'], ['zoom'], 7, 4, 11, 6.8, 14, 9.2],
+            ['==', ['get', 'mark'], 'rejected'],
+            ['interpolate', ['linear'], ['zoom'], 7, 2, 11, 4, 14, 5.5],
+            ['interpolate', ['linear'], ['zoom'], 7, 2.5, 11, 5.2, 14, 7.8],
+          ],
           'circle-color': [
-            'match',
-            ['get', 'kind'],
-            'pgd',
-            '#0284c7',
-            '#f43f5e',
+            'case',
+            ['==', ['get', 'mark'], 'found'], '#16a34a',
+            ['==', ['get', 'mark'], 'candidate'], '#eab308',
+            ['==', ['get', 'mark'], 'rejected'], '#94a3b8',
+            ['match', ['get', 'kind'], 'pgd', '#0284c7', '#f43f5e'],
           ],
-          'circle-stroke-width': 1.3,
+          'circle-stroke-width': [
+            'case',
+            ['==', ['get', 'mark'], 'found'], 2.2,
+            ['==', ['get', 'mark'], 'candidate'], 2,
+            1.3,
+          ],
           'circle-stroke-color': [
-            'match',
-            ['get', 'kind'],
-            'pgd',
-            '#fef08a',
-            '#ffffff',
+            'case',
+            ['==', ['get', 'mark'], 'found'], '#dcfce7',
+            ['==', ['get', 'mark'], 'candidate'], '#fef9c3',
+            ['match', ['get', 'kind'], 'pgd', '#fef08a', '#ffffff'],
           ],
-          'circle-opacity': 0.92,
+          'circle-opacity': [
+            'case',
+            ['==', ['get', 'mark'], 'rejected'], 0.4,
+            0.94,
+          ],
         },
       });
 
@@ -814,6 +863,32 @@ export function SeekerMap() {
           'text-halo-color': '#ffffff',
           'text-halo-width': 1.5,
         },
+      });
+
+      const handleCenterClick = (e: maplibregl.MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat || feat.geometry.type !== 'Point') return;
+        const props = feat.properties ?? {};
+        const kind = (props.kind === 'pgd' ? 'pgd' : 'church') as CenterKind;
+        const coords = feat.geometry.coordinates as [number, number];
+        const markKey = props.markKey
+          ? String(props.markKey)
+          : `${kind}:${coords[0].toFixed(5)}:${coords[1].toFixed(5)}`;
+        setSelectedCenter({
+          key: markKey,
+          name: props.name ? String(props.name) : kind === 'pgd' ? 'PGD' : 'Cerkev',
+          kind,
+          elev: typeof props.elev === 'number' ? props.elev : Number(props.elev) || undefined,
+          coords,
+        });
+      };
+
+      map.on('click', 'centers-layer', handleCenterClick);
+      map.on('mouseenter', 'centers-layer', () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+      map.on('mouseleave', 'centers-layer', () => {
+        map.getCanvas().style.cursor = '';
       });
     });
 
@@ -1413,6 +1488,18 @@ export function SeekerMap() {
 
   const hasCenters = Boolean(churches || fireStations);
 
+  const setCenterMark = (key: string, status: CenterMarkStatus | null) => {
+    setCenterMarks((prev) => {
+      const next = { ...prev };
+      if (status === null) {
+        delete next[key];
+      } else {
+        next[key] = status;
+      }
+      return next;
+    });
+  };
+
   return (
     <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
       {/* Zgornji lebdeči HUD */}
@@ -1835,6 +1922,91 @@ export function SeekerMap() {
                 </button>
               </div>
             </>
+          )}
+
+          {selectedCenter && (
+            <div
+              style={{
+                background: 'rgba(15, 23, 42, 0.96)',
+                border: '1px solid rgba(148, 163, 184, 0.35)',
+                borderRadius: '12px',
+                padding: '10px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                boxShadow: '0 6px 18px rgba(0,0,0,0.4)',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    {selectedCenter.kind === 'pgd' ? '🚒 PGD' : '⛪ CERKEV'}
+                    {selectedCenter.elev ? ` · ${selectedCenter.elev} m` : ''}
+                  </div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#f8fafc' }}>
+                    {selectedCenter.name}
+                  </div>
+                </div>
+                <button
+                  onClick={() => setSelectedCenter(null)}
+                  className="btn"
+                  style={{
+                    padding: '4px 8px',
+                    borderRadius: '8px',
+                    fontSize: '0.75rem',
+                    background: 'rgba(255,255,255,0.08)',
+                    color: '#cbd5e1',
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                {[
+                  { id: 'found' as const, label: 'Najdena!', bg: '#16a34a' },
+                  { id: 'candidate' as const, label: 'Potencialen kandidat', bg: '#ca8a04' },
+                  { id: 'rejected' as const, label: 'Verjetno ni prava', bg: '#475569' },
+                ].map((opt) => {
+                  const active = centerMarks[selectedCenter.key] === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      onClick={() => setCenterMark(selectedCenter.key, opt.id)}
+                      className="btn"
+                      style={{
+                        flex: 1,
+                        padding: '7px 8px',
+                        borderRadius: '9px',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        whiteSpace: 'nowrap',
+                        background: active ? opt.bg : 'rgba(255,255,255,0.08)',
+                        color: '#fff',
+                        border: active ? '1px solid #fff' : '1px solid transparent',
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+                {centerMarks[selectedCenter.key] && (
+                  <button
+                    onClick={() => setCenterMark(selectedCenter.key, null)}
+                    className="btn"
+                    style={{
+                      padding: '7px 10px',
+                      borderRadius: '9px',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      background: 'rgba(239, 68, 68, 0.2)',
+                      color: '#fca5a5',
+                    }}
+                  >
+                    Počisti
+                  </button>
+                )}
+              </div>
+            </div>
           )}
 
           {thermToast && (
