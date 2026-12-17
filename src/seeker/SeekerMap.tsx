@@ -124,6 +124,14 @@ export function SeekerMap() {
   useEffect(() => {
     mcdDataRef.current = mcdData;
   }, [mcdData]);
+
+  const selectedPointRef = useRef<[number, number] | null>(null);
+  const regionsRef = useRef<RegionsCollection | null>(null);
+  const adminUnitsRef = useRef<AdminUnitsCollection | null>(null);
+  const municipalitiesRef = useRef<MunicipalitiesCollection | null>(null);
+  const cityZonesRef = useRef<CityZonesCollection | null>(null);
+  const highwayZonesRef = useRef<HighwayZones | null>(null);
+  const riverZonesRef = useRef<RiverZones | null>(null);
   const [selectedMcdZone, setSelectedMcdZone] = useState<{ zoneId: string; name: string } | null>(null);
   const toolRef = useRef(tool);
   useEffect(() => {
@@ -311,6 +319,21 @@ export function SeekerMap() {
         .finally(() => setLoadingElev(false));
     }
   }, [selectedPoint, municipalities, regions, adminUnits, cityZones, highwayZones, riverZones, elevGrid]);
+
+  useEffect(() => {
+    selectedPointRef.current = selectedPoint;
+    regionsRef.current = regions;
+    adminUnitsRef.current = adminUnits;
+    municipalitiesRef.current = municipalities;
+    cityZonesRef.current = cityZones;
+    highwayZonesRef.current = highwayZones;
+    riverZonesRef.current = riverZones;
+    const map = mapRef.current;
+    if (selectedPoint && map) {
+      const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+      if (hoverSrc) hoverSrc.setData({ type: 'FeatureCollection', features: [] });
+    }
+  }, [selectedPoint, regions, adminUnits, municipalities, cityZones, highwayZones, riverZones]);
 
   // Združi cerkve in PGD-je ter označi, katera središča ustrezajo vsem filtrom
   const { enrichedCenters, validChurchCount, validPgdCount } = (() => {
@@ -1029,15 +1052,6 @@ export function SeekerMap() {
         RIVER: '#06b6d4',
       };
 
-      const hoverLayers: Record<string, string[]> = {
-        REGION: ['regions-outline'],
-        ADMIN_UNIT: ['admin-units-outline'],
-        MUNICIPALITY: ['municipalities-outline'],
-        CITY_ZONE: ['city-zones-outline'],
-        HIGHWAY: ['highways-lines-layer'],
-        RIVER: ['rivers-lines-layer'],
-      };
-
       const clearHoverHighlight = () => {
         const src = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
         if (src) src.setData({ type: 'FeatureCollection', features: [] });
@@ -1055,40 +1069,54 @@ export function SeekerMap() {
           return;
         }
 
+        map.getCanvas().style.cursor = 'pointer';
+
+        // Ko je pin že postavljen, izklopi lebdeči predogled
+        if (selectedPointRef.current !== null) {
+          if (lastHoverKey !== '') {
+            lastHoverKey = '';
+            clearHoverHighlight();
+          }
+          return;
+        }
+
         const color = hoverColors[activeTool];
         const src = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
         if (!src) return;
 
-        // McDonald's uporablja Voronoi cono prek findMcDonaldsZone
-        if (activeTool === 'MCDONALDS') {
-          map.getCanvas().style.cursor = 'pointer';
-          if (!mcdDataRef.current) return;
-          const hit = findMcDonaldsZone([e.lngLat.lng, e.lngLat.lat], mcdDataRef.current);
-          const key = hit ? `MCD:${hit.zoneId}` : '';
-          if (key === lastHoverKey) return;
-          lastHoverKey = key;
-          if (!hit) {
-            clearHoverHighlight();
-            return;
+        const coords: [number, number] = [e.lngLat.lng, e.lngLat.lat];
+        let feat: any = null;
+        let key = '';
+
+        if (activeTool === 'MCDONALDS' && mcdDataRef.current) {
+          const hit = findMcDonaldsZone(coords, mcdDataRef.current);
+          if (hit) { feat = hit.feature; key = `MCD:${hit.zoneId}`; }
+        } else if (activeTool === 'REGION' && regionsRef.current) {
+          const hit = findRegionAtPoint(regionsRef.current, coords);
+          if (hit) { feat = hit; key = `REG:${String(hit.properties?.name ?? hit.properties?.SR_IME ?? '')}`; }
+        } else if (activeTool === 'ADMIN_UNIT' && adminUnitsRef.current) {
+          const hit = findAdminUnitAtPoint(adminUnitsRef.current, coords);
+          if (hit) { feat = hit; key = `AU:${String(hit.properties?.name ?? hit.properties?.UE_IME ?? '')}`; }
+        } else if (activeTool === 'MUNICIPALITY' && municipalitiesRef.current) {
+          const hit = findMunicipalityAtPoint(municipalitiesRef.current, coords);
+          if (hit) { feat = hit; key = `MUNI:${String(hit.properties?.name ?? hit.properties?.OB_IME ?? '')}`; }
+        } else if (activeTool === 'CITY_ZONE' && cityZonesRef.current) {
+          const hit = findCityZoneAtPoint(cityZonesRef.current, coords);
+          if (hit) { feat = hit; key = `CZ:${String(hit.properties?.name ?? hit.properties?.id ?? '')}`; }
+        } else if (activeTool === 'HIGHWAY' && highwayZonesRef.current) {
+          const ref = findNearestHighwayRef(highwayZonesRef.current, coords);
+          if (ref && highwayZonesRef.current.byRef[ref]) {
+            feat = highwayZonesRef.current.byRef[ref];
+            key = `HW:${ref}`;
           }
-          src.setData({
-            type: 'FeatureCollection',
-            features: [{
-              ...hit.feature,
-              properties: { ...hit.feature.properties, _hoverColor: color },
-            }],
-          });
-          return;
+        } else if (activeTool === 'RIVER' && riverZonesRef.current) {
+          const name = findNearestRiverName(riverZonesRef.current, coords);
+          if (name && (riverZonesRef.current as any).byName?.[name]) {
+            feat = (riverZonesRef.current as any).byName[name];
+            key = `RIV:${name}`;
+          }
         }
 
-        // Ostala ujemanja: pointer kurzor + poudarek elementa pod miško
-        map.getCanvas().style.cursor = 'pointer';
-        const layers = (hoverLayers[activeTool] || []).filter((id) => map.getLayer(id));
-        if (layers.length === 0) return;
-
-        const feats = map.queryRenderedFeatures(e.point, { layers });
-        const feat = feats[0];
-        const key = feat ? `${activeTool}:${String(feat.id ?? feat.properties?.name ?? feat.properties?.ref ?? '')}` : '';
         if (key === lastHoverKey) return;
         lastHoverKey = key;
 
@@ -1102,7 +1130,7 @@ export function SeekerMap() {
           features: [{
             type: 'Feature',
             geometry: feat.geometry,
-            properties: { ...feat.properties, _hoverColor: color },
+            properties: { ...(feat.properties || {}), _hoverColor: color },
           }],
         });
       });
@@ -1450,7 +1478,17 @@ export function SeekerMap() {
       if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', mcdVis);
     });
     const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
-    if (hoverSrc) hoverSrc.setData({ type: 'FeatureCollection', features: [] });
+    if (hoverSrc) {
+      if (tool === 'MCDONALDS' && selectedMcdZone && mcdData) {
+        const z = mcdData.zones.features.find((f) => String(f.properties?.zone_id ?? '') === selectedMcdZone.zoneId);
+        hoverSrc.setData({
+          type: 'FeatureCollection',
+          features: z ? [{ ...z, properties: { ...z.properties, _hoverColor: '#f59e0b' } }] : [],
+        });
+      } else {
+        hoverSrc.setData({ type: 'FeatureCollection', features: [] });
+      }
+    }
     map.getCanvas().style.cursor = '';
     const rvVis = tool === 'RIVER' ? 'visible' : 'none';
     const thVis = tool === 'THERMOMETER' ? 'visible' : 'none';
