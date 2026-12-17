@@ -628,8 +628,8 @@ export function SeekerMap() {
         source: 'therm-radius',
         layout: { visibility: 'none' },
         paint: {
-          'fill-color': '#f59e0b',
-          'fill-opacity': 0.14,
+          'fill-color': '#581c87',
+          'fill-opacity': 0.18,
         },
       });
       map.addLayer({
@@ -638,8 +638,8 @@ export function SeekerMap() {
         source: 'therm-radius',
         layout: { visibility: 'none' },
         paint: {
-          'line-color': '#fbbf24',
-          'line-width': 2.4,
+          'line-color': '#581c87',
+          'line-width': 2.8,
           'line-dasharray': [4, 3],
           'line-opacity': 0.95,
         },
@@ -655,8 +655,8 @@ export function SeekerMap() {
         filter: ['==', 'kind', 'ab'],
         layout: { visibility: 'none' },
         paint: {
-          'line-color': '#fb923c',
-          'line-width': 2.2,
+          'line-color': '#6b21a8',
+          'line-width': 2.6,
           'line-dasharray': [3, 3],
         },
       });
@@ -667,8 +667,8 @@ export function SeekerMap() {
         filter: ['==', 'kind', 'bisector'],
         layout: { visibility: 'none' },
         paint: {
-          'line-color': '#ef4444',
-          'line-width': 2.6,
+          'line-color': '#991b1b',
+          'line-width': 3.0,
         },
       });
       map.addSource('therm-points', {
@@ -682,7 +682,7 @@ export function SeekerMap() {
         layout: { visibility: 'none' },
         paint: {
           'circle-radius': 9,
-          'circle-color': ['match', ['get', 'label'], 'A', '#f59e0b', '#f97316'],
+          'circle-color': ['match', ['get', 'label'], 'A', '#581c87', '#991b1b'],
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': 2.5,
         },
@@ -695,11 +695,10 @@ export function SeekerMap() {
           visibility: 'none',
           'text-field': ['get', 'label'],
           'text-size': 11,
-          'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
           'text-allow-overlap': true,
         },
         paint: {
-          'text-color': '#111827',
+          'text-color': '#ffffff',
         },
       });
       map.addSource('selected-highway-zone', {
