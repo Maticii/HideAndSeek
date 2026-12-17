@@ -101,6 +101,6 @@ html, body, #root {
   filter: invert(1) hue-rotate(180deg);
 }
 .maplibregl-ctrl-top-right {
-  top: 126px !important;
+  top: 185px !important;
   right: 4px !important;
 }
