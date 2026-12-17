@@ -43,6 +43,12 @@ import {
   type CityZonesCollection,
 } from '../geo/cityZones';
 import {
+  applyRiverFilter,
+  findNearestRiverName,
+  loadRiverZones,
+  type RiverZones,
+} from '../geo/rivers';
+import {
   estimateElevationFromGrid,
   fetchElevationAtPoint,
   loadElevationGrid,
@@ -91,7 +97,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'ELEVATION'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'ELEVATION'>('RADAR');
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showCenters, setShowCenters] = useState<boolean>(true);
 
@@ -121,6 +127,8 @@ export function SeekerMap() {
   const [highwayZones, setHighwayZones] = useState<HighwayZones | null>(null);
   const [cityZones, setCityZones] = useState<CityZonesCollection | null>(null);
   const [selectedCityZone, setSelectedCityZone] = useState<CityZoneFeature | null>(null);
+  const [riverZones, setRiverZones] = useState<RiverZones | null>(null);
+  const [selectedRiverName, setSelectedRiverName] = useState<string | null>(null);
   const [selectedHighwayRef, setSelectedHighwayRef] = useState<string | null>(null);
 
   const [elevGrid, setElevGrid] = useState<ElevationGridData | null>(null);
@@ -189,6 +197,7 @@ export function SeekerMap() {
 
     loadAdminUnits().then(setAdminUnits).catch((err) => console.error('Napaka pri nalaganju UE:', err));
     loadCityZones().then(setCityZones).catch((err) => console.error('Napaka pri nalaganju mestnih občin:', err));
+    loadRiverZones().then(setRiverZones).catch((err) => console.error('Napaka pri nalaganju rek:', err));
     loadRegions()
       .then((data) => setRegions(data))
       .catch((err) => console.error('Regije niso naložene:', err));
@@ -233,6 +242,9 @@ export function SeekerMap() {
     }
     if (selectedPoint && cityZones) {
       setSelectedCityZone(findCityZoneAtPoint(cityZones, selectedPoint));
+    }
+    if (selectedPoint && riverZones) {
+      setSelectedRiverName(findNearestRiverName(riverZones, selectedPoint));
     } else {
       setSelectedHighwayRef(null);
     }
@@ -247,7 +259,7 @@ export function SeekerMap() {
         .catch(() => {})
         .finally(() => setLoadingElev(false));
     }
-  }, [selectedPoint, municipalities, regions, adminUnits, cityZones, highwayZones, elevGrid]);
+  }, [selectedPoint, municipalities, regions, adminUnits, cityZones, highwayZones, riverZones, elevGrid]);
 
   // Združi cerkve in PGD-je ter označi, katera središča ustrezajo vsem filtrom
   const { enrichedCenters, validChurchCount, validPgdCount } = (() => {
@@ -559,6 +571,45 @@ export function SeekerMap() {
           'line-width': 2.8,
         },
       });
+      map.addSource('selected-river-zone', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'selected-river-zone-fill',
+        type: 'fill',
+        source: 'selected-river-zone',
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-color': '#06b6d4',
+          'fill-opacity': 0.25,
+        },
+      });
+      map.addLayer({
+        id: 'selected-river-zone-outline',
+        type: 'line',
+        source: 'selected-river-zone',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#06b6d4',
+          'line-width': 2.5,
+        },
+      });
+      map.addSource('rivers-lines', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'rivers-lines-layer',
+        type: 'line',
+        source: 'rivers-lines',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#22d3ee',
+          'line-width': 2.2,
+          'line-opacity': 0.85,
+        },
+      });
       map.addSource('selected-highway-zone', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -753,11 +804,15 @@ export function SeekerMap() {
         const czSrc = map.getSource('city-zones-grid') as maplibregl.GeoJSONSource | undefined;
         czSrc?.setData(cityZones);
       }
+      if (riverZones) {
+        const rvSrc = map.getSource('rivers-lines') as maplibregl.GeoJSONSource | undefined;
+        rvSrc?.setData(riverZones.lines);
+      }
     };
 
     if (map.getSource('municipalities-grid')) updateGrids();
     else map.once('load', updateGrids);
-  }, [municipalities, regions, adminUnits, cityZones, highwayZones]);
+  }, [municipalities, regions, adminUnits, cityZones, highwayZones, riverZones]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -786,6 +841,14 @@ export function SeekerMap() {
     const source = map.getSource('selected-city-zone') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedCityZone ?? { type: 'FeatureCollection', features: [] });
   }, [selectedCityZone]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const source = map.getSource('selected-river-zone') as maplibregl.GeoJSONSource | undefined;
+    const zone = selectedRiverName && riverZones ? riverZones.byName[selectedRiverName] : null;
+    source?.setData(zone ?? { type: 'FeatureCollection', features: [] });
+  }, [selectedRiverName, riverZones]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -867,6 +930,7 @@ export function SeekerMap() {
     const auVis = tool === 'ADMIN_UNIT' ? 'visible' : 'none';
     const hwVis = tool === 'HIGHWAY' ? 'visible' : 'none';
     const czVis = tool === 'CITY_ZONE' ? 'visible' : 'none';
+    const rvVis = tool === 'RIVER' ? 'visible' : 'none';
 
     if (map.getLayer('municipalities-outline')) {
       map.setLayoutProperty('municipalities-outline', 'visibility', muniVis);
@@ -894,6 +958,11 @@ export function SeekerMap() {
       map.setLayoutProperty('city-zones-outline', 'visibility', czVis);
       map.setLayoutProperty('selected-city-zone-fill', 'visibility', czVis);
       map.setLayoutProperty('selected-city-zone-outline', 'visibility', czVis);
+    }
+    if (map.getLayer('rivers-lines-layer')) {
+      map.setLayoutProperty('rivers-lines-layer', 'visibility', rvVis);
+      map.setLayoutProperty('selected-river-zone-fill', 'visibility', rvVis);
+      map.setLayoutProperty('selected-river-zone-outline', 'visibility', rvVis);
     }
   }, [tool]);
 
@@ -975,6 +1044,17 @@ export function SeekerMap() {
       return;
     }
     const nextArea = applyCityZoneFilter(currentStep.area, selectedCityZone, isSame);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
+  };
+
+  const handleApplyRiver = (isSame: boolean) => {
+    if (!selectedRiverName || !riverZones || !currentStep) {
+      alert('Najprej tapni na zemljevid, da določiš najbližjo reko.');
+      return;
+    }
+    const zone = riverZones.byName[selectedRiverName];
+    if (!zone) return;
+    const nextArea = applyRiverFilter(currentStep.area, zone, isSame);
     setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
@@ -1064,6 +1144,9 @@ export function SeekerMap() {
       setTab('MAP');
     } else if (q.id === 'match_city_muni') {
       setTool('CITY_ZONE');
+      setTab('MAP');
+    } else if (q.id === 'match_river') {
+      setTool('RIVER');
       setTab('MAP');
     } else if (q.id === 'match_muni') {
       setTool('MUNICIPALITY');
@@ -1293,6 +1376,7 @@ export function SeekerMap() {
               { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
               { id: 'CITY_ZONE', label: 'MO', activeBg: '#ec4899', activeColor: '#fff' },
               { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
+              { id: 'RIVER', label: 'Reke', activeBg: '#06b6d4', activeColor: '#fff' },
               { id: 'ELEVATION', label: 'Višina', activeBg: '#06b6d4', activeColor: '#090d16' },
             ].map((item) => {
               const isActive = tool === item.id;
@@ -1604,6 +1688,54 @@ export function SeekerMap() {
                   }}
                 >
                   ✕ Druga mestna občina
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'RIVER' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '2px 4px' }}>
+                <div>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    NAJBLIŽJA REKA
+                  </div>
+                  <div style={{ fontSize: '1.02rem', fontWeight: 800, color: selectedRiverName ? '#22d3ee' : 'var(--text-secondary)' }}>
+                    {selectedRiverName ?? 'Tapni točko na zemljevidu'}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => handleApplyRiver(true)}
+                  disabled={!selectedRiverName}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    color: 'white',
+                    boxShadow: selectedRiverName ? '0 4px 14px rgba(16, 185, 129, 0.35)' : 'none',
+                  }}
+                >
+                  ✓ Ista reka
+                </button>
+                <button
+                  onClick={() => handleApplyRiver(false)}
+                  disabled={!selectedRiverName}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                    color: 'white',
+                    boxShadow: selectedRiverName ? '0 4px 14px rgba(239, 68, 68, 0.35)' : 'none',
+                  }}
+                >
+                  ✕ Druga reka
                 </button>
               </div>
             </>

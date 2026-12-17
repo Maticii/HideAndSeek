@@ -64,6 +64,7 @@ export const SEEKER_QUESTIONS: SeekerQuestion[] = [
   { id: 'match_postal', category: 'MATCHING', title: 'Prva števka poštne št.', detail: 'Ali ima tvoja pošta enako prvo števko (1–9) kot moja?', hiderDrawReward: 'Draw 3, Keep 1' },
   { id: 'match_station', category: 'MATCHING', title: 'Najbližja žel. postaja', detail: 'Ali nama je najbližja ista železniška postaja?', hiderDrawReward: 'Draw 3, Keep 1' },
   { id: 'match_city_muni', category: 'MATCHING', title: 'Najbližja mestna občina', detail: 'Ali nama je najbližja ista mestna občina (od 12)?', hiderDrawReward: 'Draw 3, Keep 1' },
+  { id: 'match_river', category: 'MATCHING', title: 'Najbližja reka', detail: 'Ali nama je najbližja ista večja slovenska reka?', hiderDrawReward: 'Draw 3, Keep 1' },
   { id: 'match_highway', category: 'MATCHING', title: 'Najbližja avtocesta', detail: 'Ali nama je najbližja ista avtocesta (A1, A2, A4, A5)?', hiderDrawReward: 'Draw 3, Keep 1' },
 
   // PRIMERJAVA (MEASURING)
