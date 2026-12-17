@@ -881,11 +881,11 @@ export function SeekerMap() {
         });
       };
 
-      map.on('click', 'centers-layer', handleCenterClick);
-      map.on('mouseenter', 'centers-layer', () => {
+      map.on('click', 'hideout-centers-circle', handleCenterClick);
+      map.on('mouseenter', 'hideout-centers-circle', () => {
         map.getCanvas().style.cursor = 'pointer';
       });
-      map.on('mouseleave', 'centers-layer', () => {
+      map.on('mouseleave', 'hideout-centers-circle', () => {
         map.getCanvas().style.cursor = '';
       });
     });
