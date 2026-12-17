@@ -13,9 +13,9 @@ let cachedMunicipalities: MunicipalitiesCollection | null = null;
 export async function loadMunicipalities(): Promise<MunicipalitiesCollection> {
   if (cachedMunicipalities) return cachedMunicipalities;
 
-  const response = await fetch('./data/municipalities.geojson?v=2');
+  const response = await fetch('./data/municipalities.geojson?v=3');
   if (!response.ok) {
-    throw new Error('Napaka pri nalaganju municipalities.geojson?v=2');
+    throw new Error('Napaka pri nalaganju municipalities.geojson?v=3');
   }
   const data = (await response.json()) as MunicipalitiesCollection;
   cachedMunicipalities = data;
