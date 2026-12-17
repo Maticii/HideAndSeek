@@ -1245,6 +1245,8 @@ export function SeekerMap() {
     }
     const nextArea = applyThermometerFilter(currentStep.area, thermPointA, thermPointB, isWarmer);
     setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
+    setThermPointA(null);
+    setThermPointB(null);
   };
 
   const handleApplyRadar = (isInside: boolean) => {

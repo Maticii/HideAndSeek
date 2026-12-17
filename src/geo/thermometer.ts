@@ -13,29 +13,23 @@ export function getThermometerDistanceKm(
 }
 
 /**
- * Ustvari črto (simetralo daljice AB) za izris na zemljevidu
+ * Ustvari črto (simetralo daljice AB) za izris na zemljevidu z geodetsko sredino in smerjo
  */
 export function buildBisectorLine(
   a: [number, number],
   b: [number, number],
-  halfLengthDeg = 5
+  halfLengthKm = 350
 ): Feature<LineString> | null {
-  const midLng = (a[0] + b[0]) / 2;
-  const midLat = (a[1] + b[1]) / 2;
+  const ptA = turf.point(a);
+  const ptB = turf.point(b);
+  if (turf.distance(ptA, ptB, { units: 'kilometers' }) < 1e-4) return null;
 
-  const cosLat = Math.cos((midLat * Math.PI) / 180);
-  const dx = (b[0] - a[0]) * cosLat;
-  const dy = b[1] - a[1];
-  const len = Math.hypot(dx, dy);
-  if (len < 1e-9) return null;
+  const mid = turf.midpoint(ptA, ptB);
+  const bearingAB = turf.bearing(ptA, ptB);
+  const p1 = turf.destination(mid, halfLengthKm, bearingAB + 90, { units: 'kilometers' });
+  const p2 = turf.destination(mid, halfLengthKm, bearingAB - 90, { units: 'kilometers' });
 
-  const px = -dy / len;
-  const py = dx / len;
-
-  const p1: [number, number] = [midLng + (px * halfLengthDeg) / cosLat, midLat + py * halfLengthDeg];
-  const p2: [number, number] = [midLng - (px * halfLengthDeg) / cosLat, midLat - py * halfLengthDeg];
-
-  return turf.lineString([p1, p2]);
+  return turf.lineString([p1.geometry.coordinates, p2.geometry.coordinates]);
 }
 
 /**
@@ -44,33 +38,29 @@ export function buildBisectorLine(
 function buildCloserHalfPlane(
   target: [number, number],
   other: [number, number],
-  extentDeg = 6
+  extentKm = 500
 ): Feature<Polygon> | null {
-  const midLng = (target[0] + other[0]) / 2;
-  const midLat = (target[1] + other[1]) / 2;
+  const ptTarget = turf.point(target);
+  const ptOther = turf.point(other);
+  if (turf.distance(ptTarget, ptOther, { units: 'kilometers' }) < 1e-4) return null;
 
-  const cosLat = Math.cos((midLat * Math.PI) / 180);
-  const dx = (target[0] - other[0]) * cosLat;
-  const dy = target[1] - other[1];
-  const len = Math.hypot(dx, dy);
-  if (len < 1e-9) return null;
+  const mid = turf.midpoint(ptOther, ptTarget);
+  const bearingToTarget = turf.bearing(ptOther, ptTarget);
 
-  const ux = dx / len;
-  const uy = dy / len;
-  const px = -uy;
-  const py = ux;
+  const side1 = turf.destination(mid, extentKm, bearingToTarget + 90, { units: 'kilometers' });
+  const side2 = turf.destination(mid, extentKm, bearingToTarget - 90, { units: 'kilometers' });
+  const far1 = turf.destination(side1, extentKm, bearingToTarget, { units: 'kilometers' });
+  const far2 = turf.destination(side2, extentKm, bearingToTarget, { units: 'kilometers' });
 
-  const toLngLat = (x: number, y: number): [number, number] => [
-    midLng + x / cosLat,
-    midLat + y,
+  const coords = [
+    side1.geometry.coordinates,
+    side2.geometry.coordinates,
+    far2.geometry.coordinates,
+    far1.geometry.coordinates,
+    side1.geometry.coordinates,
   ];
 
-  const c1 = toLngLat(px * extentDeg, py * extentDeg);
-  const c2 = toLngLat(-px * extentDeg, -py * extentDeg);
-  const c3 = toLngLat(-px * extentDeg + ux * extentDeg, -py * extentDeg + uy * extentDeg);
-  const c4 = toLngLat(px * extentDeg + ux * extentDeg, py * extentDeg + uy * extentDeg);
-
-  return turf.polygon([[c1, c2, c3, c4, c1]]);
+  return turf.polygon([coords]);
 }
 
 /**
