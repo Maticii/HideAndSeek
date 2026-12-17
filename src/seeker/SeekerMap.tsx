@@ -381,6 +381,12 @@ export function SeekerMap() {
       'top-right'
     );
 
+    const topRightCtrl = map.getContainer().querySelector('.maplibregl-ctrl-top-right') as HTMLElement | null;
+    if (topRightCtrl) {
+      topRightCtrl.style.top = '125px';
+      topRightCtrl.style.right = '6px';
+    }
+
     map.on('load', () => {
       map.addSource('playable-area', {
         type: 'geojson',
