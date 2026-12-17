@@ -35,6 +35,14 @@ import {
   type AdminUnitsCollection,
 } from '../geo/adminUnits';
 import {
+  applyCityZoneFilter,
+  findCityZoneAtPoint,
+  getCityZoneName,
+  loadCityZones,
+  type CityZoneFeature,
+  type CityZonesCollection,
+} from '../geo/cityZones';
+import {
   estimateElevationFromGrid,
   fetchElevationAtPoint,
   loadElevationGrid,
@@ -83,7 +91,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'HIGHWAY' | 'ELEVATION'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'ELEVATION'>('RADAR');
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showCenters, setShowCenters] = useState<boolean>(true);
 
@@ -111,6 +119,8 @@ export function SeekerMap() {
   const [selectedAdminUnit, setSelectedAdminUnit] = useState<AdminUnitFeature | null>(null);
 
   const [highwayZones, setHighwayZones] = useState<HighwayZones | null>(null);
+  const [cityZones, setCityZones] = useState<CityZonesCollection | null>(null);
+  const [selectedCityZone, setSelectedCityZone] = useState<CityZoneFeature | null>(null);
   const [selectedHighwayRef, setSelectedHighwayRef] = useState<string | null>(null);
 
   const [elevGrid, setElevGrid] = useState<ElevationGridData | null>(null);
@@ -178,6 +188,7 @@ export function SeekerMap() {
       .catch((err) => console.error('Občine niso naložene:', err));
 
     loadAdminUnits().then(setAdminUnits).catch((err) => console.error('Napaka pri nalaganju UE:', err));
+    loadCityZones().then(setCityZones).catch((err) => console.error('Napaka pri nalaganju mestnih občin:', err));
     loadRegions()
       .then((data) => setRegions(data))
       .catch((err) => console.error('Regije niso naložene:', err));
@@ -219,6 +230,9 @@ export function SeekerMap() {
 
     if (selectedPoint && highwayZones) {
       setSelectedHighwayRef(findNearestHighwayRef(highwayZones, selectedPoint));
+    }
+    if (selectedPoint && cityZones) {
+      setSelectedCityZone(findCityZoneAtPoint(cityZones, selectedPoint));
     } else {
       setSelectedHighwayRef(null);
     }
@@ -233,7 +247,7 @@ export function SeekerMap() {
         .catch(() => {})
         .finally(() => setLoadingElev(false));
     }
-  }, [selectedPoint, municipalities, regions, adminUnits, highwayZones, elevGrid]);
+  }, [selectedPoint, municipalities, regions, adminUnits, cityZones, highwayZones, elevGrid]);
 
   // Združi cerkve in PGD-je ter označi, katera središča ustrezajo vsem filtrom
   const { enrichedCenters, validChurchCount, validPgdCount } = (() => {
@@ -506,6 +520,45 @@ export function SeekerMap() {
       });
 
       // Avtoceste in hitre ceste
+      map.addSource('city-zones-grid', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'city-zones-outline',
+        type: 'line',
+        source: 'city-zones-grid',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#f472b6',
+          'line-width': 1.4,
+          'line-opacity': 0.75,
+        },
+      });
+      map.addSource('selected-city-zone', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'selected-city-zone-fill',
+        type: 'fill',
+        source: 'selected-city-zone',
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-color': '#ec4899',
+          'fill-opacity': 0.25,
+        },
+      });
+      map.addLayer({
+        id: 'selected-city-zone-outline',
+        type: 'line',
+        source: 'selected-city-zone',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#ec4899',
+          'line-width': 2.8,
+        },
+      });
       map.addSource('selected-highway-zone', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -696,11 +749,15 @@ export function SeekerMap() {
         const hwSrc = map.getSource('highways-lines') as maplibregl.GeoJSONSource | undefined;
         hwSrc?.setData(highwayZones.lines);
       }
+      if (cityZones) {
+        const czSrc = map.getSource('city-zones-grid') as maplibregl.GeoJSONSource | undefined;
+        czSrc?.setData(cityZones);
+      }
     };
 
     if (map.getSource('municipalities-grid')) updateGrids();
     else map.once('load', updateGrids);
-  }, [municipalities, regions, adminUnits, highwayZones]);
+  }, [municipalities, regions, adminUnits, cityZones, highwayZones]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -722,6 +779,13 @@ export function SeekerMap() {
     const source = map.getSource('selected-admin-unit') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedAdminUnit ?? { type: 'FeatureCollection', features: [] });
   }, [selectedAdminUnit]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const source = map.getSource('selected-city-zone') as maplibregl.GeoJSONSource | undefined;
+    source?.setData(selectedCityZone ?? { type: 'FeatureCollection', features: [] });
+  }, [selectedCityZone]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -802,6 +866,7 @@ export function SeekerMap() {
     const regVis = tool === 'REGION' ? 'visible' : 'none';
     const auVis = tool === 'ADMIN_UNIT' ? 'visible' : 'none';
     const hwVis = tool === 'HIGHWAY' ? 'visible' : 'none';
+    const czVis = tool === 'CITY_ZONE' ? 'visible' : 'none';
 
     if (map.getLayer('municipalities-outline')) {
       map.setLayoutProperty('municipalities-outline', 'visibility', muniVis);
@@ -824,6 +889,11 @@ export function SeekerMap() {
       map.setLayoutProperty('highways-lines-layer', 'visibility', hwVis);
       map.setLayoutProperty('selected-highway-zone-fill', 'visibility', hwVis);
       map.setLayoutProperty('selected-highway-zone-outline', 'visibility', hwVis);
+    }
+    if (map.getLayer('city-zones-outline')) {
+      map.setLayoutProperty('city-zones-outline', 'visibility', czVis);
+      map.setLayoutProperty('selected-city-zone-fill', 'visibility', czVis);
+      map.setLayoutProperty('selected-city-zone-outline', 'visibility', czVis);
     }
   }, [tool]);
 
@@ -896,6 +966,15 @@ export function SeekerMap() {
       return;
     }
     const nextArea = applyAdminUnitFilter(currentStep.area, selectedAdminUnit, isSame);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
+  };
+
+  const handleApplyCityZone = (isSame: boolean) => {
+    if (!selectedCityZone || !currentStep) {
+      alert('Najprej tapni na zemljevid, da določiš najbližjo mestno občino.');
+      return;
+    }
+    const nextArea = applyCityZoneFilter(currentStep.area, selectedCityZone, isSame);
     setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
@@ -982,6 +1061,9 @@ export function SeekerMap() {
       setTab('MAP');
     } else if (q.id === 'match_admin_unit') {
       setTool('ADMIN_UNIT');
+      setTab('MAP');
+    } else if (q.id === 'match_city_muni') {
+      setTool('CITY_ZONE');
       setTab('MAP');
     } else if (q.id === 'match_muni') {
       setTool('MUNICIPALITY');
@@ -1209,6 +1291,7 @@ export function SeekerMap() {
               { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
               { id: 'ADMIN_UNIT', label: 'UE', activeBg: '#f97316', activeColor: '#fff' },
               { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
+              { id: 'CITY_ZONE', label: 'MO', activeBg: '#ec4899', activeColor: '#fff' },
               { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
               { id: 'ELEVATION', label: 'Višina', activeBg: '#06b6d4', activeColor: '#090d16' },
             ].map((item) => {
@@ -1473,6 +1556,54 @@ export function SeekerMap() {
                   }}
                 >
                   ✕ Druga občina
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'CITY_ZONE' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '2px 4px' }}>
+                <div>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    NAJBLIŽJA MESTNA OBČINA
+                  </div>
+                  <div style={{ fontSize: '1.02rem', fontWeight: 800, color: selectedCityZone ? '#f472b6' : 'var(--text-secondary)' }}>
+                    {selectedCityZone ? getCityZoneName(selectedCityZone) : 'Tapni točko na zemljevidu'}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => handleApplyCityZone(true)}
+                  disabled={!selectedCityZone}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    color: 'white',
+                    boxShadow: selectedCityZone ? '0 4px 14px rgba(16, 185, 129, 0.35)' : 'none',
+                  }}
+                >
+                  ✓ Ista mestna občina
+                </button>
+                <button
+                  onClick={() => handleApplyCityZone(false)}
+                  disabled={!selectedCityZone}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                    color: 'white',
+                    boxShadow: selectedCityZone ? '0 4px 14px rgba(239, 68, 68, 0.35)' : 'none',
+                  }}
+                >
+                  ✕ Druga mestna občina
                 </button>
               </div>
             </>
