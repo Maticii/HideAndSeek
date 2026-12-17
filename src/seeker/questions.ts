@@ -48,6 +48,13 @@ export const SEEKER_QUESTIONS: SeekerQuestion[] = [
     hiderDrawReward: 'Draw 3, Keep 1',
   },
   {
+    id: 'match_admin_unit',
+    category: 'MATCHING',
+    title: 'Upravna enota',
+    detail: 'Ali je tvoja upravna enota ista kot moja?',
+    hiderDrawReward: 'Draw 3, Keep 1',
+  },
+  {
     id: 'match_muni',
     category: 'MATCHING',
     title: 'Občina',

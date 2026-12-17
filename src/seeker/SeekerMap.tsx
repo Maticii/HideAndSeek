@@ -27,6 +27,14 @@ import {
   type RegionsCollection,
 } from '../geo/regions';
 import {
+  applyAdminUnitFilter,
+  findAdminUnitAtPoint,
+  getAdminUnitName,
+  loadAdminUnits,
+  type AdminUnitFeature,
+  type AdminUnitsCollection,
+} from '../geo/adminUnits';
+import {
   estimateElevationFromGrid,
   fetchElevationAtPoint,
   loadElevationGrid,
@@ -75,7 +83,7 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'MUNICIPALITY' | 'HIGHWAY' | 'ELEVATION'>('RADAR');
+  const [tool, setTool] = useState<'RADAR' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'HIGHWAY' | 'ELEVATION'>('RADAR');
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showCenters, setShowCenters] = useState<boolean>(true);
 
@@ -99,6 +107,8 @@ export function SeekerMap() {
 
   const [regions, setRegions] = useState<RegionsCollection | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<RegionFeature | null>(null);
+  const [adminUnits, setAdminUnits] = useState<AdminUnitsCollection | null>(null);
+  const [selectedAdminUnit, setSelectedAdminUnit] = useState<AdminUnitFeature | null>(null);
 
   const [highwayZones, setHighwayZones] = useState<HighwayZones | null>(null);
   const [selectedHighwayRef, setSelectedHighwayRef] = useState<string | null>(null);
@@ -167,6 +177,7 @@ export function SeekerMap() {
       .then((data) => setMunicipalities(data))
       .catch((err) => console.error('Občine niso naložene:', err));
 
+    loadAdminUnits().then(setAdminUnits).catch((err) => console.error('Napaka pri nalaganju UE:', err));
     loadRegions()
       .then((data) => setRegions(data))
       .catch((err) => console.error('Regije niso naložene:', err));
@@ -199,6 +210,9 @@ export function SeekerMap() {
 
     if (selectedPoint && regions) {
       setSelectedRegion(findRegionAtPoint(regions, selectedPoint));
+    }
+    if (selectedPoint && adminUnits) {
+      setSelectedAdminUnit(findAdminUnitAtPoint(adminUnits, selectedPoint));
     } else {
       setSelectedRegion(null);
     }
@@ -219,7 +233,7 @@ export function SeekerMap() {
         .catch(() => {})
         .finally(() => setLoadingElev(false));
     }
-  }, [selectedPoint, municipalities, regions, highwayZones, elevGrid]);
+  }, [selectedPoint, municipalities, regions, adminUnits, highwayZones, elevGrid]);
 
   // Združi cerkve in PGD-je ter označi, katera središča ustrezajo vsem filtrom
   const { enrichedCenters, validChurchCount, validPgdCount } = (() => {
@@ -380,6 +394,45 @@ export function SeekerMap() {
         },
       });
 
+      map.addSource('admin-units-grid', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'admin-units-outline',
+        type: 'line',
+        source: 'admin-units-grid',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#38bdf8',
+          'line-width': 1.2,
+          'line-opacity': 0.55,
+        },
+      });
+      map.addSource('selected-admin-unit', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'selected-admin-unit-fill',
+        type: 'fill',
+        source: 'selected-admin-unit',
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-color': '#0ea5e9',
+          'fill-opacity': 0.25,
+        },
+      });
+      map.addLayer({
+        id: 'selected-admin-unit-outline',
+        type: 'line',
+        source: 'selected-admin-unit',
+        layout: { visibility: 'none' },
+        paint: {
+          'line-color': '#38bdf8',
+          'line-width': 2.5,
+        },
+      });
       map.addSource('selected-region', {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -635,6 +688,10 @@ export function SeekerMap() {
         const regSrc = map.getSource('regions-grid') as maplibregl.GeoJSONSource | undefined;
         regSrc?.setData(regions);
       }
+      if (adminUnits) {
+        const auSrc = map.getSource('admin-units-grid') as maplibregl.GeoJSONSource | undefined;
+        auSrc?.setData(adminUnits);
+      }
       if (highwayZones) {
         const hwSrc = map.getSource('highways-lines') as maplibregl.GeoJSONSource | undefined;
         hwSrc?.setData(highwayZones.lines);
@@ -643,7 +700,7 @@ export function SeekerMap() {
 
     if (map.getSource('municipalities-grid')) updateGrids();
     else map.once('load', updateGrids);
-  }, [municipalities, regions, highwayZones]);
+  }, [municipalities, regions, adminUnits, highwayZones]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -658,6 +715,13 @@ export function SeekerMap() {
     const source = map.getSource('selected-region') as maplibregl.GeoJSONSource | undefined;
     source?.setData(selectedRegion ?? { type: 'FeatureCollection', features: [] });
   }, [selectedRegion]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const source = map.getSource('selected-admin-unit') as maplibregl.GeoJSONSource | undefined;
+    source?.setData(selectedAdminUnit ?? { type: 'FeatureCollection', features: [] });
+  }, [selectedAdminUnit]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -736,6 +800,7 @@ export function SeekerMap() {
 
     const muniVis = tool === 'MUNICIPALITY' ? 'visible' : 'none';
     const regVis = tool === 'REGION' ? 'visible' : 'none';
+    const auVis = tool === 'ADMIN_UNIT' ? 'visible' : 'none';
     const hwVis = tool === 'HIGHWAY' ? 'visible' : 'none';
 
     if (map.getLayer('municipalities-outline')) {
@@ -748,6 +813,11 @@ export function SeekerMap() {
       map.setLayoutProperty('regions-outline', 'visibility', regVis);
       map.setLayoutProperty('selected-region-fill', 'visibility', regVis);
       map.setLayoutProperty('selected-region-outline', 'visibility', regVis);
+    }
+    if (map.getLayer('admin-units-outline')) {
+      map.setLayoutProperty('admin-units-outline', 'visibility', auVis);
+      map.setLayoutProperty('selected-admin-unit-fill', 'visibility', auVis);
+      map.setLayoutProperty('selected-admin-unit-outline', 'visibility', auVis);
     }
 
     if (map.getLayer('highways-lines-layer')) {
@@ -817,6 +887,15 @@ export function SeekerMap() {
       return;
     }
     const nextArea = applyRegionFilter(currentStep.area, selectedRegion, isSame);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
+  };
+
+  const handleApplyAdminUnit = (isSame: boolean) => {
+    if (!selectedAdminUnit || !currentStep) {
+      alert('Najprej tapni na želeno upravno enoto na zemljevidu.');
+      return;
+    }
+    const nextArea = applyAdminUnitFilter(currentStep.area, selectedAdminUnit, isSame);
     setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
@@ -900,6 +979,9 @@ export function SeekerMap() {
       setTab('MAP');
     } else if (q.id === 'match_region') {
       setTool('REGION');
+      setTab('MAP');
+    } else if (q.id === 'match_admin_unit') {
+      setTool('ADMIN_UNIT');
       setTab('MAP');
     } else if (q.id === 'match_muni') {
       setTool('MUNICIPALITY');
@@ -1125,6 +1207,7 @@ export function SeekerMap() {
             {[
               { id: 'RADAR', label: 'Radar', activeBg: 'var(--accent-seeker)', activeColor: '#fff' },
               { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
+              { id: 'ADMIN_UNIT', label: 'UE', activeBg: '#0ea5e9', activeColor: '#fff' },
               { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
               { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
               { id: 'ELEVATION', label: 'Višina', activeBg: '#06b6d4', activeColor: '#090d16' },
@@ -1294,6 +1377,54 @@ export function SeekerMap() {
                   }}
                 >
                   ✕ Druga regija
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'ADMIN_UNIT' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '2px 4px' }}>
+                <div>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    IZBRANA UPRAVNA ENOTA
+                  </div>
+                  <div style={{ fontSize: '1.02rem', fontWeight: 800, color: selectedAdminUnit ? '#38bdf8' : 'var(--text-secondary)' }}>
+                    {selectedAdminUnit ? getAdminUnitName(selectedAdminUnit) : 'Tapni upravno enoto na zemljevidu'}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => handleApplyAdminUnit(true)}
+                  disabled={!selectedAdminUnit}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    color: 'white',
+                    boxShadow: selectedAdminUnit ? '0 4px 14px rgba(16, 185, 129, 0.35)' : 'none',
+                  }}
+                >
+                  ✓ Ista upravna enota
+                </button>
+                <button
+                  onClick={() => handleApplyAdminUnit(false)}
+                  disabled={!selectedAdminUnit}
+                  className="btn"
+                  style={{
+                    flex: 1,
+                    padding: '11px',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                    color: 'white',
+                    boxShadow: selectedAdminUnit ? '0 4px 14px rgba(239, 68, 68, 0.35)' : 'none',
+                  }}
+                >
+                  ✕ Druga upravna enota
                 </button>
               </div>
             </>
