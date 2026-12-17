@@ -829,6 +829,30 @@ export function SeekerMap() {
         },
       });
 
+      map.addSource('hover-zone-highlight', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'hover-zone-fill',
+        type: 'fill',
+        source: 'hover-zone-highlight',
+        paint: {
+          'fill-color': ['coalesce', ['get', '_hoverColor'], '#f59e0b'],
+          'fill-opacity': 0.24,
+        },
+      });
+      map.addLayer({
+        id: 'hover-zone-outline',
+        type: 'line',
+        source: 'hover-zone-highlight',
+        paint: {
+          'line-color': ['coalesce', ['get', '_hoverColor'], '#f59e0b'],
+          'line-width': 2.5,
+          'line-opacity': 0.9,
+        },
+      });
+
       loadMcDonaldsData().then((data) => {
         setMcdData(data);
         (map.getSource('mcdonalds-zones') as maplibregl.GeoJSONSource | undefined)?.setData(data.zones);
@@ -993,6 +1017,100 @@ export function SeekerMap() {
       map.on('mouseleave', 'mcdonalds-points-circle', () => {
         map.getCanvas().style.cursor = '';
         hoverPopup.remove();
+      });
+
+      const hoverColors: Record<string, string> = {
+        REGION: '#a855f7',
+        ADMIN_UNIT: '#f97316',
+        MUNICIPALITY: '#f59e0b',
+        CITY_ZONE: '#ec4899',
+        HIGHWAY: '#0ea5e9',
+        MCDONALDS: '#f59e0b',
+        RIVER: '#06b6d4',
+      };
+
+      const hoverLayers: Record<string, string[]> = {
+        REGION: ['regions-outline'],
+        ADMIN_UNIT: ['admin-units-outline'],
+        MUNICIPALITY: ['municipalities-outline'],
+        CITY_ZONE: ['city-zones-outline'],
+        HIGHWAY: ['highways-lines-layer'],
+        RIVER: ['rivers-lines-layer'],
+      };
+
+      const clearHoverHighlight = () => {
+        const src = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+        if (src) src.setData({ type: 'FeatureCollection', features: [] });
+      };
+
+      let lastHoverKey = '';
+      map.on('mousemove', (e) => {
+        const activeTool = toolRef.current;
+        if (!activeTool || !hoverColors[activeTool]) {
+          if (lastHoverKey !== '') {
+            lastHoverKey = '';
+            clearHoverHighlight();
+            map.getCanvas().style.cursor = '';
+          }
+          return;
+        }
+
+        const color = hoverColors[activeTool];
+        const src = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+        if (!src) return;
+
+        // McDonald's uporablja Voronoi cono prek findMcDonaldsZone
+        if (activeTool === 'MCDONALDS') {
+          map.getCanvas().style.cursor = 'pointer';
+          if (!mcdDataRef.current) return;
+          const hit = findMcDonaldsZone([e.lngLat.lng, e.lngLat.lat], mcdDataRef.current);
+          const key = hit ? `MCD:${hit.zoneId}` : '';
+          if (key === lastHoverKey) return;
+          lastHoverKey = key;
+          if (!hit) {
+            clearHoverHighlight();
+            return;
+          }
+          src.setData({
+            type: 'FeatureCollection',
+            features: [{
+              ...hit.feature,
+              properties: { ...hit.feature.properties, _hoverColor: color },
+            }],
+          });
+          return;
+        }
+
+        // Ostala ujemanja: pointer kurzor + poudarek elementa pod miško
+        map.getCanvas().style.cursor = 'pointer';
+        const layers = (hoverLayers[activeTool] || []).filter((id) => map.getLayer(id));
+        if (layers.length === 0) return;
+
+        const feats = map.queryRenderedFeatures(e.point, { layers });
+        const feat = feats[0];
+        const key = feat ? `${activeTool}:${String(feat.id ?? feat.properties?.name ?? feat.properties?.ref ?? '')}` : '';
+        if (key === lastHoverKey) return;
+        lastHoverKey = key;
+
+        if (!feat) {
+          clearHoverHighlight();
+          return;
+        }
+
+        src.setData({
+          type: 'FeatureCollection',
+          features: [{
+            type: 'Feature',
+            geometry: feat.geometry,
+            properties: { ...feat.properties, _hoverColor: color },
+          }],
+        });
+      });
+
+      map.on('mouseout', () => {
+        lastHoverKey = '';
+        clearHoverHighlight();
+        map.getCanvas().style.cursor = '';
       });
     });
 
@@ -1331,6 +1449,9 @@ export function SeekerMap() {
     ['mcdonalds-zones-fill', 'mcdonalds-zones-line', 'mcdonalds-points-circle'].forEach((id) => {
       if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', mcdVis);
     });
+    const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+    if (hoverSrc) hoverSrc.setData({ type: 'FeatureCollection', features: [] });
+    map.getCanvas().style.cursor = '';
     const rvVis = tool === 'RIVER' ? 'visible' : 'none';
     const thVis = tool === 'THERMOMETER' ? 'visible' : 'none';
 
