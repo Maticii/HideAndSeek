@@ -1018,7 +1018,10 @@ export function SeekerMap() {
         });
       };
 
-      map.on('click', 'hideout-centers-circle', handleCenterClick);
+      map.on('click', 'hideout-centers-circle', (e) => {
+        if (toolRef.current !== null) return;
+        handleCenterClick(e);
+      });
       const hoverPopup = new maplibregl.Popup({
         closeButton: false,
         closeOnClick: false,
