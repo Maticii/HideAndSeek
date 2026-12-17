@@ -796,14 +796,12 @@ export function SeekerMap() {
         filter: ['==', ['coalesce', ['get', 'valid'], true], true],
         paint: {
           'circle-radius': [
-            'case',
-            ['==', ['get', 'mark'], 'found'],
-            ['interpolate', ['linear'], ['zoom'], 7, 5, 11, 8, 14, 10.5],
-            ['==', ['get', 'mark'], 'candidate'],
-            ['interpolate', ['linear'], ['zoom'], 7, 4, 11, 6.8, 14, 9.2],
-            ['==', ['get', 'mark'], 'rejected'],
-            ['interpolate', ['linear'], ['zoom'], 7, 2, 11, 4, 14, 5.5],
-            ['interpolate', ['linear'], ['zoom'], 7, 2.5, 11, 5.2, 14, 7.8],
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            7, ['case', ['==', ['get', 'mark'], 'found'], 5, ['==', ['get', 'mark'], 'candidate'], 4, ['==', ['get', 'mark'], 'rejected'], 2, 2.5],
+            11, ['case', ['==', ['get', 'mark'], 'found'], 8, ['==', ['get', 'mark'], 'candidate'], 6.8, ['==', ['get', 'mark'], 'rejected'], 4, 5.2],
+            14, ['case', ['==', ['get', 'mark'], 'found'], 10.5, ['==', ['get', 'mark'], 'candidate'], 9.2, ['==', ['get', 'mark'], 'rejected'], 5.5, 7.8],
           ],
           'circle-color': [
             'case',
