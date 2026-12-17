@@ -629,7 +629,7 @@ export function SeekerMap() {
         layout: { visibility: 'none' },
         paint: {
           'fill-color': '#f59e0b',
-          'fill-opacity': 0.08,
+          'fill-opacity': 0.14,
         },
       });
       map.addLayer({
@@ -639,9 +639,9 @@ export function SeekerMap() {
         layout: { visibility: 'none' },
         paint: {
           'line-color': '#fbbf24',
-          'line-width': 1.8,
-          'line-dasharray': [4, 4],
-          'line-opacity': 0.8,
+          'line-width': 2.4,
+          'line-dasharray': [4, 3],
+          'line-opacity': 0.95,
         },
       });
       map.addSource('therm-lines', {
@@ -669,6 +669,37 @@ export function SeekerMap() {
         paint: {
           'line-color': '#ef4444',
           'line-width': 2.6,
+        },
+      });
+      map.addSource('therm-points', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'therm-points-circle',
+        type: 'circle',
+        source: 'therm-points',
+        layout: { visibility: 'none' },
+        paint: {
+          'circle-radius': 9,
+          'circle-color': ['match', ['get', 'label'], 'A', '#f59e0b', '#f97316'],
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-width': 2.5,
+        },
+      });
+      map.addLayer({
+        id: 'therm-points-label',
+        type: 'symbol',
+        source: 'therm-points',
+        layout: {
+          visibility: 'none',
+          'text-field': ['get', 'label'],
+          'text-size': 11,
+          'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
+          'text-allow-overlap': true,
+        },
+        paint: {
+          'text-color': '#111827',
         },
       });
       map.addSource('selected-highway-zone', {
@@ -915,32 +946,60 @@ export function SeekerMap() {
     const map = mapRef.current;
     if (!map) return;
 
-    const radSrc = map.getSource('therm-radius') as maplibregl.GeoJSONSource | undefined;
-    if (radSrc) {
-      if (thermPointA) {
-        radSrc.setData(turf.circle(thermPointA, thermMinKm, { units: 'kilometers', steps: 64 }));
-      } else {
-        radSrc.setData({ type: 'FeatureCollection', features: [] });
-      }
-    }
-
-    const lineSrc = map.getSource('therm-lines') as maplibregl.GeoJSONSource | undefined;
-    if (lineSrc) {
-      const features: GeoJSON.Feature[] = [];
-      if (thermPointA && thermPointB) {
-        features.push({
-          type: 'Feature',
-          properties: { kind: 'ab' },
-          geometry: { type: 'LineString', coordinates: [thermPointA, thermPointB] },
-        });
-        const bisector = buildBisectorLine(thermPointA, thermPointB);
-        if (bisector) {
-          features.push({ ...bisector, properties: { kind: 'bisector' } });
+    const updateThermLayers = () => {
+      const radSrc = map.getSource('therm-radius') as maplibregl.GeoJSONSource | undefined;
+      if (radSrc) {
+        if (thermPointA) {
+          radSrc.setData(turf.circle(thermPointA, thermMinKm, { units: 'kilometers', steps: 64 }));
+        } else {
+          radSrc.setData({ type: 'FeatureCollection', features: [] });
         }
       }
-      lineSrc.setData({ type: 'FeatureCollection', features });
+
+      const ptSrc = map.getSource('therm-points') as maplibregl.GeoJSONSource | undefined;
+      if (ptSrc) {
+        const ptFeatures: GeoJSON.Feature[] = [];
+        if (thermPointA) {
+          ptFeatures.push({
+            type: 'Feature',
+            properties: { label: 'A' },
+            geometry: { type: 'Point', coordinates: thermPointA },
+          });
+        }
+        if (thermPointB) {
+          ptFeatures.push({
+            type: 'Feature',
+            properties: { label: 'B' },
+            geometry: { type: 'Point', coordinates: thermPointB },
+          });
+        }
+        ptSrc.setData({ type: 'FeatureCollection', features: ptFeatures });
+      }
+
+      const lineSrc = map.getSource('therm-lines') as maplibregl.GeoJSONSource | undefined;
+      if (lineSrc) {
+        const features: GeoJSON.Feature[] = [];
+        if (thermPointA && thermPointB) {
+          features.push({
+            type: 'Feature',
+            properties: { kind: 'ab' },
+            geometry: { type: 'LineString', coordinates: [thermPointA, thermPointB] },
+          });
+          const bisector = buildBisectorLine(thermPointA, thermPointB);
+          if (bisector) {
+            features.push({ ...bisector, properties: { kind: 'bisector' } });
+          }
+        }
+        lineSrc.setData({ type: 'FeatureCollection', features });
+      }
+    };
+
+    if (map.isStyleLoaded()) {
+      updateThermLayers();
+    } else {
+      map.once('load', updateThermLayers);
     }
-  }, [thermPointA, thermPointB, thermMinKm]);
+  }, [thermPointA, thermPointB, thermMinKm, tool]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -1062,6 +1121,10 @@ export function SeekerMap() {
       map.setLayoutProperty('therm-radius-outline', 'visibility', thVis);
       map.setLayoutProperty('therm-ab-line', 'visibility', thVis);
       map.setLayoutProperty('therm-bisector-line', 'visibility', thVis);
+    }
+    if (map.getLayer('therm-points-circle')) {
+      map.setLayoutProperty('therm-points-circle', 'visibility', thVis);
+      map.setLayoutProperty('therm-points-label', 'visibility', thVis);
     }
   }, [tool]);
 
