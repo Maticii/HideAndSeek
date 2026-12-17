@@ -174,7 +174,7 @@ export function HiderDeck() {
 
   useEffect(() => {
     Promise.all([
-      fetch('./data/churches.geojson?v=4').then((r) => r.json()).catch(() => ({ features: [] })),
+      fetch('./data/churches.geojson?v=5').then((r) => r.json()).catch(() => ({ features: [] })),
       fetch('./data/fire_stations.geojson?v=4').then((r) => r.json()).catch(() => ({ features: [] })),
     ]).then(([churchesData, pgdData]) => {
       const parsed: HideoutCenter[] = [];
