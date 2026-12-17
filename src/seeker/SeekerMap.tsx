@@ -1509,6 +1509,19 @@ export function SeekerMap() {
     setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
   };
 
+  const handleApplyMcDonalds = (isSame: boolean) => {
+    if (!selectedMcdZone || !mcdData || !currentStep) {
+      alert("Najprej tapni na zemljevid, da določiš najbližji McDonald's.");
+      return;
+    }
+    const zone = mcdData.zones.features.find(
+      (f) => String(f.properties?.zone_id ?? '') === selectedMcdZone.zoneId
+    );
+    if (!zone) return;
+    const nextArea = applyHighwayFilter(currentStep.area, zone, isSame);
+    setHistory((prev) => [...prev, { ...currentStep, area: nextArea }]);
+  };
+
   const handleApplyElevation = (isHigher: boolean) => {
     if (!currentStep) return;
     const nextMin = isHigher
@@ -2520,14 +2533,7 @@ export function SeekerMap() {
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button
-                  onClick={() => {
-                    if (!selectedMcdZone || !mcdData) return;
-                    const feat = mcdData.zones.features.find((f) => String(f.properties?.zone_id ?? '') === selectedMcdZone.zoneId);
-                    if (feat) {
-                      setThermToast(`DA — isti Mek: ${selectedMcdZone.name}`);
-                      setTimeout(() => setThermToast(null), 2600);
-                    }
-                  }}
+                  onClick={() => handleApplyMcDonalds(true)}
                   disabled={!selectedMcdZone}
                   className="btn"
                   style={{ flex: 1, padding: '11px', borderRadius: '12px', background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white' }}
@@ -2535,11 +2541,7 @@ export function SeekerMap() {
                   DA (isti Mek)
                 </button>
                 <button
-                  onClick={() => {
-                    if (!selectedMcdZone) return;
-                    setThermToast(`NE — ni ${selectedMcdZone.name}`);
-                    setTimeout(() => setThermToast(null), 2600);
-                  }}
+                  onClick={() => handleApplyMcDonalds(false)}
                   disabled={!selectedMcdZone}
                   className="btn"
                   style={{ flex: 1, padding: '11px', borderRadius: '12px', background: 'linear-gradient(135deg, #ef4444, #dc2626)', color: 'white' }}
