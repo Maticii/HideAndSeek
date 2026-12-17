@@ -330,7 +330,22 @@ export function SeekerMap() {
     riverZonesRef.current = riverZones;
     const map = mapRef.current;
     if (selectedPoint && map) {
-      const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+      if (tool === null) {
+      setSelectedPoint(null);
+      setSelectedMcdZone(null);
+      setSelectedMuni(null);
+      setSelectedRegion(null);
+      setSelectedAdminUnit(null);
+      setSelectedCityZone(null);
+      setSelectedHighwayRef(null);
+      setSelectedRiverName(null);
+      if (markerRef.current) {
+        markerRef.current.remove();
+        markerRef.current = null;
+      }
+    }
+
+    const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
       if (hoverSrc) hoverSrc.setData({ type: 'FeatureCollection', features: [] });
     }
   }, [selectedPoint, regions, adminUnits, municipalities, cityZones, highwayZones, riverZones]);
