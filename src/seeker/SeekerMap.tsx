@@ -129,7 +129,7 @@ export function SeekerMap() {
   }, []);
 
   useEffect(() => {
-    fetch('./data/churches.geojson?v=5')
+    fetch('./data/churches.geojson?v=6')
       .then((r) => r.json())
       .then((data: HideoutCentersCollection) => {
         const normalized: HideoutCentersCollection = {
