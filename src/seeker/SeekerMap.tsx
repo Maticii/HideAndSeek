@@ -330,7 +330,13 @@ export function SeekerMap() {
     riverZonesRef.current = riverZones;
     const map = mapRef.current;
     if (selectedPoint && map) {
-      if (tool === null) {
+      const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+      if (hoverSrc) hoverSrc.setData({ type: 'FeatureCollection', features: [] });
+    }
+  }, [selectedPoint, regions, adminUnits, municipalities, cityZones, highwayZones, riverZones]);
+
+  useEffect(() => {
+    if (tool === null) {
       setSelectedPoint(null);
       setSelectedMcdZone(null);
       setSelectedMuni(null);
@@ -343,12 +349,11 @@ export function SeekerMap() {
         markerRef.current.remove();
         markerRef.current = null;
       }
-    }
-
-    const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+      const map = mapRef.current;
+      const hoverSrc = map?.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
       if (hoverSrc) hoverSrc.setData({ type: 'FeatureCollection', features: [] });
     }
-  }, [selectedPoint, regions, adminUnits, municipalities, cityZones, highwayZones, riverZones]);
+  }, [tool]);
 
   // Združi cerkve in PGD-je ter označi, katera središča ustrezajo vsem filtrom
   const { enrichedCenters, validChurchCount, validPgdCount } = (() => {
