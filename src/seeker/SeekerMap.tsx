@@ -353,7 +353,7 @@ export function SeekerMap() {
     highwayZonesRef.current = highwayZones;
     riverZonesRef.current = riverZones;
     const map = mapRef.current;
-    if (selectedPoint && map) {
+    if (selectedPoint && map && toolRef.current !== 'MCDONALDS') {
       const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
       if (hoverSrc) hoverSrc.setData({ type: 'FeatureCollection', features: [] });
     }
