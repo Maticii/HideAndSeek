@@ -881,7 +881,7 @@ export function SeekerMap() {
           const c = map.getCenter();
           prevViewRef.current = { center: [c.lng, c.lat], zoom: map.getZoom() };
         }
-        map.flyTo({ center: coords, zoom: 11.2, duration: 600 });
+        map.flyTo({ center: coords, zoom: 12.2, duration: 600 });
 
         setSelectedCenter({
           key: markKey,
@@ -1535,7 +1535,7 @@ export function SeekerMap() {
         <div
           style={{
             position: 'absolute',
-            top: '78px',
+            top: '132px',
             left: '12px',
             right: '12px',
             zIndex: 15,
