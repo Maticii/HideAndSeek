@@ -137,6 +137,30 @@ export function SeekerMap() {
   useEffect(() => {
     toolRef.current = tool;
   }, [tool]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const hoverSrc = map.getSource('hover-zone-highlight') as maplibregl.GeoJSONSource | undefined;
+    if (!hoverSrc) return;
+
+    if (tool === 'MCDONALDS' && selectedMcdZone && mcdData) {
+      const z = mcdData.zones.features.find(
+        (f) => String(f.properties?.zone_id ?? '') === selectedMcdZone.zoneId
+      );
+      if (z) {
+        hoverSrc.setData({
+          type: 'FeatureCollection',
+          features: [{ ...z, properties: { ...z.properties, _hoverColor: '#f59e0b' } }],
+        });
+        return;
+      }
+    }
+
+    if (tool === 'MCDONALDS' && !selectedMcdZone) {
+      hoverSrc.setData({ type: 'FeatureCollection', features: [] });
+    }
+  }, [tool, selectedMcdZone, mcdData]);
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showCenters, setShowCenters] = useState<boolean>(true);
 
