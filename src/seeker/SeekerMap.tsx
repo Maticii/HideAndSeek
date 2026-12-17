@@ -641,7 +641,7 @@ export function SeekerMap() {
         layout: { visibility: 'none' },
         paint: {
           'line-color': '#581c87',
-          'line-width': 2.8,
+          'line-width': 3.0,
           'line-dasharray': [4, 3],
           'line-opacity': 0.95,
         },
@@ -654,23 +654,25 @@ export function SeekerMap() {
         id: 'therm-ab-line',
         type: 'line',
         source: 'therm-lines',
-        filter: ['==', 'kind', 'ab'],
-        layout: { visibility: 'none' },
+        filter: ['==', ['get', 'kind'], 'ab'],
+        layout: { visibility: 'none', 'line-cap': 'round' },
         paint: {
-          'line-color': '#6b21a8',
-          'line-width': 2.6,
-          'line-dasharray': [3, 3],
+          'line-color': '#581c87',
+          'line-width': 3.2,
+          'line-dasharray': [2, 2],
+          'line-opacity': 0.95,
         },
       });
       map.addLayer({
         id: 'therm-bisector-line',
         type: 'line',
         source: 'therm-lines',
-        filter: ['==', 'kind', 'bisector'],
-        layout: { visibility: 'none' },
+        filter: ['==', ['get', 'kind'], 'bisector'],
+        layout: { visibility: 'none', 'line-cap': 'round' },
         paint: {
           'line-color': '#991b1b',
-          'line-width': 3.0,
+          'line-width': 3.2,
+          'line-opacity': 0.95,
         },
       });
       map.addSource('therm-points', {
@@ -1003,14 +1005,14 @@ export function SeekerMap() {
       });
     };
 
-    if (map.isStyleLoaded()) {
+    const runUpdate = () => {
       updateThermLayers();
       bringToFront();
+    };
+    if (map.getSource('therm-radius') && map.getSource('therm-lines')) {
+      runUpdate();
     } else {
-      map.once('load', () => {
-        updateThermLayers();
-        bringToFront();
-      });
+      map.once('idle', runUpdate);
     }
 
     const makeBadge = (letter: string, bg: string) => {
