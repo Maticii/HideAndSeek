@@ -1367,39 +1367,92 @@ export function SeekerMap() {
             gap: '11px',
           }}
         >
-          {/* Preklopnik orodij */}
-          <div style={{ display: 'flex', gap: '3px', background: 'rgba(0,0,0,0.35)', padding: '4px', borderRadius: '13px' }}>
-            {[
-              { id: 'RADAR', label: 'Radar', activeBg: 'var(--accent-seeker)', activeColor: '#fff' },
-              { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
-              { id: 'ADMIN_UNIT', label: 'UE', activeBg: '#f97316', activeColor: '#fff' },
-              { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
-              { id: 'CITY_ZONE', label: 'MO', activeBg: '#ec4899', activeColor: '#fff' },
-              { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
-              { id: 'RIVER', label: 'Reke', activeBg: '#06b6d4', activeColor: '#fff' },
-              { id: 'ELEVATION', label: 'Višina', activeBg: '#06b6d4', activeColor: '#090d16' },
-            ].map((item) => {
-              const isActive = tool === item.id;
-              return (
+          {/* Preklopnik kategorij (1. vrstica) in podorodij (2. vrstica) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <div style={{ display: 'flex', gap: '4px', background: 'rgba(0,0,0,0.35)', padding: '4px', borderRadius: '13px' }}>
+              {[
+                {
+                  id: 'RADAR_CAT',
+                  label: 'Radar',
+                  active: tool === 'RADAR',
+                  onSelect: () => setTool('RADAR'),
+                  activeBg: 'var(--accent-seeker)',
+                  activeColor: '#fff',
+                },
+                {
+                  id: 'MATCH_CAT',
+                  label: 'Ujemanje',
+                  active: ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool),
+                  onSelect: () => {
+                    if (!['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool)) {
+                      setTool('REGION');
+                    }
+                  },
+                  activeBg: '#a855f7',
+                  activeColor: '#fff',
+                },
+                {
+                  id: 'MEAS_CAT',
+                  label: 'Primerjava',
+                  active: tool === 'ELEVATION',
+                  onSelect: () => setTool('ELEVATION'),
+                  activeBg: '#06b6d4',
+                  activeColor: '#090d16',
+                },
+              ].map((cat) => (
                 <button
-                  key={item.id}
-                  onClick={() => setTool(item.id as typeof tool)}
+                  key={cat.id}
+                  onClick={cat.onSelect}
                   className="btn"
                   style={{
                     flex: 1,
-                    padding: '7px 3px',
+                    padding: '8px 6px',
                     borderRadius: '9px',
-                    fontSize: '0.73rem',
-                    fontWeight: 700,
-                    background: isActive ? item.activeBg : 'transparent',
-                    color: isActive ? item.activeColor : 'var(--text-secondary)',
-                    transition: 'all 0.15s ease',
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    background: cat.active ? cat.activeBg : 'transparent',
+                    color: cat.active ? cat.activeColor : 'var(--text-secondary)',
                   }}
                 >
-                  {item.label}
+                  {cat.label}
                 </button>
-              );
-            })}
+              ))}
+            </div>
+
+            {['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool) && (
+              <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', background: 'rgba(0,0,0,0.22)', padding: '4px', borderRadius: '11px' }}>
+                {[
+                  { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
+                  { id: 'ADMIN_UNIT', label: 'UE', activeBg: '#f97316', activeColor: '#fff' },
+                  { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
+                  { id: 'CITY_ZONE', label: 'MO', activeBg: '#ec4899', activeColor: '#fff' },
+                  { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
+                  { id: 'RIVER', label: 'Reke', activeBg: '#06b6d4', activeColor: '#fff' },
+                ].map((item) => {
+                  const isActive = tool === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => setTool(item.id as typeof tool)}
+                      className="btn"
+                      style={{
+                        flex: 1,
+                        minWidth: 'fit-content',
+                        padding: '6px 10px',
+                        borderRadius: '8px',
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        whiteSpace: 'nowrap',
+                        background: isActive ? item.activeBg : 'transparent',
+                        color: isActive ? item.activeColor : 'var(--text-secondary)',
+                      }}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {tool === 'RADAR' && (
