@@ -139,6 +139,7 @@ export function SeekerMap() {
   const [thermMinKm, setThermMinKm] = useState<number>(5);
   const [thermPointA, setThermPointA] = useState<[number, number] | null>(null);
   const [thermPointB, setThermPointB] = useState<[number, number] | null>(null);
+  const [thermToast, setThermToast] = useState<string | null>(null);
   const [selectedHighwayRef, setSelectedHighwayRef] = useState<string | null>(null);
 
   const [elevGrid, setElevGrid] = useState<ElevationGridData | null>(null);
@@ -982,7 +983,11 @@ export function SeekerMap() {
       const lineSrc = map.getSource('therm-lines') as maplibregl.GeoJSONSource | undefined;
       if (lineSrc) {
         const features: GeoJSON.Feature[] = [];
-        if (thermPointA && thermPointB) {
+        if (
+          thermPointA &&
+          thermPointB &&
+          getThermometerDistanceKm(thermPointA, thermPointB) >= thermMinKm
+        ) {
           features.push({
             type: 'Feature',
             properties: { kind: 'ab' },
@@ -1832,6 +1837,23 @@ export function SeekerMap() {
             </>
           )}
 
+          {thermToast && (
+            <div
+              style={{
+                background: 'rgba(153, 27, 27, 0.94)',
+                color: '#ffffff',
+                padding: '8px 12px',
+                borderRadius: '10px',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                textAlign: 'center',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
+              }}
+            >
+              {thermToast}
+            </div>
+          )}
+
           {tool === 'THERMOMETER' && (
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', padding: '2px 4px' }}>
@@ -1865,7 +1887,19 @@ export function SeekerMap() {
                     Nastavi A
                   </button>
                   <button
-                    onClick={() => selectedPoint && setThermPointB(selectedPoint)}
+                    onClick={() => {
+                      if (!selectedPoint) return;
+                      setThermPointB(selectedPoint);
+                      if (thermPointA) {
+                        const d = getThermometerDistanceKm(thermPointA, selectedPoint);
+                        if (d < thermMinKm) {
+                          setThermToast(`Pin B je preblizu (${d.toFixed(1)} / ${thermMinKm} km) — izberi točko zunaj črtkanega kroga.`);
+                          window.setTimeout(() => setThermToast(null), 3200);
+                        } else {
+                          setThermToast(null);
+                        }
+                      }
+                    }}
                     disabled={!selectedPoint}
                     className="btn"
                     style={{
