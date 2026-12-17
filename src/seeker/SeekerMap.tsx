@@ -65,6 +65,11 @@ import {
   loadHighwayZones,
   type HighwayZones,
 } from '../geo/highways';
+import {
+  loadMcDonaldsData,
+  findMcDonaldsZone,
+  type McDonaldsData,
+} from '../geo/mcdonalds';
 import { QuestionList } from './QuestionList';
 import { SEEKER_QUESTIONS, type SeekerQuestion } from './questions';
 import { SeekTimer } from './SeekTimer';
@@ -113,7 +118,9 @@ export function SeekerMap() {
   const markerRef = useRef<maplibregl.Marker | null>(null);
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
-  const [tool, setTool] = useState<'RADAR' | 'THERMOMETER' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'ELEVATION' | null>(null);
+  const [tool, setTool] = useState<'RADAR' | 'THERMOMETER' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'MCDONALDS' | 'ELEVATION' | null>(null);
+  const [mcdData, setMcdData] = useState<McDonaldsData | null>(null);
+  const [selectedMcdZone, setSelectedMcdZone] = useState<{ zoneId: string; name: string } | null>(null);
   const toolRef = useRef(tool);
   useEffect(() => {
     toolRef.current = tool;
@@ -782,6 +789,48 @@ export function SeekerMap() {
         data: { type: 'FeatureCollection', features: [] },
       });
 
+      map.addSource('mcdonalds-zones', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'mcdonalds-zones-fill',
+        type: 'fill',
+        source: 'mcdonalds-zones',
+        layout: { visibility: 'none' },
+        paint: { 'fill-color': '#f59e0b', 'fill-opacity': 0.12 },
+      });
+      map.addLayer({
+        id: 'mcdonalds-zones-line',
+        type: 'line',
+        source: 'mcdonalds-zones',
+        layout: { visibility: 'none' },
+        paint: { 'line-color': '#f59e0b', 'line-width': 1.5, 'line-dasharray': [2, 2] },
+      });
+
+      map.addSource('mcdonalds-points', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+      map.addLayer({
+        id: 'mcdonalds-points-circle',
+        type: 'circle',
+        source: 'mcdonalds-points',
+        layout: { visibility: 'none' },
+        paint: {
+          'circle-radius': 5.5,
+          'circle-color': '#f59e0b',
+          'circle-stroke-width': 2,
+          'circle-stroke-color': '#ffffff',
+        },
+      });
+
+      loadMcDonaldsData().then((data) => {
+        setMcdData(data);
+        (map.getSource('mcdonalds-zones') as maplibregl.GeoJSONSource | undefined)?.setData(data.zones);
+        (map.getSource('mcdonalds-points') as maplibregl.GeoJSONSource | undefined)?.setData(data.points);
+      }).catch((err) => console.error('Napaka pri nalaganju McDonalds podatkov:', err));
+
       map.addLayer({
         id: 'highways-lines-layer',
         type: 'line',
@@ -929,6 +978,10 @@ export function SeekerMap() {
       if (toolRef.current === null) return;
       const coords: [number, number] = [e.lngLat.lng, e.lngLat.lat];
       setSelectedPoint(coords);
+      if (toolRef.current === 'MCDONALDS' && mcdData) {
+        const hit = findMcDonaldsZone(coords, mcdData);
+        setSelectedMcdZone(hit ? { zoneId: hit.zoneId, name: hit.name } : null);
+      }
 
       if (!markerRef.current) {
         markerRef.current = new maplibregl.Marker({ color: '#ef4444' })
@@ -1252,6 +1305,10 @@ export function SeekerMap() {
     const auVis = tool === 'ADMIN_UNIT' ? 'visible' : 'none';
     const hwVis = tool === 'HIGHWAY' ? 'visible' : 'none';
     const czVis = tool === 'CITY_ZONE' ? 'visible' : 'none';
+    const mcdVis = tool === 'MCDONALDS' ? 'visible' : 'none';
+    ['mcdonalds-zones-fill', 'mcdonalds-zones-line', 'mcdonalds-points-circle'].forEach((id) => {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', mcdVis);
+    });
     const rvVis = tool === 'RIVER' ? 'visible' : 'none';
     const thVis = tool === 'THERMOMETER' ? 'visible' : 'none';
 
@@ -1870,10 +1927,10 @@ export function SeekerMap() {
                 {
                   id: 'MATCH_CAT',
                   label: 'Ujemanje',
-                  active: tool !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool),
+                  active: tool !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER', 'MCDONALDS'].includes(tool),
                   onSelect: () => {
                     setTool((prev) =>
-                      prev !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(prev)
+                      prev !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER', 'MCDONALDS'].includes(prev)
                         ? null
                         : 'REGION'
                     );
@@ -1936,7 +1993,7 @@ export function SeekerMap() {
               </div>
             )}
 
-            {tool !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER'].includes(tool) && (
+            {tool !== null && ['REGION', 'ADMIN_UNIT', 'MUNICIPALITY', 'CITY_ZONE', 'HIGHWAY', 'RIVER', 'MCDONALDS'].includes(tool) && (
               <div className="no-scrollbar" style={{ display: 'flex', gap: '4px', overflowX: 'auto', background: 'rgba(0,0,0,0.22)', padding: '4px', borderRadius: '11px' }}>
                 {[
                   { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
@@ -1944,6 +2001,7 @@ export function SeekerMap() {
                   { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
                   { id: 'CITY_ZONE', label: 'MO', activeBg: '#ec4899', activeColor: '#fff' },
                   { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
+                  { id: 'MCDONALDS', label: 'Mek', activeBg: '#f59e0b', activeColor: '#0f172a' },
                   { id: 'RIVER', label: 'Reke', activeBg: '#06b6d4', activeColor: '#fff' },
                 ].map((item) => {
                   const isActive = tool === item.id;
@@ -2421,6 +2479,50 @@ export function SeekerMap() {
                   }}
                 >
                   ✕ Druga reka
+                </button>
+              </div>
+            </>
+          )}
+
+          {tool === 'MCDONALDS' && (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '2px 4px' }}>
+                <div>
+                  <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
+                    NAJBLIŽJI MCDONALD'S
+                  </div>
+                  <div style={{ fontSize: '1.0rem', fontWeight: 800, color: selectedMcdZone ? '#f59e0b' : 'var(--text-secondary)' }}>
+                    {selectedMcdZone ? selectedMcdZone.name : 'Tapni točko na zemljevidu'}
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => {
+                    if (!selectedMcdZone || !mcdData) return;
+                    const feat = mcdData.zones.features.find((f) => String(f.properties?.zone_id ?? '') === selectedMcdZone.zoneId);
+                    if (feat) {
+                      setThermToast(`DA — isti Mek: ${selectedMcdZone.name}`);
+                      setTimeout(() => setThermToast(null), 2600);
+                    }
+                  }}
+                  disabled={!selectedMcdZone}
+                  className="btn"
+                  style={{ flex: 1, padding: '11px', borderRadius: '12px', background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white' }}
+                >
+                  DA (isti Mek)
+                </button>
+                <button
+                  onClick={() => {
+                    if (!selectedMcdZone) return;
+                    setThermToast(`NE — ni ${selectedMcdZone.name}`);
+                    setTimeout(() => setThermToast(null), 2600);
+                  }}
+                  disabled={!selectedMcdZone}
+                  className="btn"
+                  style={{ flex: 1, padding: '11px', borderRadius: '12px', background: 'linear-gradient(135deg, #ef4444, #dc2626)', color: 'white' }}
+                >
+                  NE (drug Mek)
                 </button>
               </div>
             </>
