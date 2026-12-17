@@ -114,6 +114,10 @@ export function SeekerMap() {
 
   const [tab, setTab] = useState<'MAP' | 'QUESTIONS'>('MAP');
   const [tool, setTool] = useState<'RADAR' | 'THERMOMETER' | 'REGION' | 'ADMIN_UNIT' | 'MUNICIPALITY' | 'CITY_ZONE' | 'HIGHWAY' | 'RIVER' | 'ELEVATION' | null>(null);
+  const toolRef = useRef(tool);
+  useEffect(() => {
+    toolRef.current = tool;
+  }, [tool]);
   const [timerResetKey, setTimerResetKey] = useState(0);
   const [showCenters, setShowCenters] = useState<boolean>(true);
 
@@ -891,6 +895,7 @@ export function SeekerMap() {
     });
 
     map.on('click', (e) => {
+      if (toolRef.current === null) return;
       const coords: [number, number] = [e.lngLat.lng, e.lngLat.lat];
       setSelectedPoint(coords);
 
