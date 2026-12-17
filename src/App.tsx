@@ -102,7 +102,9 @@ export function App() {
       </header>
 
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
-        {tab === 'SEEKER' && <SeekerMap />}
+        <div style={{ display: tab === 'SEEKER' ? 'flex' : 'none', flex: 1, flexDirection: 'column', minHeight: 0, width: '100%', height: '100%' }}>
+          <SeekerMap />
+        </div>
         {tab === 'HIDER' && <HiderDeck />}
         {tab === 'RULES' && <RulesView />}
       </main>
