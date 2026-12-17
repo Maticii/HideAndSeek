@@ -1,5 +1,5 @@
 import * as turf from '@turf/turf';
-import type { Feature, LineString, Polygon } from 'geojson';
+import type { Feature, LineString, Polygon, Position } from 'geojson';
 import type { PlayableArea } from './radar';
 
 /**
@@ -13,23 +13,46 @@ export function getThermometerDistanceKm(
 }
 
 /**
- * Ustvari črto (simetralo daljice AB) za izris na zemljevidu z geodetsko sredino in smerjo
+ * Vzorči točke vzdolž simetrale daljice AB (vedno skozi natančno sredino `mid`).
  */
-export function buildBisectorLine(
+function sampleBisectorPoints(
   a: [number, number],
   b: [number, number],
-  halfLengthKm = 350
-): Feature<LineString> | null {
+  halfLengthKm: number,
+  stepKm = 10
+): { points: Position[]; bearingAB: number } | null {
   const ptA = turf.point(a);
   const ptB = turf.point(b);
   if (turf.distance(ptA, ptB, { units: 'kilometers' }) < 1e-4) return null;
 
   const mid = turf.midpoint(ptA, ptB);
   const bearingAB = turf.bearing(ptA, ptB);
-  const p1 = turf.destination(mid, halfLengthKm, bearingAB + 90, { units: 'kilometers' });
-  const p2 = turf.destination(mid, halfLengthKm, bearingAB - 90, { units: 'kilometers' });
+  const bearingLeft = bearingAB - 90;
+  const bearingRight = bearingAB + 90;
 
-  return turf.lineString([p1.geometry.coordinates, p2.geometry.coordinates]);
+  const points: Position[] = [];
+  for (let d = halfLengthKm; d >= stepKm; d -= stepKm) {
+    points.push(turf.destination(mid, d, bearingLeft, { units: 'kilometers' }).geometry.coordinates);
+  }
+  points.push(mid.geometry.coordinates);
+  for (let d = stepKm; d <= halfLengthKm; d += stepKm) {
+    points.push(turf.destination(mid, d, bearingRight, { units: 'kilometers' }).geometry.coordinates);
+  }
+
+  return { points, bearingAB };
+}
+
+/**
+ * Ustvari črto (simetralo daljice AB) za izris na zemljevidu
+ */
+export function buildBisectorLine(
+  a: [number, number],
+  b: [number, number],
+  halfLengthKm = 300
+): Feature<LineString> | null {
+  const sampled = sampleBisectorPoints(a, b, halfLengthKm, 10);
+  if (!sampled) return null;
+  return turf.lineString(sampled.points);
 }
 
 /**
@@ -38,26 +61,21 @@ export function buildBisectorLine(
 function buildCloserHalfPlane(
   target: [number, number],
   other: [number, number],
-  extentKm = 500
+  extentKm = 400
 ): Feature<Polygon> | null {
-  const ptTarget = turf.point(target);
-  const ptOther = turf.point(other);
-  if (turf.distance(ptTarget, ptOther, { units: 'kilometers' }) < 1e-4) return null;
+  const sampled = sampleBisectorPoints(other, target, extentKm, 20);
+  if (!sampled) return null;
 
-  const mid = turf.midpoint(ptOther, ptTarget);
-  const bearingToTarget = turf.bearing(ptOther, ptTarget);
+  const first = turf.point(sampled.points[0]);
+  const last = turf.point(sampled.points[sampled.points.length - 1]);
+  const farFirst = turf.destination(first, extentKm, sampled.bearingAB, { units: 'kilometers' });
+  const farLast = turf.destination(last, extentKm, sampled.bearingAB, { units: 'kilometers' });
 
-  const side1 = turf.destination(mid, extentKm, bearingToTarget + 90, { units: 'kilometers' });
-  const side2 = turf.destination(mid, extentKm, bearingToTarget - 90, { units: 'kilometers' });
-  const far1 = turf.destination(side1, extentKm, bearingToTarget, { units: 'kilometers' });
-  const far2 = turf.destination(side2, extentKm, bearingToTarget, { units: 'kilometers' });
-
-  const coords = [
-    side1.geometry.coordinates,
-    side2.geometry.coordinates,
-    far2.geometry.coordinates,
-    far1.geometry.coordinates,
-    side1.geometry.coordinates,
+  const coords: Position[] = [
+    ...sampled.points,
+    farLast.geometry.coordinates,
+    farFirst.geometry.coordinates,
+    sampled.points[0],
   ];
 
   return turf.polygon([coords]);
