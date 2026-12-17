@@ -404,9 +404,9 @@ export function SeekerMap() {
         source: 'admin-units-grid',
         layout: { visibility: 'none' },
         paint: {
-          'line-color': '#38bdf8',
-          'line-width': 1.2,
-          'line-opacity': 0.55,
+          'line-color': '#fb923c',
+          'line-width': 1.4,
+          'line-opacity': 0.75,
         },
       });
       map.addSource('selected-admin-unit', {
@@ -419,7 +419,7 @@ export function SeekerMap() {
         source: 'selected-admin-unit',
         layout: { visibility: 'none' },
         paint: {
-          'fill-color': '#0ea5e9',
+          'fill-color': '#f97316',
           'fill-opacity': 0.25,
         },
       });
@@ -429,8 +429,8 @@ export function SeekerMap() {
         source: 'selected-admin-unit',
         layout: { visibility: 'none' },
         paint: {
-          'line-color': '#38bdf8',
-          'line-width': 2.5,
+          'line-color': '#f97316',
+          'line-width': 2.8,
         },
       });
       map.addSource('selected-region', {
@@ -1207,7 +1207,7 @@ export function SeekerMap() {
             {[
               { id: 'RADAR', label: 'Radar', activeBg: 'var(--accent-seeker)', activeColor: '#fff' },
               { id: 'REGION', label: 'Regije', activeBg: '#a855f7', activeColor: '#fff' },
-              { id: 'ADMIN_UNIT', label: 'UE', activeBg: '#0ea5e9', activeColor: '#fff' },
+              { id: 'ADMIN_UNIT', label: 'UE', activeBg: '#f97316', activeColor: '#fff' },
               { id: 'MUNICIPALITY', label: 'Občine', activeBg: '#f59e0b', activeColor: '#090d16' },
               { id: 'HIGHWAY', label: 'AC/HC', activeBg: '#0ea5e9', activeColor: '#fff' },
               { id: 'ELEVATION', label: 'Višina', activeBg: '#06b6d4', activeColor: '#090d16' },
@@ -1389,7 +1389,7 @@ export function SeekerMap() {
                   <div style={{ fontSize: '0.66rem', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
                     IZBRANA UPRAVNA ENOTA
                   </div>
-                  <div style={{ fontSize: '1.02rem', fontWeight: 800, color: selectedAdminUnit ? '#38bdf8' : 'var(--text-secondary)' }}>
+                  <div style={{ fontSize: '1.02rem', fontWeight: 800, color: selectedAdminUnit ? '#fb923c' : 'var(--text-secondary)' }}>
                     {selectedAdminUnit ? getAdminUnitName(selectedAdminUnit) : 'Tapni upravno enoto na zemljevidu'}
                   </div>
                 </div>
